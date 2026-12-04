@@ -39,7 +39,7 @@
     "ar": "زيت زيتون بكر ممتاز"
   },
   "date": "2026-10-30T18:55:15.135Z",
-  "update": "2026-11-12T07:35:49.112Z",
+  "update": "2026-12-03T21:48:51.551Z",
   "desc": {
     "net": "500 ml",
     "mense": "Gaziantep (Oguzeli)",
@@ -51,5 +51,24 @@
   "stock_status": "in_stock",
   "image": "/img/gida-urun-zeytinyagi.webp",
   "badges": [],
-  "sku": "sizma-zeytinyagi"
+  "sku": "sizma-zeytinyagi",
+  "brand": "Ege Hasadı",
+  "adetIndirim": [
+    {
+      "min": 2,
+      "indirimYuzde": 5
+    },
+    {
+      "min": 4,
+      "indirimYuzde": 10
+    }
+  ],
+  "agirlik": 1,
+  "boyut": {
+    "en": 10,
+    "boy": 10,
+    "yukseklik": 30
+  },
+  "vergiSinifi": "temel-gida",
+  "kdvOrani": 1
 }

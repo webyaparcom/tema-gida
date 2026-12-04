@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-24T21:00:00.000Z",
+  "id": "6rn15onic5",
+  "path": "ege-hasadi",
+  "name": {
+    "tr": "Ege Hasadı",
+    "en": "Ege Hasadı",
+    "ar": "Ege Hasadı"
+  },
+  "status": "play",
+  "category": "",
+  "url": "",
+  "index": 7,
+  "icon": "sell",
+  "menu": false,
+  "desing": {
+    "header": [],
+    "body": [
+      "agtrpl"
+    ],
+    "footer": []
+  },
+  "pathnext": "",
+  "description": {
+    "tr": "Ege'den soğuk sıkım zeytinyağı ve çiçek balı.",
+    "en": "Cold-pressed olive oil and wildflower honey from the Aegean.",
+    "ar": "زيت زيتون معصور على البارد وعسل أزهار من بحر إيجة."
+  },
+  "title": {
+    "tr": "Ege Hasadı ürünleri",
+    "en": "Ege Hasadı products",
+    "ar": "منتجات Ege Hasadı"
+  },
+  "keyword": {
+    "tr": "Ege Hasadı, marka",
+    "en": "Ege Hasadı, brand",
+    "ar": "Ege Hasadı"
+  },
+  "text": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+  },
+  "update": "2026-11-24T21:00:00.000Z"
+}

@@ -39,7 +39,7 @@
     "ar": "فستق عنتاب نيء مقشّر"
   },
   "date": "2026-10-30T18:55:15.067Z",
-  "update": "2026-11-12T07:35:49.081Z",
+  "update": "2026-12-03T21:48:51.511Z",
   "desc": {
     "net": "250 g",
     "mense": "Gaziantep",
@@ -53,5 +53,24 @@
   "badges": [
     "new"
   ],
-  "sku": "ic-antep-fistigi"
+  "sku": "ic-antep-fistigi",
+  "brand": "Antep Sofrası",
+  "adetIndirim": [
+    {
+      "min": 3,
+      "indirimYuzde": 5
+    },
+    {
+      "min": 5,
+      "indirimYuzde": 10
+    }
+  ],
+  "agirlik": 0.55,
+  "boyut": {
+    "en": 20,
+    "boy": 15,
+    "yukseklik": 6
+  },
+  "vergiSinifi": "temel-gida",
+  "kdvOrani": 1
 }

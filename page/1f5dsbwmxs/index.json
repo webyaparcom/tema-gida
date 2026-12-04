@@ -39,7 +39,7 @@
     "ar": "معجون فستق عنتاب"
   },
   "date": "2026-10-30T18:55:15.097Z",
-  "update": "2026-11-12T07:35:49.093Z",
+  "update": "2026-12-03T21:48:51.528Z",
   "desc": {
     "net": "300 g",
     "mense": "Gaziantep",
@@ -51,5 +51,14 @@
   "stock_status": "in_stock",
   "image": "/img/gida-urun-fistik-3.webp",
   "badges": [],
-  "sku": "antep-fistik-ezmesi"
+  "sku": "antep-fistik-ezmesi",
+  "brand": "Antep Sofrası",
+  "agirlik": 0.4,
+  "boyut": {
+    "en": 10,
+    "boy": 10,
+    "yukseklik": 10
+  },
+  "vergiSinifi": "temel-gida",
+  "kdvOrani": 1
 }

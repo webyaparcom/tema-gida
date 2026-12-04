@@ -39,7 +39,7 @@
     "ar": "فستق عنتاب محمّص ومملّح (بقشره)"
   },
   "date": "2026-10-30T18:55:15.079Z",
-  "update": "2026-11-12T07:35:49.087Z",
+  "update": "2026-12-03T21:48:51.520Z",
   "desc": {
     "net": "500 g",
     "mense": "Gaziantep",
@@ -54,5 +54,24 @@
     "sale"
   ],
   "sku": "kavrulmus-tuzlu-fistik",
-  "oldPrice": 580
+  "oldPrice": 580,
+  "brand": "Antep Sofrası",
+  "adetIndirim": [
+    {
+      "min": 2,
+      "indirimYuzde": 5
+    },
+    {
+      "min": 5,
+      "indirimYuzde": 10
+    }
+  ],
+  "agirlik": 1.05,
+  "boyut": {
+    "en": 25,
+    "boy": 18,
+    "yukseklik": 8
+  },
+  "vergiSinifi": "temel-gida",
+  "kdvOrani": 1
 }

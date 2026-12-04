@@ -36,20 +36,19 @@
   <link rel="preload" href="/src/fonts/nunito/nunito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/src/fonts/nunito/nunito-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/src/fonts/nunito/nunito-latin-ext-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/src/fonts/nunito.css?v=phy6t" />
-  <link rel="stylesheet" href="/src/fonts/ibm-plex-sans-arabic.css?v=phy6t" />
-  <link rel="stylesheet" href="/src/fonts/noto-kufi-arabic.css?v=phy6t" />
-  <link rel="stylesheet" href="/src/rubik.css?v=phy6t" />
-  <link rel="stylesheet" href="/src/css.css?v=phy6t" />
-  <link rel="stylesheet" href="/src/mx-ds.css?v=phy6t" />
+  <link rel="stylesheet" href="/src/fonts/nunito.css?v=7abbc975" />
+  <link rel="stylesheet" href="/src/fonts/ibm-plex-sans-arabic.css?v=f0305d2e" />
+  <link rel="stylesheet" href="/src/fonts/noto-kufi-arabic.css?v=af58488b" />
+  <link rel="stylesheet" href="/src/rubik.css?v=d8bf8876" />
+  <link rel="stylesheet" href="/src/css.css?v=01bc1344" />
+  <link rel="stylesheet" href="/src/mx-ds.css?v=33d83fcb" />
   
-  <link rel="stylesheet" href="/src/mx-ui.css?v=phy6t" />
-  <link rel="preload" href="/src/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/src/material-symbols-outlined.css?v=phy6t" />
+  <link rel="stylesheet" href="/src/mx-ui.css?v=1e0459e3" />
+  <link rel="stylesheet" href="/src/material-symbols-outlined.css?v=627a4927" />
   
-  <link rel="stylesheet" href="/src/cookie.css?v=phy6t" />
-  <link rel="stylesheet" href="/src/swiper-bundle.min.css?v=phy6t" />
-  <link rel="shortcut icon" href="/img/icon.png?v=phy6t" type="image/png" />
+  <link rel="stylesheet" href="/src/cookie.css?v=6c3fbe06" />
+  <link rel="stylesheet" href="/src/swiper-bundle.min.css?v=ca16ef6e" />
+  <link rel="shortcut icon" href="/img/icon.png?v=909ee2cd" type="image/png" />
   <link rel="apple-touch-icon" href="/img/icon.png" />
   <script type="application/ld+json">
 {
@@ -95,7 +94,7 @@
         "@type": "ImageObject",
         "url": "https://gida.webyapar.com/img/logo.png"
       },
-      "dateModified": "2026-11-12T07:35:49.193Z",
+      "dateModified": "2026-12-03T21:48:51.646Z",
       "breadcrumb": {
         "@id": "https://gida.webyapar.com/ar/urunlerimiz/#breadcrumb"
       }
@@ -122,7 +121,8 @@
 }
 </script>
   
-<link rel="stylesheet" href="style.css?v=phy6t">
+  <meta name="mx-cerez-simge" content="gizle" />
+<link rel="stylesheet" href="style.css?v=6c93a38a">
 </head>
 
 <body>
@@ -144,14 +144,20 @@
       }
     })();
   </script>
-  <div id="header"><div class="h0000-db" id="db-e3db01" role="region" aria-label="تنبيه الموقع التجريبي" data-tone="info" style="--db-bg:var(--mx-site-text, #1b1b1b);--db-fg:var(--mx-site-bg, #ffffff)">
-  <span class="material-symbols-outlined h0000-db-icon" aria-hidden="true">info</span>
-  <p class="h0000-db-text">هذا موقع تجريبي — المحتوى افتراضي ولا يتم تحصيل أي مدفوعات</p>
-  <a class="h0000-db-cta" href="https://webyapar.com/temalar" target="_blank" rel="noopener noreferrer">
-    <span>اطلب هذا القالب</span><span class="mx-visually-hidden"> (يفتح في علامة تبويب جديدة)</span>
-    <span class="material-symbols-outlined mx-flip h0000-db-arrow" aria-hidden="true">arrow_forward</span>
-  </a>
-  
+  <div id="header"><div class="h0000-db" id="db-e3db01" data-tone="info" style="--db-bg:var(--mx-site-text, #1b1b1b);--db-fg:var(--mx-site-bg, #ffffff)" hidden>
+  <div class="h0000-db-kutu" role="dialog" aria-modal="true" aria-labelledby="db-e3db01-b" aria-describedby="db-e3db01-m" aria-label="تنبيه الموقع التجريبي">
+    <span class="material-symbols-outlined h0000-db-icon" aria-hidden="true">info</span>
+    <p class="h0000-db-baslik" id="db-e3db01-b">موقع تجريبي</p>
+    <p class="h0000-db-text" id="db-e3db01-m">هذا موقع تجريبي — المحتوى افتراضي ولا يتم تحصيل أي مدفوعات</p>
+    <div class="h0000-db-eylem">
+      <button type="button" class="h0000-db-ok" data-db-ok>فهمت</button>
+      <a class="h0000-db-cta" href="https://webyapar.com/temalar" target="_blank" rel="noopener noreferrer">
+        <span>اطلب هذا القالب</span><span class="mx-visually-hidden"> (يفتح في علامة تبويب جديدة)</span>
+        <span class="material-symbols-outlined mx-flip h0000-db-arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      
+    </div>
+  </div>
 </div>
 <script defer src="https://webyapar.com/api/portal/tema-hata.js"></script>
 
@@ -162,65 +168,84 @@
     if (!kok) {
       return;
     }
-    var itilenler = [];
-    var gorulen = [];
+    var ANAHTAR = "mx-demo-onay";
+    var CEREZ = "mx_demo_onay";
 
-    function ustaTasi() {
-      var govde = document.body;
-      if (!govde || kok.parentNode === govde) {
+    function webyaparMi(host) {
+      host = String(host || "").toLowerCase();
+      return host === "webyapar.com" || host === "www.webyapar.com";
+    }
+    function hostAl(adres) {
+      try { return new URL(adres).hostname; } catch (e) { return ""; }
+    }
+    function webyaparIcinde() {
+      if (webyaparMi(location.hostname)) {
+        return true;
+      }
+      var cercevede = false;
+      try { cercevede = window.self !== window.top; } catch (e) { cercevede = true; }
+      if (!cercevede) {
+        return false;
+      }
+      var atalar = location.ancestorOrigins;
+      if (atalar && atalar.length) {
+        for (var i = 0; i < atalar.length; i++) {
+          if (webyaparMi(hostAl(atalar[i]))) { return true; }
+        }
+      }
+      return webyaparMi(hostAl(document.referrer));
+    }
+    function onayliMi() {
+      try { if (localStorage.getItem(ANAHTAR) === "1") { return true; } } catch (e) {}
+      return document.cookie.split(/;\s*/).indexOf(CEREZ + "=1") !== -1;
+    }
+    function onayla() {
+      try { localStorage.setItem(ANAHTAR, "1"); } catch (e) {}
+      var alan = /(^|\.)webyapar\.com$/i.test(location.hostname) ? "; domain=.webyapar.com" : "";
+      document.cookie = CEREZ + "=1; max-age=31536000; path=/; SameSite=Lax" + alan + (location.protocol === "https:" ? "; Secure" : "");
+    }
+
+    if (webyaparIcinde() || onayliMi()) {
+      kok.parentNode.removeChild(kok);
+      return;
+    }
+
+    var ok = kok.querySelector("[data-db-ok]");
+    var onceki = document.activeElement;
+    if (document.body && kok.parentNode !== document.body) {
+      document.body.appendChild(kok);
+    }
+    kok.hidden = false;
+    var eskiTasma = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+
+    function kapat() {
+      onayla();
+      document.documentElement.style.overflow = eskiTasma;
+      document.removeEventListener("keydown", tus, true);
+      if (kok.parentNode) { kok.parentNode.removeChild(kok); }
+      if (onceki && onceki.focus) { try { onceki.focus(); } catch (e) {} }
+    }
+    function tus(e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        kapat();
         return;
       }
-      var ilk = document.getElementById("header");
-      if (ilk && ilk.parentNode === govde) {
-        govde.insertBefore(kok, ilk);
-      } else {
-        govde.insertBefore(kok, govde.firstChild);
+      if (e.key !== "Tab") {
+        return;
       }
+      var odak = kok.querySelectorAll("button, a[href]");
+      if (!odak.length) { return; }
+      var ilk = odak[0], son = odak[odak.length - 1];
+      if (e.shiftKey && document.activeElement === ilk) { e.preventDefault(); son.focus(); }
+      else if (!e.shiftKey && document.activeElement === son) { e.preventDefault(); ilk.focus(); }
     }
-
-    function adayMi(el) {
-      if (el === kok || kok.contains(el) || el.nodeType !== 1) {
-        return false;
-      }
-      var cs = window.getComputedStyle(el);
-      if ((cs.position !== "fixed" && cs.position !== "sticky") || cs.display === "none") {
-        return false;
-      }
-      
-      return parseFloat(cs.top) === 0 && el.offsetHeight > 0 && el.offsetHeight <= 200;
+    if (ok) {
+      ok.addEventListener("click", kapat);
+      setTimeout(function () { ok.focus(); }, 50);
     }
-
-    function it() {
-      var h = kok.offsetHeight;
-      document.documentElement.style.setProperty("--mx-demo-bandi-h", h + "px");
-      var liste = document.querySelectorAll("#header *, body > *");
-      for (var i = 0; i < liste.length; i++) {
-        var el = liste[i];
-        if (gorulen.indexOf(el) !== -1) {
-          continue;
-        }
-        if (adayMi(el)) {
-          gorulen.push(el);
-          itilenler.push(el);
-        }
-      }
-      for (var j = 0; j < itilenler.length; j++) {
-        itilenler[j].style.top = h + "px";
-      }
-    }
-
-    ustaTasi();
-    it();
-    window.addEventListener("load", function () {
-      ustaTasi();
-      it();
-      setTimeout(it, 400);
-      setTimeout(it, 1500);
-    });
-    window.addEventListener("resize", it);
-    if (window.ResizeObserver) {
-      new window.ResizeObserver(it).observe(kok);
-    }
+    document.addEventListener("keydown", tus, true);
   })();
 </script>
 <header class="h0001-site-header">
@@ -239,10 +264,10 @@
   <div class="h0001-middle-bar">
     <div class="h0001-container h0001-middle-container">
       <a href="/ar/" class="h0001-logo-link" aria-label="Yeşil Kervan">
-        <img src="/img/logo.png?v=n9b7x" alt="Yeşil Kervan Logo" class="h0001-logo" loading="lazy" />
+        <img src="/img/logo.png?v=500880e9" alt="Yeşil Kervan Logo" class="h0001-logo" loading="lazy" />
       </a>
 
-      <div class="h0001-search-box">
+      <div class="h0001-search-box" data-mx-arama="[[&quot;لوازم الفطور والزيوت&quot;,&quot;/ar/kahvalti/&quot;],[&quot;البقلاوة والمعجون&quot;,&quot;/ar/tatli/&quot;],[&quot;فستق عنتاب&quot;,&quot;/ar/fistik/&quot;],[&quot;علبة فطور محلية&quot;,&quot;/ar/yoresel-kahvalti-paketi/&quot;],[&quot;مربى المشمش&quot;,&quot;/ar/kayisi-recel/&quot;],[&quot;عسل أزهار&quot;,&quot;/ar/cicek-bali/&quot;],[&quot;زيت زيتون بكر ممتاز&quot;,&quot;/ar/sizma-zeytinyagi/&quot;],[&quot;دبس العنب (بكمز)&quot;,&quot;/ar/uzum-pekmezi/&quot;],[&quot;بقلاوة بالفستق&quot;,&quot;/ar/fistikli-baklava/&quot;],[&quot;معجون فستق عنتاب&quot;,&quot;/ar/antep-fistik-ezmesi/&quot;],[&quot;فستق عنتاب محمّص ومملّح (بقشره)&quot;,&quot;/ar/kavrulmus-tuzlu-fistik/&quot;],[&quot;فستق عنتاب نيء مقشّر&quot;,&quot;/ar/ic-antep-fistigi/&quot;]]" data-mx-arama-yok="لا توجد نتائج">
         <span class="material-symbols-outlined h0001-search-icon" aria-hidden="true"
           >search</span
         >
@@ -251,12 +276,6 @@
       </div>
 
       <div class="h0001-user-buttons">
-        <button>
-          <span class="material-symbols-outlined h0001-icon-favori" aria-hidden="true"
-            >favorite</span
-          >
-          مفضلتي
-        </button>
         <button type="button" onclick="window.location.href='/ar/sepetim/'">
           <span class="material-symbols-outlined h0001-icon-sepet" aria-hidden="true"
             >shopping_cart</span
@@ -276,13 +295,13 @@
     <div class="h0001-container h0001-nav-container">
       <div class="h0001-category-wrapper">
         <div class="h0001-cat-btn-wrapper">
-          <button class="h0001-cat-btn">
+          <button type="button" class="h0001-cat-btn" aria-expanded="false" data-mx-kat-dugme onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true')">
             <span class="material-symbols-outlined" aria-hidden="true">grid_view</span> كل الفئات
           </button>
           <div class="h0001-cat-dropdown">
             <ul>
               <li class="h0001-has-submenu"><a href="/ar/urunlerimiz/">منتجاتنا</a><ul class="h0001-submenu"><li><a href="/ar/fistik/">فستق عنتاب</a></li><li><a href="/ar/tatli/">البقلاوة والمعجون</a></li><li><a href="/ar/kahvalti/">لوازم الفطور والزيوت</a></li></ul></li><li><a href="/ar/uretim-sureci/">مراحل إنتاجنا</a></li><li><a href="/ar/belgelerimiz/">وثائقنا</a></li><li><a href="/ar/tarifler/">وصفات</a></li><li><a href="/ar/toptan-satis/">البيع بالجملة</a></li>
-              <li class="h0001-view-all"><button>+ عرض الكل</button></li>
+              <li class="h0001-view-all"><button type="button" onclick="window.location.href='/ar/urunlerimiz/'">+ عرض الكل</button></li>
             </ul>
           </div>
         </div>
@@ -320,21 +339,21 @@
     }
   });
 </script>
-</div>
+<script>(function(){function n(s){return String(s||'').toLocaleLowerCase('tr').replace(/\u0131/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');}function b(k){if(k.getAttribute('data-mx-arama-bagli'))return;k.setAttribute('data-mx-arama-bagli','1');var i=k.querySelector('input'),d=k.querySelector('button');if(!i)return;var v=[];try{v=JSON.parse(k.getAttribute('data-mx-arama')||'[]');}catch(e){v=[];}var u=document.createElement('ul');u.hidden=true;u.setAttribute('aria-live','polite');u.style.cssText='position:absolute;top:100%;left:0;right:0;z-index:1000;margin:6px 0 0;padding:6px 0;list-style:none;background:#fff;color:#1b1b1b;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:320px;overflow:auto;text-align:start;font-size:14px;line-height:1.4';if(getComputedStyle(k).position==='static')k.style.position='relative';k.appendChild(u);function c(){u.hidden=true;u.textContent='';}function a(e){if(e)e.preventDefault();var q=n(i.value).trim();if(!q){c();i.focus();return;}var r=[];for(var j=0;j<v.length&&r.length<8;j++){if(n(v[j][0]).indexOf(q)>=0)r.push(v[j]);}u.textContent='';if(!r.length){var l=document.createElement('li');l.textContent=k.getAttribute('data-mx-arama-yok')||'-';l.style.cssText='padding:8px 14px;opacity:.75';u.appendChild(l);}r.forEach(function(x){var l=document.createElement('li'),h=document.createElement('a');h.href=x[1];h.textContent=x[0];h.style.cssText='display:block;padding:8px 14px;color:inherit;text-decoration:none';l.appendChild(h);u.appendChild(l);});u.hidden=false;}if(d)d.addEventListener('click',a);i.addEventListener('keydown',function(e){if(e.key==='Enter')a(e);else if(e.key==='Escape')c();});if(k.tagName==='FORM')k.addEventListener('submit',a);document.addEventListener('click',function(e){if(!k.contains(e.target))c();});}var s=document.querySelectorAll('[data-mx-arama]');for(var j=0;j<s.length;j++)b(s[j]);})();</script><script>document.addEventListener('click',function(e){var b=document.querySelectorAll('[data-mx-kat-dugme][aria-expanded="true"]');for(var i=0;i<b.length;i++){if(!b[i].parentNode.contains(e.target))b[i].setAttribute('aria-expanded','false');}});</script></div>
   <div id="content">
 
-<div class="b0000" id="b0000-vt-chyw8d" data-vt-enh="1">
+<div class="b0000" data-vt-liste id="b0000-vt-chyw8d" data-vt-enh="1" data-mx-kampanyalar="[{&quot;id&quot;:&quot;kahvaltilik-3al2&quot;,&quot;tip&quot;:&quot;xaly&quot;,&quot;ad&quot;:{&quot;tr&quot;:&quot;3 Al 2 Öde&quot;,&quot;en&quot;:&quot;Buy 3 Pay 2&quot;,&quot;ar&quot;:&quot;اشترِ 3 وادفع 2&quot;},&quot;aciklama&quot;:{&quot;tr&quot;:&quot;Kayısı reçeli, çiçek balı ve üzüm pekmezinde; karışık seçebilirsiniz.&quot;,&quot;en&quot;:&quot;On apricot jam, wildflower honey and grape molasses; mix and match.&quot;,&quot;ar&quot;:&quot;على مربى المشمش وعسل الأزهار ودبس العنب؛ يمكنك المزج بينها.&quot;},&quot;al&quot;:3,&quot;ode&quot;:2,&quot;urunler&quot;:[&quot;tm15kl5gtq&quot;,&quot;fjhafo152s&quot;,&quot;ivgst7600z&quot;],&quot;baslangic&quot;:&quot;2026-11-20&quot;,&quot;bitis&quot;:&quot;2027-01-31&quot;},{&quot;id&quot;:&quot;fistik-4al3&quot;,&quot;tip&quot;:&quot;xaly&quot;,&quot;ad&quot;:{&quot;tr&quot;:&quot;4 Al 3 Öde&quot;,&quot;en&quot;:&quot;Buy 4 Pay 3&quot;,&quot;ar&quot;:&quot;اشترِ 4 وادفع 3&quot;},&quot;aciklama&quot;:{&quot;tr&quot;:&quot;Kavrulmuş ve iç Antep fıstığında.&quot;,&quot;en&quot;:&quot;On roasted and shelled pistachios.&quot;,&quot;ar&quot;:&quot;على الفستق المحمص والمقشر.&quot;},&quot;al&quot;:4,&quot;ode&quot;:3,&quot;urunler&quot;:[&quot;r42q99suri&quot;,&quot;us7tx58ndu&quot;],&quot;baslangic&quot;:&quot;2026-11-20&quot;,&quot;bitis&quot;:&quot;2027-01-31&quot;},{&quot;id&quot;:&quot;hediye-bal-kasigi&quot;,&quot;tip&quot;:&quot;hediye&quot;,&quot;ad&quot;:{&quot;tr&quot;:&quot;Ahşap kaşık hediye&quot;,&quot;en&quot;:&quot;Free wooden spoon&quot;,&quot;ar&quot;:&quot;ملعقة خشبية هدية&quot;},&quot;esik&quot;:750,&quot;hediye&quot;:{&quot;id&quot;:&quot;ahsap-bal-kasigi&quot;,&quot;ad&quot;:{&quot;tr&quot;:&quot;Ahşap bal kaşığı&quot;,&quot;en&quot;:&quot;Wooden honey dipper&quot;,&quot;ar&quot;:&quot;ملعقة عسل خشبية&quot;},&quot;deger&quot;:79},&quot;baslangic&quot;:&quot;2026-11-20&quot;,&quot;bitis&quot;:&quot;2027-01-31&quot;},{&quot;id&quot;:&quot;sepette-yuzde-10&quot;,&quot;tip&quot;:&quot;sepet&quot;,&quot;ad&quot;:{&quot;tr&quot;:&quot;Sepette %10 indirim&quot;,&quot;en&quot;:&quot;10% off your cart&quot;,&quot;ar&quot;:&quot;خصم 10% على السلة&quot;},&quot;esik&quot;:1500,&quot;indirimTip&quot;:&quot;yuzde&quot;,&quot;deger&quot;:10,&quot;maxIndirim&quot;:300,&quot;baslangic&quot;:&quot;2026-11-20&quot;,&quot;bitis&quot;:&quot;2027-01-31&quot;}]">
   <div class="b0000Head">
     <div class="b0000Title">
       <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
-      <h1>كل منتجاتنا</h1>
+      <h1>منتجاتنا</h1>
     </div>
-    <div class="b0000Count"><b class="b0000CountNum">9</b> منتج</div>
+    <div class="b0000Count"><b class="b0000CountNum" data-vt-say>9</b> منتج</div>
   </div>
   <div class="b0000Tools"><label class="b0000Search"><span class="b0000Vh">ابحث عن منتج</span><span class="material-symbols-outlined" aria-hidden="true">search</span><input type="search" data-vt-q placeholder="اسم المنتج أو الفئة…" autocomplete="off" /></label><label class="b0000SortBox"><span class="b0000SortLabel">ترتيب حسب</span><select class="b0000SortSel" data-vt-sort><option value="">الترتيب الموصى به</option><option value="priceAsc">السعر: من الأقل إلى الأعلى</option><option value="priceDesc">السعر: من الأعلى إلى الأقل</option><option value="new">الأحدث أولًا</option></select></label></div>
   <div class="b0000Chips" role="group" aria-label="الكل"><button type="button" class="b0000Chip b0000ChipActive" data-cat="all" aria-pressed="true">الكل<span class="b0000ChipCount">9</span></button><button type="button" class="b0000Chip" data-cat="kahvalti" aria-pressed="false">لوازم الفطور والزيوت<span class="b0000ChipCount">5</span></button><button type="button" class="b0000Chip" data-cat="tatli" aria-pressed="false">البقلاوة والمعجون<span class="b0000ChipCount">2</span></button><button type="button" class="b0000Chip" data-cat="fistik" aria-pressed="false">فستق عنتاب<span class="b0000ChipCount">2</span></button></div>
   <div class="b0000Grid">
-    <div class="b0000Card" data-category="kahvalti" data-stock="in_stock" data-price="990" data-mx-id="7layqbvps9" data-mx-name="علبة فطور محلية" data-mx-price="990" data-mx-img="/img/gida-tarif-2.webp" data-mx-url="/ar/yoresel-kahvalti-paketi/"><div class="b0000CardImage"><img src="/img/gida-tarif-2.webp" alt="علبة فطور محلية" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeSale">تخفيض</span></div></div><div class="b0000CardInfo"><span class="b0000CardCat">لوازم الفطور والزيوت</span><a href="/ar/yoresel-kahvalti-paketi/" class="b0000CardName">علبة فطور محلية</a><p class="b0000CardDesc">دبس العنب وعسل الأزهار ومربى المشمش وزيت الزيتون البكر الممتاز في علبة واحدة؛ مناسبة كهدية.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000OldPrice">1.080 ₺</span><span class="b0000Price">990 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="7layqbvps9" data-mx-name="علبة فطور محلية" data-mx-price="990" data-mx-img="/img/gida-tarif-2.webp" data-mx-url="/ar/yoresel-kahvalti-paketi/" aria-label="أضف إلى السلة: علبة فطور محلية"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="kahvalti" data-stock="in_stock" data-price="150" data-mx-id="tm15kl5gtq" data-mx-name="مربى المشمش" data-mx-price="150" data-mx-img="/img/gida-urun-recel.webp" data-mx-url="/ar/kayisi-recel/"><div class="b0000CardImage"><img src="/img/gida-urun-recel.webp" alt="مربى المشمش" loading="lazy" /><div class="b0000Badges"></div></div><div class="b0000CardInfo"><span class="b0000CardCat">لوازم الفطور والزيوت</span><a href="/ar/kayisi-recel/" class="b0000CardName">مربى المشمش</a><p class="b0000CardDesc">مربى مشمش بطريقة منزلية، نصفه فاكهة، في برطمان زجاجي بغطاء قماشي.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">150 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="tm15kl5gtq" data-mx-name="مربى المشمش" data-mx-price="150" data-mx-img="/img/gida-urun-recel.webp" data-mx-url="/ar/kayisi-recel/" aria-label="أضف إلى السلة: مربى المشمش"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="kahvalti" data-stock="in_stock" data-price="360" data-new="1" data-mx-id="fjhafo152s" data-mx-name="عسل أزهار" data-mx-price="360" data-mx-img="/img/gida-urun-bal.webp" data-mx-url="/ar/cicek-bali/"><div class="b0000CardImage"><img src="/img/gida-urun-bal.webp" alt="عسل أزهار" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeNew">جديد</span></div></div><div class="b0000CardInfo"><span class="b0000CardCat">لوازم الفطور والزيوت</span><a href="/ar/cicek-bali/" class="b0000CardName">عسل أزهار</a><p class="b0000CardDesc">عسل أزهار جبلية مصفّى دون أي إضافات، في برطمان زجاجي.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">360 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="fjhafo152s" data-mx-name="عسل أزهار" data-mx-price="360" data-mx-img="/img/gida-urun-bal.webp" data-mx-url="/ar/cicek-bali/" aria-label="أضف إلى السلة: عسل أزهار"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="kahvalti" data-stock="in_stock" data-price="380" data-mx-id="t2wg2wobra" data-mx-name="زيت زيتون بكر ممتاز" data-mx-price="380" data-mx-img="/img/gida-urun-zeytinyagi.webp" data-mx-url="/ar/sizma-zeytinyagi/"><div class="b0000CardImage"><img src="/img/gida-urun-zeytinyagi.webp" alt="زيت زيتون بكر ممتاز" loading="lazy" /><div class="b0000Badges"></div></div><div class="b0000CardInfo"><span class="b0000CardCat">لوازم الفطور والزيوت</span><a href="/ar/sizma-zeytinyagi/" class="b0000CardName">زيت زيتون بكر ممتاز</a><p class="b0000CardDesc">معصور على البارد من حصاد أول، في زجاجة زجاجية، للسلطات والفطور.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">380 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="t2wg2wobra" data-mx-name="زيت زيتون بكر ممتاز" data-mx-price="380" data-mx-img="/img/gida-urun-zeytinyagi.webp" data-mx-url="/ar/sizma-zeytinyagi/" aria-label="أضف إلى السلة: زيت زيتون بكر ممتاز"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="kahvalti" data-stock="in_stock" data-price="190" data-mx-id="ivgst7600z" data-mx-name="دبس العنب (بكمز)" data-mx-price="190" data-mx-img="/img/gida-urun-pekmez.webp" data-mx-url="/ar/uzum-pekmezi/"><div class="b0000CardImage"><img src="/img/gida-urun-pekmez.webp" alt="دبس العنب (بكمز)" loading="lazy" /><div class="b0000Badges"></div></div><div class="b0000CardInfo"><span class="b0000CardCat">لوازم الفطور والزيوت</span><a href="/ar/uzum-pekmezi/" class="b0000CardName">دبس العنب (بكمز)</a><p class="b0000CardDesc">يُصنع بغلي عصير العنب بالطريقة التقليدية؛ يُستخدم في الفطور والحلويات.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">190 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="ivgst7600z" data-mx-name="دبس العنب (بكمز)" data-mx-price="190" data-mx-img="/img/gida-urun-pekmez.webp" data-mx-url="/ar/uzum-pekmezi/" aria-label="أضف إلى السلة: دبس العنب (بكمز)"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="tatli" data-stock="in_stock" data-price="450" data-new="1" data-mx-id="5xhrcyjd7j" data-mx-name="بقلاوة بالفستق" data-mx-price="450" data-mx-img="/img/gida-urun-baklava.webp" data-mx-url="/ar/fistikli-baklava/"><div class="b0000CardImage"><img src="/img/gida-urun-baklava.webp" alt="بقلاوة بالفستق" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeNew">جديد</span></div></div><div class="b0000CardInfo"><span class="b0000CardCat">البقلاوة والمعجون</span><a href="/ar/fistikli-baklava/" class="b0000CardName">بقلاوة بالفستق</a><p class="b0000CardDesc">بقلاوة كلاسيكية بالقطر بطبقات مفرودة يدويًا وكثير من فستق عنتاب؛ 24 قطعة.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">450 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="5xhrcyjd7j" data-mx-name="بقلاوة بالفستق" data-mx-price="450" data-mx-img="/img/gida-urun-baklava.webp" data-mx-url="/ar/fistikli-baklava/" aria-label="أضف إلى السلة: بقلاوة بالفستق"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="tatli" data-stock="in_stock" data-price="340" data-mx-id="1f5dsbwmxs" data-mx-name="معجون فستق عنتاب" data-mx-price="340" data-mx-img="/img/gida-urun-fistik-3.webp" data-mx-url="/ar/antep-fistik-ezmesi/"><div class="b0000CardImage"><img src="/img/gida-urun-fistik-3.webp" alt="معجون فستق عنتاب" loading="lazy" /><div class="b0000Badges"></div></div><div class="b0000CardInfo"><span class="b0000CardCat">البقلاوة والمعجون</span><a href="/ar/antep-fistik-ezmesi/" class="b0000CardName">معجون فستق عنتاب</a><p class="b0000CardDesc">من فستق عنتاب المطحون مع قليل من السكر، يُستخدم مع الخبز والكريب والحلويات.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">340 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="1f5dsbwmxs" data-mx-name="معجون فستق عنتاب" data-mx-price="340" data-mx-img="/img/gida-urun-fistik-3.webp" data-mx-url="/ar/antep-fistik-ezmesi/" aria-label="أضف إلى السلة: معجون فستق عنتاب"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="fistik" data-stock="in_stock" data-price="520" data-mx-id="r42q99suri" data-mx-name="فستق عنتاب محمّص ومملّح (بقشره)" data-mx-price="520" data-mx-img="/img/gida-urun-fistik-2.webp" data-mx-url="/ar/kavrulmus-tuzlu-fistik/"><div class="b0000CardImage"><img src="/img/gida-urun-fistik-2.webp" alt="فستق عنتاب محمّص ومملّح (بقشره)" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeSale">تخفيض</span></div></div><div class="b0000CardInfo"><span class="b0000CardCat">فستق عنتاب</span><a href="/ar/kavrulmus-tuzlu-fistik/" class="b0000CardName">فستق عنتاب محمّص ومملّح (بقشره)</a><p class="b0000CardDesc">بقشره، محمّص في فرن حجري وخفيف الملوحة؛ يُقدَّم كوجبة خفيفة.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000OldPrice">580 ₺</span><span class="b0000Price">520 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="r42q99suri" data-mx-name="فستق عنتاب محمّص ومملّح (بقشره)" data-mx-price="520" data-mx-img="/img/gida-urun-fistik-2.webp" data-mx-url="/ar/kavrulmus-tuzlu-fistik/" aria-label="أضف إلى السلة: فستق عنتاب محمّص ومملّح (بقشره)"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="fistik" data-stock="in_stock" data-price="420" data-new="1" data-mx-id="us7tx58ndu" data-mx-name="فستق عنتاب نيء مقشّر" data-mx-price="420" data-mx-img="/img/gida-urun-fistik-1.webp" data-mx-url="/ar/ic-antep-fistigi/"><div class="b0000CardImage"><img src="/img/gida-urun-fistik-1.webp" alt="فستق عنتاب نيء مقشّر" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeNew">جديد</span></div></div><div class="b0000CardInfo"><span class="b0000CardCat">فستق عنتاب</span><a href="/ar/ic-antep-fistigi/" class="b0000CardName">فستق عنتاب نيء مقشّر</a><p class="b0000CardDesc">لبّ فستق أخضر نيء ومقشّر يدويًا، يُستخدم في المعجنات والحلويات والسلطات.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">420 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="us7tx58ndu" data-mx-name="فستق عنتاب نيء مقشّر" data-mx-price="420" data-mx-img="/img/gida-urun-fistik-1.webp" data-mx-url="/ar/ic-antep-fistigi/" aria-label="أضف إلى السلة: فستق عنتاب نيء مقشّر"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div>
+    <div class="b0000Card" data-category="kahvalti" data-stock="in_stock" data-price="990" data-brand="bagbozumu" data-brand-ad="Bağbozumu" data-mx-id="7layqbvps9" data-mx-name="علبة فطور محلية" data-mx-price="990" data-mx-img="/img/gida-tarif-2.webp" data-mx-url="/ar/yoresel-kahvalti-paketi/" data-mx-stok="var"><div class="b0000CardImage"><img src="/img/gida-tarif-2.webp" alt="علبة فطور محلية" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeSale">تخفيض</span></div><button type="button" class="b0000Fav" data-mx-favori-dugme aria-pressed="false" data-mx-etiket-ekle="أضف إلى المفضلة: علبة فطور محلية" data-mx-etiket-cikar="إزالة من المفضلة: علبة فطور محلية" aria-label="أضف إلى المفضلة: علبة فطور محلية" title="أضف إلى المفضلة"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button></div><div class="b0000CardInfo"><span class="b0000CardCat">لوازم الفطور والزيوت</span><a href="/ar/yoresel-kahvalti-paketi/" class="b0000CardName">علبة فطور محلية</a><p class="b0000CardDesc">دبس العنب وعسل الأزهار ومربى المشمش وزيت الزيتون البكر الممتاز في علبة واحدة؛ مناسبة كهدية.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000OldPrice">1.080 ₺</span><span class="b0000Price">990 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="7layqbvps9" data-mx-name="علبة فطور محلية" data-mx-price="990" data-mx-img="/img/gida-tarif-2.webp" data-mx-url="/ar/yoresel-kahvalti-paketi/" aria-label="أضف إلى السلة: علبة فطور محلية"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="kahvalti" data-stock="in_stock" data-price="150" data-brand="bagbozumu" data-brand-ad="Bağbozumu" data-mx-id="tm15kl5gtq" data-mx-name="مربى المشمش" data-mx-price="150" data-mx-img="/img/gida-urun-recel.webp" data-mx-url="/ar/kayisi-recel/" data-mx-stok="var" data-mx-kademe="[{&quot;min&quot;:3,&quot;indirimYuzde&quot;:5},{&quot;min&quot;:6,&quot;indirimYuzde&quot;:10},{&quot;min&quot;:12,&quot;indirimYuzde&quot;:15}]"><div class="b0000CardImage"><img src="/img/gida-urun-recel.webp" alt="مربى المشمش" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeKademe" title="خصم الكمية: 3+ −5% · 6+ −10% · 12+ −15%"><bdi dir="ltr">3+</bdi> قطعة <bdi dir="ltr">−5%</bdi></span><span class="b0000Badge b0000BadgeKampanya" data-mx-kampanya-rozet="kahvaltilik-3al2" title="على مربى المشمش وعسل الأزهار ودبس العنب؛ يمكنك المزج بينها."><span class="material-symbols-outlined" aria-hidden="true">local_offer</span>اشترِ 3 وادفع 2</span></div><button type="button" class="b0000Fav" data-mx-favori-dugme aria-pressed="false" data-mx-etiket-ekle="أضف إلى المفضلة: مربى المشمش" data-mx-etiket-cikar="إزالة من المفضلة: مربى المشمش" aria-label="أضف إلى المفضلة: مربى المشمش" title="أضف إلى المفضلة"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button></div><div class="b0000CardInfo"><span class="b0000CardCat">لوازم الفطور والزيوت</span><a href="/ar/kayisi-recel/" class="b0000CardName">مربى المشمش</a><p class="b0000CardDesc">مربى مشمش بطريقة منزلية، نصفه فاكهة، في برطمان زجاجي بغطاء قماشي.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">150 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="tm15kl5gtq" data-mx-name="مربى المشمش" data-mx-price="150" data-mx-img="/img/gida-urun-recel.webp" data-mx-url="/ar/kayisi-recel/" aria-label="أضف إلى السلة: مربى المشمش"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="kahvalti" data-stock="in_stock" data-price="360" data-new="1" data-brand="ege-hasadi" data-brand-ad="Ege Hasadı" data-mx-id="fjhafo152s" data-mx-name="عسل أزهار" data-mx-price="360" data-mx-img="/img/gida-urun-bal.webp" data-mx-url="/ar/cicek-bali/" data-mx-stok="var" data-mx-kademe="[{&quot;min&quot;:2,&quot;indirimYuzde&quot;:5},{&quot;min&quot;:5,&quot;indirimYuzde&quot;:10}]"><div class="b0000CardImage"><img src="/img/gida-urun-bal.webp" alt="عسل أزهار" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeNew">جديد</span><span class="b0000Badge b0000BadgeKademe" title="خصم الكمية: 2+ −5% · 5+ −10%"><bdi dir="ltr">2+</bdi> قطعة <bdi dir="ltr">−5%</bdi></span><span class="b0000Badge b0000BadgeKampanya" data-mx-kampanya-rozet="kahvaltilik-3al2" title="على مربى المشمش وعسل الأزهار ودبس العنب؛ يمكنك المزج بينها."><span class="material-symbols-outlined" aria-hidden="true">local_offer</span>اشترِ 3 وادفع 2</span></div><button type="button" class="b0000Fav" data-mx-favori-dugme aria-pressed="false" data-mx-etiket-ekle="أضف إلى المفضلة: عسل أزهار" data-mx-etiket-cikar="إزالة من المفضلة: عسل أزهار" aria-label="أضف إلى المفضلة: عسل أزهار" title="أضف إلى المفضلة"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button></div><div class="b0000CardInfo"><span class="b0000CardCat">لوازم الفطور والزيوت</span><a href="/ar/cicek-bali/" class="b0000CardName">عسل أزهار</a><p class="b0000CardDesc">عسل أزهار جبلية مصفّى دون أي إضافات، في برطمان زجاجي.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">360 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="fjhafo152s" data-mx-name="عسل أزهار" data-mx-price="360" data-mx-img="/img/gida-urun-bal.webp" data-mx-url="/ar/cicek-bali/" aria-label="أضف إلى السلة: عسل أزهار"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="kahvalti" data-stock="in_stock" data-price="380" data-brand="ege-hasadi" data-brand-ad="Ege Hasadı" data-mx-id="t2wg2wobra" data-mx-name="زيت زيتون بكر ممتاز" data-mx-price="380" data-mx-img="/img/gida-urun-zeytinyagi.webp" data-mx-url="/ar/sizma-zeytinyagi/" data-mx-stok="var" data-mx-kademe="[{&quot;min&quot;:2,&quot;indirimYuzde&quot;:5},{&quot;min&quot;:4,&quot;indirimYuzde&quot;:10}]"><div class="b0000CardImage"><img src="/img/gida-urun-zeytinyagi.webp" alt="زيت زيتون بكر ممتاز" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeKademe" title="خصم الكمية: 2+ −5% · 4+ −10%"><bdi dir="ltr">2+</bdi> قطعة <bdi dir="ltr">−5%</bdi></span></div><button type="button" class="b0000Fav" data-mx-favori-dugme aria-pressed="false" data-mx-etiket-ekle="أضف إلى المفضلة: زيت زيتون بكر ممتاز" data-mx-etiket-cikar="إزالة من المفضلة: زيت زيتون بكر ممتاز" aria-label="أضف إلى المفضلة: زيت زيتون بكر ممتاز" title="أضف إلى المفضلة"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button></div><div class="b0000CardInfo"><span class="b0000CardCat">لوازم الفطور والزيوت</span><a href="/ar/sizma-zeytinyagi/" class="b0000CardName">زيت زيتون بكر ممتاز</a><p class="b0000CardDesc">معصور على البارد من حصاد أول، في زجاجة زجاجية، للسلطات والفطور.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">380 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="t2wg2wobra" data-mx-name="زيت زيتون بكر ممتاز" data-mx-price="380" data-mx-img="/img/gida-urun-zeytinyagi.webp" data-mx-url="/ar/sizma-zeytinyagi/" aria-label="أضف إلى السلة: زيت زيتون بكر ممتاز"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="kahvalti" data-stock="in_stock" data-price="190" data-brand="bagbozumu" data-brand-ad="Bağbozumu" data-mx-id="ivgst7600z" data-mx-name="دبس العنب (بكمز)" data-mx-price="190" data-mx-img="/img/gida-urun-pekmez.webp" data-mx-url="/ar/uzum-pekmezi/" data-mx-stok="var" data-mx-kademe="[{&quot;min&quot;:3,&quot;indirimYuzde&quot;:5}]"><div class="b0000CardImage"><img src="/img/gida-urun-pekmez.webp" alt="دبس العنب (بكمز)" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeKademe" title="خصم الكمية: 3+ −5%"><bdi dir="ltr">3+</bdi> قطعة <bdi dir="ltr">−5%</bdi></span><span class="b0000Badge b0000BadgeKampanya" data-mx-kampanya-rozet="kahvaltilik-3al2" title="على مربى المشمش وعسل الأزهار ودبس العنب؛ يمكنك المزج بينها."><span class="material-symbols-outlined" aria-hidden="true">local_offer</span>اشترِ 3 وادفع 2</span></div><button type="button" class="b0000Fav" data-mx-favori-dugme aria-pressed="false" data-mx-etiket-ekle="أضف إلى المفضلة: دبس العنب (بكمز)" data-mx-etiket-cikar="إزالة من المفضلة: دبس العنب (بكمز)" aria-label="أضف إلى المفضلة: دبس العنب (بكمز)" title="أضف إلى المفضلة"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button></div><div class="b0000CardInfo"><span class="b0000CardCat">لوازم الفطور والزيوت</span><a href="/ar/uzum-pekmezi/" class="b0000CardName">دبس العنب (بكمز)</a><p class="b0000CardDesc">يُصنع بغلي عصير العنب بالطريقة التقليدية؛ يُستخدم في الفطور والحلويات.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">190 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="ivgst7600z" data-mx-name="دبس العنب (بكمز)" data-mx-price="190" data-mx-img="/img/gida-urun-pekmez.webp" data-mx-url="/ar/uzum-pekmezi/" aria-label="أضف إلى السلة: دبس العنب (بكمز)"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="tatli" data-stock="in_stock" data-price="450" data-new="1" data-brand="antep-sofrasi" data-brand-ad="Antep Sofrası" data-mx-id="5xhrcyjd7j" data-mx-name="بقلاوة بالفستق" data-mx-price="450" data-mx-img="/img/gida-urun-baklava.webp" data-mx-url="/ar/fistikli-baklava/" data-mx-stok="var"><div class="b0000CardImage"><img src="/img/gida-urun-baklava.webp" alt="بقلاوة بالفستق" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeNew">جديد</span></div><button type="button" class="b0000Fav" data-mx-favori-dugme aria-pressed="false" data-mx-etiket-ekle="أضف إلى المفضلة: بقلاوة بالفستق" data-mx-etiket-cikar="إزالة من المفضلة: بقلاوة بالفستق" aria-label="أضف إلى المفضلة: بقلاوة بالفستق" title="أضف إلى المفضلة"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button></div><div class="b0000CardInfo"><span class="b0000CardCat">البقلاوة والمعجون</span><a href="/ar/fistikli-baklava/" class="b0000CardName">بقلاوة بالفستق</a><p class="b0000CardDesc">بقلاوة كلاسيكية بالقطر بطبقات مفرودة يدويًا وكثير من فستق عنتاب؛ 24 قطعة.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">450 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="5xhrcyjd7j" data-mx-name="بقلاوة بالفستق" data-mx-price="450" data-mx-img="/img/gida-urun-baklava.webp" data-mx-url="/ar/fistikli-baklava/" aria-label="أضف إلى السلة: بقلاوة بالفستق"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="tatli" data-stock="in_stock" data-price="340" data-brand="antep-sofrasi" data-brand-ad="Antep Sofrası" data-mx-id="1f5dsbwmxs" data-mx-name="معجون فستق عنتاب" data-mx-price="340" data-mx-img="/img/gida-urun-fistik-3.webp" data-mx-url="/ar/antep-fistik-ezmesi/" data-mx-stok="var"><div class="b0000CardImage"><img src="/img/gida-urun-fistik-3.webp" alt="معجون فستق عنتاب" loading="lazy" /><div class="b0000Badges"></div><button type="button" class="b0000Fav" data-mx-favori-dugme aria-pressed="false" data-mx-etiket-ekle="أضف إلى المفضلة: معجون فستق عنتاب" data-mx-etiket-cikar="إزالة من المفضلة: معجون فستق عنتاب" aria-label="أضف إلى المفضلة: معجون فستق عنتاب" title="أضف إلى المفضلة"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button></div><div class="b0000CardInfo"><span class="b0000CardCat">البقلاوة والمعجون</span><a href="/ar/antep-fistik-ezmesi/" class="b0000CardName">معجون فستق عنتاب</a><p class="b0000CardDesc">من فستق عنتاب المطحون مع قليل من السكر، يُستخدم مع الخبز والكريب والحلويات.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">340 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="1f5dsbwmxs" data-mx-name="معجون فستق عنتاب" data-mx-price="340" data-mx-img="/img/gida-urun-fistik-3.webp" data-mx-url="/ar/antep-fistik-ezmesi/" aria-label="أضف إلى السلة: معجون فستق عنتاب"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="fistik" data-stock="in_stock" data-price="520" data-brand="antep-sofrasi" data-brand-ad="Antep Sofrası" data-mx-id="r42q99suri" data-mx-name="فستق عنتاب محمّص ومملّح (بقشره)" data-mx-price="520" data-mx-img="/img/gida-urun-fistik-2.webp" data-mx-url="/ar/kavrulmus-tuzlu-fistik/" data-mx-stok="var" data-mx-kademe="[{&quot;min&quot;:2,&quot;indirimYuzde&quot;:5},{&quot;min&quot;:5,&quot;indirimYuzde&quot;:10}]"><div class="b0000CardImage"><img src="/img/gida-urun-fistik-2.webp" alt="فستق عنتاب محمّص ومملّح (بقشره)" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeSale">تخفيض</span><span class="b0000Badge b0000BadgeKademe" title="خصم الكمية: 2+ −5% · 5+ −10%"><bdi dir="ltr">2+</bdi> قطعة <bdi dir="ltr">−5%</bdi></span><span class="b0000Badge b0000BadgeKampanya" data-mx-kampanya-rozet="fistik-4al3" title="على الفستق المحمص والمقشر."><span class="material-symbols-outlined" aria-hidden="true">local_offer</span>اشترِ 4 وادفع 3</span></div><button type="button" class="b0000Fav" data-mx-favori-dugme aria-pressed="false" data-mx-etiket-ekle="أضف إلى المفضلة: فستق عنتاب محمّص ومملّح (بقشره)" data-mx-etiket-cikar="إزالة من المفضلة: فستق عنتاب محمّص ومملّح (بقشره)" aria-label="أضف إلى المفضلة: فستق عنتاب محمّص ومملّح (بقشره)" title="أضف إلى المفضلة"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button></div><div class="b0000CardInfo"><span class="b0000CardCat">فستق عنتاب</span><a href="/ar/kavrulmus-tuzlu-fistik/" class="b0000CardName">فستق عنتاب محمّص ومملّح (بقشره)</a><p class="b0000CardDesc">بقشره، محمّص في فرن حجري وخفيف الملوحة؛ يُقدَّم كوجبة خفيفة.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000OldPrice">580 ₺</span><span class="b0000Price">520 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="r42q99suri" data-mx-name="فستق عنتاب محمّص ومملّح (بقشره)" data-mx-price="520" data-mx-img="/img/gida-urun-fistik-2.webp" data-mx-url="/ar/kavrulmus-tuzlu-fistik/" aria-label="أضف إلى السلة: فستق عنتاب محمّص ومملّح (بقشره)"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div><div class="b0000Card" data-category="fistik" data-stock="in_stock" data-price="420" data-new="1" data-brand="antep-sofrasi" data-brand-ad="Antep Sofrası" data-mx-id="us7tx58ndu" data-mx-name="فستق عنتاب نيء مقشّر" data-mx-price="420" data-mx-img="/img/gida-urun-fistik-1.webp" data-mx-url="/ar/ic-antep-fistigi/" data-mx-stok="var" data-mx-kademe="[{&quot;min&quot;:3,&quot;indirimYuzde&quot;:5},{&quot;min&quot;:5,&quot;indirimYuzde&quot;:10}]"><div class="b0000CardImage"><img src="/img/gida-urun-fistik-1.webp" alt="فستق عنتاب نيء مقشّر" loading="lazy" /><div class="b0000Badges"><span class="b0000Badge b0000BadgeNew">جديد</span><span class="b0000Badge b0000BadgeKademe" title="خصم الكمية: 3+ −5% · 5+ −10%"><bdi dir="ltr">3+</bdi> قطعة <bdi dir="ltr">−5%</bdi></span><span class="b0000Badge b0000BadgeKampanya" data-mx-kampanya-rozet="fistik-4al3" title="على الفستق المحمص والمقشر."><span class="material-symbols-outlined" aria-hidden="true">local_offer</span>اشترِ 4 وادفع 3</span></div><button type="button" class="b0000Fav" data-mx-favori-dugme aria-pressed="false" data-mx-etiket-ekle="أضف إلى المفضلة: فستق عنتاب نيء مقشّر" data-mx-etiket-cikar="إزالة من المفضلة: فستق عنتاب نيء مقشّر" aria-label="أضف إلى المفضلة: فستق عنتاب نيء مقشّر" title="أضف إلى المفضلة"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button></div><div class="b0000CardInfo"><span class="b0000CardCat">فستق عنتاب</span><a href="/ar/ic-antep-fistigi/" class="b0000CardName">فستق عنتاب نيء مقشّر</a><p class="b0000CardDesc">لبّ فستق أخضر نيء ومقشّر يدويًا، يُستخدم في المعجنات والحلويات والسلطات.</p><div class="b0000CardBottom"><div class="b0000CardPrice"><span class="b0000Price">420 ₺</span></div><button type="button" class="b0000AddCart" onclick="b0000AddCart(this, event)" data-mx-id="us7tx58ndu" data-mx-name="فستق عنتاب نيء مقشّر" data-mx-price="420" data-mx-img="/img/gida-urun-fistik-1.webp" data-mx-url="/ar/ic-antep-fistigi/" aria-label="أضف إلى السلة: فستق عنتاب نيء مقشّر"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span>أضف إلى السلة</span></button></div></div></div>
   </div>
   <div class="b0000Empty" data-vt-empty role="status" hidden><p>لم يتم العثور على منتجات مطابقة لبحثك.</p><button type="button" class="b0000Chip" data-vt-reset>مسح عوامل التصفية</button></div>
 </div>
@@ -1111,15 +1130,15 @@ function b0000AddCart(btn, ev) {
   <p class="f0003-dk-text">تم إعداد هذا العرض التجريبي بواسطة <bdi class="f0003-dk-brand" dir="ltr">Webyapar</bdi> — <a class="f0003-dk-cta" href="https://webyapar.com/temalar#gida" target="_blank" rel="noopener noreferrer"><span>اطلب هذا القالب</span><span class="mx-visually-hidden"> (يفتح في علامة تبويب جديدة)</span><span class="material-symbols-outlined mx-flip f0003-dk-arrow" aria-hidden="true">arrow_forward</span></a></p>
 </div>
 
-<nav class="wm-yasal" aria-label="الشركة والشؤون القانونية" style="box-sizing:border-box;width:100%;max-width:100%;padding:12px 16px;background:var(--mx-site-bg, #FBFAF3);color:var(--mx-site-text, #111111);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere"><strong style="color:var(--mx-site-text, #111111)">الشركة والشؤون القانونية</strong><a href="/ar/misyon/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">المهمة</a><a href="/ar/vizyon/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">الرؤية</a><a href="/ar/kalitepolitikamiz/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">سياسة الجودة</a><a href="/ar/kisiselveriler/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">البيانات الشخصية</a><a href="/ar/kullanicahaklari/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">حقوق المستخدم</a><a href="/ar/yasaluyari/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">إشعار قانوني</a><a href="/ar/cerez-politikasi/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">سياسة ملفات تعريف الارتباط</a></nav></div>
+<nav class="wm-yasal" aria-label="الشركة والشؤون القانونية" style="box-sizing:border-box;width:100%;max-width:100%;padding:12px 16px;background:var(--mx-site-bg, #FBFAF3);color:var(--mx-site-text, #111111);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere"><strong style="color:var(--mx-site-text, #111111)">الشركة والشؤون القانونية</strong><a href="/ar/misyon/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">المهمة</a><a href="/ar/vizyon/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">الرؤية</a><a href="/ar/kalitepolitikamiz/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">سياسة الجودة</a><a href="/ar/kisiselveriler/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">البيانات الشخصية</a><a href="/ar/kullanicahaklari/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">حقوق المستخدم</a><a href="/ar/yasaluyari/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">إشعار قانوني</a><a href="/ar/cerez-politikasi/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">سياسة ملفات تعريف الارتباط</a><a href="#" role="button" class="wm-cerez-tercih" data-mx-cerez-tercih style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">تفضيلات ملفات تعريف الارتباط</a></nav></div>
 
   <script>document.addEventListener("DOMContentLoaded",function(){var ub=document.querySelector(".h0001-user-buttons"),mm=document.querySelector(".h0001-main-menu"),hd=document.querySelector("header");if(!ub||!mm||!hd)return;var dil=(document.documentElement.lang||"tr").slice(0,2),lb={tr:"Menü",en:"Menu",ar:"القائمة"}[dil]||"Menu";var b=document.createElement("button");b.type="button";b.className="gida-burger";b.setAttribute("aria-label",lb);b.setAttribute("aria-expanded","false");b.innerHTML="<span class=\"material-symbols-outlined\" aria-hidden=\"true\">menu</span>"+lb;ub.insertBefore(b,ub.firstChild);var p=document.createElement("nav");p.className="gida-mm";p.setAttribute("aria-label",lb);var seen={};function ekle(a){var h=a.getAttribute("href");if(!h||seen[h])return;seen[h]=1;var c=document.createElement("a");c.href=h;c.textContent=a.textContent.trim();p.appendChild(c)}mm.querySelectorAll("a").forEach(ekle);document.querySelectorAll(".h0001-top-right > a, .h0001-top-right a:not([hreflang])").forEach(function(a){if(!a.closest(".wm-langbar"))ekle(a)});var d=document.createElement("div");d.className="gida-dil";document.querySelectorAll(".wm-langbar a").forEach(function(a){var c=document.createElement("a");c.href=a.getAttribute("href");c.textContent=a.textContent.trim();d.appendChild(c)});if(d.children.length)p.appendChild(d);hd.appendChild(p);b.addEventListener("click",function(){var o=p.classList.toggle("gida-acik");b.setAttribute("aria-expanded",o?"true":"false")})});</script>
 
   <script defer src="/src/swiper-bundle.min.js"></script>
-  <script defer src="/src/mx-ui.js?v=phy6t"></script>
-  <script defer src="/src/mx-store.js?v=phy6t"></script>
-  <script defer type="text/javascript" src="/src/js.js?v=phy6t"></script>
-  <script defer src="/src/cookie.js?v=phy6t"></script>
+  <script defer src="/src/mx-ui.js?v=7c1713d5"></script>
+  <script defer src="/src/mx-store.js?v=f12466fe"></script>
+  <script defer type="text/javascript" src="/src/js.js?v=b2eba89f"></script>
+  <script defer src="/src/cookie.js?v=2d1346e5"></script>
 
 </body>
 

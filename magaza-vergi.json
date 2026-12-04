@@ -1,0 +1,64 @@
+{
+  "surum": 1,
+  "varsayilanOran": 20,
+  "kargoOrani": 20,
+  "siniflar": [
+    {
+      "id": "temel-gida",
+      "ad": {
+        "tr": "Temel gıda",
+        "en": "Basic foodstuffs",
+        "ar": "المواد الغذائية الأساسية"
+      },
+      "oran": 1
+    },
+    {
+      "id": "standart",
+      "ad": {
+        "tr": "Genel oran",
+        "en": "Standard rate",
+        "ar": "النسبة العامة"
+      },
+      "oran": 20
+    }
+  ],
+  "vergisiz": [],
+  "urunler": {
+    "7layqbvps9": {
+      "sinif": "temel-gida",
+      "oran": 1
+    },
+    "tm15kl5gtq": {
+      "sinif": "temel-gida",
+      "oran": 1
+    },
+    "fjhafo152s": {
+      "sinif": "temel-gida",
+      "oran": 1
+    },
+    "t2wg2wobra": {
+      "sinif": "temel-gida",
+      "oran": 1
+    },
+    "ivgst7600z": {
+      "sinif": "temel-gida",
+      "oran": 1
+    },
+    "5xhrcyjd7j": {
+      "sinif": "temel-gida",
+      "oran": 1
+    },
+    "1f5dsbwmxs": {
+      "sinif": "temel-gida",
+      "oran": 1
+    },
+    "r42q99suri": {
+      "sinif": "temel-gida",
+      "oran": 1
+    },
+    "us7tx58ndu": {
+      "sinif": "temel-gida",
+      "oran": 1
+    }
+  }
+}

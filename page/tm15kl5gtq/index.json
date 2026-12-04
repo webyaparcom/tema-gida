@@ -39,7 +39,7 @@
     "ar": "مربى المشمش"
   },
   "date": "2026-10-30T18:55:15.159Z",
-  "update": "2026-11-12T07:35:49.124Z",
+  "update": "2026-12-03T21:48:51.566Z",
   "desc": {
     "net": "380 g",
     "mense": "Gaziantep",
@@ -51,5 +51,28 @@
   "stock_status": "in_stock",
   "image": "/img/gida-urun-recel.webp",
   "badges": [],
-  "sku": "kayisi-recel"
+  "sku": "kayisi-recel",
+  "brand": "Bağbozumu",
+  "adetIndirim": [
+    {
+      "min": 3,
+      "indirimYuzde": 5
+    },
+    {
+      "min": 6,
+      "indirimYuzde": 10
+    },
+    {
+      "min": 12,
+      "indirimYuzde": 15
+    }
+  ],
+  "agirlik": 0.45,
+  "boyut": {
+    "en": 10,
+    "boy": 10,
+    "yukseklik": 12
+  },
+  "vergiSinifi": "temel-gida",
+  "kdvOrani": 1
 }

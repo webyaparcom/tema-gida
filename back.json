@@ -1,17 +1,30 @@
 {
-  "name": "Back",
-  "path": "back",
-  "modulestatus": {
-    "body": true,
-    "icon": true,
-    "detail": false
-  },
-  "desing": {
-    "header": [],
-    "body": [],
-    "footer": []
-  },
   "data": [
+    {
+      "id": "v36o4cbpbo",
+      "name": {
+        "tr": "Karşılaştır",
+        "en": "Compare",
+        "ar": "المقارنة"
+      },
+      "description": {
+        "tr": "Seçtiğiniz ürünleri yan yana karşılaştırın.",
+        "en": "Compare the products you picked side by side.",
+        "ar": "قارن المنتجات التي اخترتها جنبًا إلى جنب."
+      },
+      "path": "karsilastir",
+      "icon": "compare_arrows",
+      "category": "",
+      "status": "play",
+      "desing": {
+        "header": [],
+        "body": [
+          "y24gy5"
+        ],
+        "footer": []
+      },
+      "index": 0
+    },
     {
       "id": "bck_login",
       "name": {
@@ -35,7 +48,7 @@
         ],
         "footer": []
       },
-      "index": 0
+      "index": 1
     },
     {
       "id": "bck_kayit",
@@ -60,7 +73,7 @@
         ],
         "footer": []
       },
-      "index": 1
+      "index": 2
     },
     {
       "id": "bck_sifre",
@@ -85,7 +98,7 @@
         ],
         "footer": []
       },
-      "index": 2
+      "index": 3
     },
     {
       "id": "bck_sepet",
@@ -110,7 +123,7 @@
         ],
         "footer": []
       },
-      "index": 3
+      "index": 4
     },
     {
       "id": "bck_odeme",
@@ -135,7 +148,7 @@
         ],
         "footer": []
       },
-      "index": 4
+      "index": 5
     },
     {
       "id": "bck_onay",
@@ -160,8 +173,18 @@
         ],
         "footer": []
       },
-      "index": 5
+      "index": 6
     }
   ],
-  "desc": []
+  "desc": [],
+  "desing": {
+    "header": [],
+    "body": [],
+    "footer": []
+  },
+  "modulestatus": {
+    "body": true,
+    "icon": true,
+    "detail": false
+  }
 }

@@ -1,0 +1,236 @@
+{
+  "surum": 1,
+  "kesimSaati": "12:00",
+  "hazirlikGun": 0,
+  "kargoGunleri": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "teslimGunleri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "tatiller": [
+    "2027-01-01",
+    "2027-04-23",
+    "2027-05-01",
+    "2027-05-19",
+    "2027-07-15",
+    "2027-08-30",
+    "2027-10-29"
+  ],
+  "saatDilimi": 180,
+  "varsayilanBolge": "istanbul",
+  "bolgeler": [
+    {
+      "id": "dogu-guneydogu",
+      "ad": {
+        "tr": "Doğu ve Güneydoğu Anadolu",
+        "en": "Eastern & Southeastern Anatolia",
+        "ar": "شرق وجنوب شرق الأناضول"
+      },
+      "min": 1,
+      "max": 2,
+      "iller": [
+        "Erzurum",
+        "Erzincan",
+        "Kars",
+        "Ardahan",
+        "Iğdır",
+        "Ağrı",
+        "Van",
+        "Muş",
+        "Bitlis",
+        "Bingöl",
+        "Tunceli",
+        "Elazığ",
+        "Malatya",
+        "Hakkari",
+        "Gaziantep",
+        "Şanlıurfa",
+        "Diyarbakır",
+        "Mardin",
+        "Batman",
+        "Siirt",
+        "Şırnak",
+        "Adıyaman",
+        "Kilis"
+      ],
+      "kargoEk": 0
+    },
+    {
+      "id": "akdeniz",
+      "ad": {
+        "tr": "Akdeniz",
+        "en": "Mediterranean",
+        "ar": "البحر المتوسط"
+      },
+      "min": 1,
+      "max": 2,
+      "iller": [
+        "Antalya",
+        "Mersin",
+        "Adana",
+        "Hatay",
+        "Osmaniye",
+        "Kahramanmaraş",
+        "Isparta",
+        "Burdur"
+      ],
+      "kargoEk": 5
+    },
+    {
+      "id": "ic-anadolu",
+      "ad": {
+        "tr": "İç Anadolu",
+        "en": "Central Anatolia",
+        "ar": "وسط الأناضول"
+      },
+      "min": 2,
+      "max": 3,
+      "iller": [
+        "Ankara",
+        "Konya",
+        "Kayseri",
+        "Eskişehir",
+        "Sivas",
+        "Yozgat",
+        "Kırşehir",
+        "Kırıkkale",
+        "Aksaray",
+        "Niğde",
+        "Nevşehir",
+        "Karaman",
+        "Çankırı"
+      ],
+      "kargoEk": 10
+    },
+    {
+      "id": "istanbul",
+      "ad": {
+        "tr": "İstanbul",
+        "en": "Istanbul",
+        "ar": "إسطنبول"
+      },
+      "min": 2,
+      "max": 3,
+      "iller": [
+        "İstanbul"
+      ],
+      "kargoEk": 15
+    },
+    {
+      "id": "marmara",
+      "ad": {
+        "tr": "Marmara",
+        "en": "Marmara",
+        "ar": "مرمرة"
+      },
+      "min": 2,
+      "max": 3,
+      "iller": [
+        "Edirne",
+        "Kırklareli",
+        "Tekirdağ",
+        "Kocaeli",
+        "Sakarya",
+        "Yalova",
+        "Bursa",
+        "Balıkesir",
+        "Çanakkale",
+        "Bilecik"
+      ],
+      "kargoEk": 15
+    },
+    {
+      "id": "ege",
+      "ad": {
+        "tr": "Ege",
+        "en": "Aegean",
+        "ar": "بحر إيجة"
+      },
+      "min": 2,
+      "max": 3,
+      "iller": [
+        "İzmir",
+        "Manisa",
+        "Aydın",
+        "Denizli",
+        "Muğla",
+        "Uşak",
+        "Kütahya",
+        "Afyonkarahisar"
+      ],
+      "kargoEk": 15
+    },
+    {
+      "id": "karadeniz",
+      "ad": {
+        "tr": "Karadeniz",
+        "en": "Black Sea",
+        "ar": "البحر الأسود"
+      },
+      "min": 2,
+      "max": 4,
+      "iller": [
+        "Zonguldak",
+        "Bartın",
+        "Karabük",
+        "Bolu",
+        "Düzce",
+        "Kastamonu",
+        "Sinop",
+        "Samsun",
+        "Amasya",
+        "Tokat",
+        "Çorum",
+        "Ordu",
+        "Giresun",
+        "Trabzon",
+        "Rize",
+        "Artvin",
+        "Gümüşhane",
+        "Bayburt"
+      ],
+      "kargoEk": 20
+    }
+  ],
+  "kargo": {
+    "desiBolen": 3000,
+    "varsayilanDesi": 1,
+    "ucretsizEsik": 500,
+    "desiEk": 4.5,
+    "baremler": [
+      {
+        "desi": 1,
+        "ucret": 49.9
+      },
+      {
+        "desi": 3,
+        "ucret": 59.9
+      },
+      {
+        "desi": 5,
+        "ucret": 69.9
+      },
+      {
+        "desi": 10,
+        "ucret": 89.9
+      },
+      {
+        "desi": 20,
+        "ucret": 129.9
+      },
+      {
+        "desi": 30,
+        "ucret": 169.9
+      }
+    ]
+  }
+}
