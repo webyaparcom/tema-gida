@@ -1,0 +1,52 @@
+{
+  "name": "Marka Sayfasi",
+  "description": "Musteri tarafinda marka (uretici) sayfasi. Marka adi basligi, istege bagli marka logosu ve aciklamasi, o markanin urun listesi (vitrin kartlari, sepete ekle), diger marka sayfalarina baglanti ve Brand + ItemList JSON-LD. Marka sayfa yolundan (page.path = marka slug) ya da desing.marka'dan secilir; tek ornek birden cok marka sayfasinda kullanilabilir.",
+  "version": "1.0.0",
+  "icon": "verified",
+  "category": "e-commerce",
+  "desing": {
+    "color": "#333333",
+    "bgcolor": "#ffffff",
+    "bordercolor": "#e0e0e0",
+    "pricecolor": "#e53935",
+    "oldpricecolor": "#999999",
+    "badgecolor": "#ffffff",
+    "badgebg-new": "#4caf50",
+    "badgebg-sale": "#ff9800",
+    "buttonbg": "#2196f3",
+    "buttoncolor": "#ffffff",
+    "accentbg": "#f4f7fb",
+    "currency": "₺",
+    "marka": "",
+    "tumUrunlerYolu": "urunler",
+    "descLength": 110,
+    "eyebrow": { "tr": "Marka", "en": "Brand", "ar": "العلامة التجارية" },
+    "resultCount": { "tr": "ürün", "en": "products", "ar": "منتجات" },
+    "addToCart": { "tr": "Sepete Ekle", "en": "Add to Cart", "ar": "أضف إلى السلة" },
+    "soldOutText": { "tr": "Tükendi", "en": "Sold Out", "ar": "نفدت الكمية" },
+    "newText": { "tr": "Yeni", "en": "New", "ar": "جديد" },
+    "saleText": { "tr": "İndirim", "en": "Sale", "ar": "خصم" },
+    "otherBrands": { "tr": "Diğer markalar", "en": "Other brands", "ar": "علامات تجارية أخرى" },
+    "allProducts": { "tr": "Tüm ürünler", "en": "All products", "ar": "كل المنتجات" },
+    "noProducts": { "tr": "Bu markanın şu an satışta ürünü yok.", "en": "This brand has no products on sale right now.", "ar": "لا توجد منتجات معروضة لهذه العلامة التجارية حاليًا." }
+  },
+  "data": {
+    "markalar": [
+      {
+        "slug": "antep-sofrasi",
+        "ad": "Antep Sofrası",
+        "logo": "",
+        "aciklama": {
+          "tr": "Gaziantep fıstığı ve fıstıklı tatlılarda üç kuşaklık usta işi.",
+          "en": "Three generations of craft in Gaziantep pistachios and pistachio sweets.",
+          "ar": "ثلاثة أجيال من الحرفة في فستق غازي عنتاب وحلويات الفستق."
+        }
+      }
+    ]
+  },
+  "veri": {
+    "statik": true,
+    "dinamik": false,
+    "kaynak": "products.brand + desing/data.markalar"
+  }
+}

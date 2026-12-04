@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-24T21:00:00.000Z",
+  "id": "ngftr1w93y",
+  "path": "bagbozumu",
+  "name": {
+    "tr": "Bağbozumu",
+    "en": "Bağbozumu",
+    "ar": "Bağbozumu"
+  },
+  "status": "play",
+  "category": "",
+  "url": "",
+  "index": 6,
+  "icon": "sell",
+  "menu": false,
+  "desing": {
+    "header": [],
+    "body": [
+      "agtrpl"
+    ],
+    "footer": []
+  },
+  "pathnext": "",
+  "description": {
+    "tr": "Bağdan ve bahçeden katkısız reçel, pekmez ve kahvaltılıklar.",
+    "en": "Additive-free jams, molasses and breakfast goods from vineyard and orchard.",
+    "ar": "مربيات ودبس ومنتجات فطور خالية من الإضافات من الكروم والبساتين."
+  },
+  "title": {
+    "tr": "Bağbozumu ürünleri",
+    "en": "Bağbozumu products",
+    "ar": "منتجات Bağbozumu"
+  },
+  "keyword": {
+    "tr": "Bağbozumu, marka",
+    "en": "Bağbozumu, brand",
+    "ar": "Bağbozumu"
+  },
+  "text": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+  },
+  "update": "2026-11-24T21:00:00.000Z"
+}

@@ -74,7 +74,7 @@ function v2FilterProducts(list, filterKey) {
   var i;
   for (i = 0; i < list.length; i++) {
     var p = list[i];
-    if (!p || p.status === "stop") {
+    if (!p || (p.status === "stop" || p.status === "pause")) {
       continue;
     }
     var badges = p.badges || [];
@@ -167,7 +167,7 @@ function v2BuildPanel(products, filterKey, panelIndex, desing) {
   var i;
   for (i = 0; i < filtered.length && shown < v2Max; i++) {
     var p = v2Enrich(filtered[i]);
-    if (!p || p.status === "stop") {
+    if (!p || (p.status === "stop" || p.status === "pause")) {
       continue;
     }
     panelHtml += v2BuildCard(p, shown, desing);
@@ -213,7 +213,7 @@ if (tabMode && tabs.length > 0) {
   var si;
   for (si = 0; si < products.length && shownSingle < v2MaxSingle; si++) {
     var sp = v2Enrich(products[si]);
-    if (!sp || sp.status === "stop") {
+    if (!sp || (sp.status === "stop" || sp.status === "pause")) {
       continue;
     }
     backhtml += v2BuildCard(sp, shownSingle, desing);

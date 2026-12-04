@@ -444,6 +444,147 @@
     }
 }
 
+/* Favori + karsilastir (desing.favoriDugme / karsilastirDugme; parite #33/#34). Durum aria-pressed (MxStore yazar);
+   metin cifti (ekle/cikar) CSS ile secilir. Dolu karsilastirmada data-mx-dolu + canli bolge mesaji. */
+.modulexAksiyon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+.modulexAksBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid --bordercolor--;
+    border-radius: 999px;
+    background: --bgcolor--;
+    color: --color--;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.modulexAksBtn:hover {
+    border-color: --primarycolor--;
+    transform: translateY(-1px);
+}
+.modulexAksBtn:focus-visible {
+    outline: 2px solid --primarycolor--;
+    outline-offset: 2px;
+}
+.modulexAksBtn .material-symbols-outlined {
+    font-size: 22px;
+    font-variation-settings: "FILL" 0;
+}
+.modulexAksCikar,
+.modulexAksBtn[aria-pressed="true"] .modulexAksEkle {
+    display: none;
+}
+.modulexAksBtn[aria-pressed="true"] .modulexAksCikar {
+    display: inline;
+}
+.modulexAksBtn[aria-pressed="true"] {
+    border-color: --primarycolor--;
+    color: --primarycolor--;
+}
+.modulexAksFav[aria-pressed="true"] {
+    border-color: --favcolor--;
+    color: --favcolor--;
+}
+.modulexAksBtn[aria-pressed="true"] .material-symbols-outlined {
+    font-variation-settings: "FILL" 1;
+    animation: modulexAksPop 0.32s ease;
+}
+.modulexAksBtn[data-mx-dolu] {
+    animation: modulexAksSalla 0.4s ease;
+    border-color: --pricecolor--;
+}
+@keyframes modulexAksPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+@keyframes modulexAksSalla {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+.modulexAksLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: --primarycolor--;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.modulexAksLink:has([data-mx-bos]) {
+    display: none;
+}
+.modulexAksSayi {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: --primarycolor--;
+    color: --bgcolor--;
+    font-size: 12px;
+    text-decoration: none;
+}
+.modulexAksMesaj {
+    flex-basis: 100%;
+    margin: 0;
+    min-height: 1.2em;
+    color: --pricecolor--;
+    font-size: 14px;
+}
+.modulexAksMesaj:empty {
+    min-height: 0;
+}
+@media (max-width: 600px) {
+    .modulexAksBtn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+/* Fiyat alarmi (desing.fiyatAlarmDugme, E-V03): acik onay kutusu ilk tikta acilir; API yoksa dugme gizlenir. */
+.modulexAksAlarm[hidden],
+.modulexAksOnay[hidden] {
+    display: none;
+}
+.modulexAksAlarm[data-durum="kuruldu"] {
+    border-color: --primarycolor--;
+    color: --primarycolor--;
+    cursor: default;
+}
+.modulexAksAlarm[data-durum="kuruldu"] .material-symbols-outlined {
+    font-variation-settings: "FILL" 1;
+}
+.modulexAksMesaj[data-tur="ok"] {
+    color: --primarycolor--;
+}
+.modulexAksOnay {
+    display: flex;
+    flex-basis: 100%;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+    cursor: pointer;
+}
+.modulexAksOnay input {
+    margin-top: 3px;
+    accent-color: --primarycolor--;
+}
+
 /* W2: erisilebilirlik — animasyon kapatma */
 @media (prefers-reduced-motion: reduce) {
     .modulexWrap,
@@ -507,6 +648,7 @@
                 <span class="material-symbols-outlined">shopping_cart</span>
                 @addToCart@
             </button>
+            {{detAksiyon}}
         </div>
     </div>
 
@@ -572,6 +714,99 @@ var openTab = function(tabId, btnEl) {
     }
     btnEl.classList.add("modulexTabActive");
 };
+
+/* >>> fiyat-alarm (E-V03, 3 Ara 2026) — yalniz back.js dugmeyi bastiysa (desing.fiyatAlarmDugme) calisir; aksi halde
+   hicbir sey yapmaz (geriye uyumlu). Ag yalniz MxStore.api: POST /api/public/uye/alarm {urunId, tur:"fiyat", ticariIzin:true,
+   onayMetni}. Onay kutusu isaretlenmeden istek gitmez (IYS: acik ticari ileti onayi). API yoksa dugme gizlenir. */
+(function () {
+    var dugmeler = document.querySelectorAll("[data-mx-fiyat-alarm-dugme]");
+    if (!dugmeler || !dugmeler.length) {
+        return;
+    }
+    function parca(ad, id) {
+        return document.querySelector("[data-mx-fiyat-alarm-" + ad + "=\"" + id + "\"]");
+    }
+    function yaz(id, metin, tur) {
+        var m = parca("mesaj", id);
+        if (m) {
+            m.textContent = metin || "";
+            m.setAttribute("data-tur", tur || "bilgi");
+        }
+    }
+    function kapat(b) {
+        b.setAttribute("data-durum", "devre-disi");
+        b.setAttribute("hidden", "");
+        b.disabled = true;
+        var o = parca("onay", b.getAttribute("data-mx-alarm-urun"));
+        if (o) {
+            o.setAttribute("hidden", "");
+        }
+    }
+    function bagla(S, b) {
+        var id = b.getAttribute("data-mx-alarm-urun");
+        b.setAttribute("data-mx-bagli", "1");
+        b.addEventListener("click", function () {
+            if (b.disabled || b.getAttribute("data-durum") === "kuruldu") {
+                return Promise.resolve(false);
+            }
+            var onay = parca("onay", id);
+            var kutu = onay ? onay.querySelector("input[type=checkbox]") : null;
+            if (!kutu || !kutu.checked) {
+                if (onay) {
+                    onay.removeAttribute("hidden");
+                }
+                yaz(id, b.getAttribute("data-mx-etiket-onay"), "uyari");
+                if (kutu && kutu.focus) {
+                    kutu.focus();
+                }
+                return Promise.resolve(false);
+            }
+            b.disabled = true;
+            var metin = String(onay.textContent || "").replace(/\s+/g, " ").trim();
+            return S.api("/api/public/uye/alarm", {
+                method: "POST",
+                body: { urunId: id, tur: "fiyat", ticariIzin: true, onayMetni: metin },
+                uyeGerekli: true
+            }).then(function () {
+                b.setAttribute("data-durum", "kuruldu");
+                b.setAttribute("aria-pressed", "true");
+                onay.setAttribute("hidden", "");
+                yaz(id, b.getAttribute("data-mx-etiket-tamam"), "ok");
+                return true;
+            }, function (err) {
+                b.disabled = false;
+                if (err && (err.kod === "api-yok" || err.kod === "uye-kullanilamiyor")) {
+                    kapat(b);
+                    yaz(id, "", "");
+                    return false;
+                }
+                yaz(id, b.getAttribute(err && err.status === 401 ? "data-mx-etiket-giris" : "data-mx-etiket-hata"), "hata");
+                return false;
+            });
+        });
+    }
+    (window.mxStoreQ = window.mxStoreQ || []).push(function (S) {
+        var bilgi = S && S.apiBilgi ? S.apiBilgi() : { yok: false, uye: true };
+        for (var i = 0; i < dugmeler.length; i++) {
+            if (dugmeler[i].getAttribute("data-mx-bagli")) {
+                continue;
+            }
+            if (!S || typeof S.api !== "function" || bilgi.yok || bilgi.uye === false) {
+                kapat(dugmeler[i]);
+            } else {
+                bagla(S, dugmeler[i]);
+            }
+        }
+    });
+    window.addEventListener("load", function () {
+        if (!window.MxStore) {
+            var s = document.createElement("script");
+            s.src = "/src/mx-store.js";
+            document.head.appendChild(s);
+        }
+    });
+})();
+/* <<< fiyat-alarm */
 
 var selectThumb = function(imgSrc, thumbEl) {
     var gallery = thumbEl.closest(".modulexGallery");

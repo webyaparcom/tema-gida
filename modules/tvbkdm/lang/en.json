@@ -1,0 +1,8 @@
+{
+  "mxv_hata": "Favourites could not be synced with your account. The list is kept on this device.",
+  "mxv_yogun": "Too many requests; syncing will be retried shortly.",
+  "mxv_ag": "Could not connect; favourites are on this device only for now.",
+  "mxv_devre_disi": "Account sync is not enabled on this site; your favourites are stored on this device only.",
+  "mxv_misafir": "Sign in to save your favourites to your account and see them on all your devices.",
+  "mxv_esitlendi": "Your favourites are synced with your account."
+}

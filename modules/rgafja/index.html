@@ -1,0 +1,316 @@
+<section class="modulex"{{tslRoot}} aria-labelledby="modulex-tsl-{{id}}-baslik">
+  <div class="modulexTslBox">
+    <div class="modulexTslHead">
+      <span class="modulexTslIcon material-symbols-outlined" aria-hidden="true">local_shipping</span>
+      <div class="modulexTslMain">
+        <h2 class="modulexTslTitle" id="modulex-tsl-{{id}}-baslik">{{title}}</h2>
+        <p class="modulexTslDate" data-tsl-tarih aria-live="polite" hidden></p>
+        <p class="modulexTslDays" data-tsl-gunler>{{tslAlt}}</p>
+      </div>
+    </div>
+    {{tslStok}}
+    <p class="modulexTslCut" data-tsl-kesim hidden>
+      <span class="material-symbols-outlined" aria-hidden="true">timer</span>
+      <span><span class="modulexTslCutText" data-tsl-kesim-metin></span> <span class="modulexTslCutNote" data-tsl-kesim-not></span></span>
+    </p>
+    {{tslHazirlik}}
+    {{tslBolge}}
+    {{tslKargo}}
+    <p class="modulexTslNote">{{note}}</p>
+  </div>
+</section>
+
+<style>
+  .modulex {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: --max--;
+    margin-inline: auto;
+    padding-block: clamp(10px, 2vw, 20px);
+    padding-inline: clamp(16px, 4vw, 32px);
+    color: --color--;
+  }
+  .modulex[hidden] { display: none; }
+  .modulex *, .modulex *::before, .modulex *::after { box-sizing: border-box; }
+
+  .modulexTslBox {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(14px, 2.6vw, 22px);
+    background: --bgcolor--;
+    border: 1px solid --bordercolor--;
+    border-inline-start: 4px solid --activecolor--;
+    border-radius: 14px;
+    animation: modulexTslIn 0.35s ease both;
+  }
+  .modulexTslHead {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .modulexTslIcon {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: --activebg--;
+    color: --activecolor--;
+    font-size: 26px;
+  }
+  .modulexTslMain { min-width: 0; display: grid; gap: 4px; }
+  .modulexTslTitle {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: --mutedcolor--;
+    line-height: 1.3;
+  }
+  .modulexTslDate {
+    margin: 0;
+    font-size: clamp(1.05rem, 0.98rem + 0.5vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: --color--;
+  }
+  .modulexTslDate[hidden], .modulexTslCut[hidden] { display: none; }
+  .modulexTslDate.is-yeni { animation: modulexTslFade 0.4s ease both; }
+  .modulexTslDate bdi { color: --activecolor--; }
+  .modulexTslDays, .modulexTslNote, .modulexTslShip, .modulexTslPkg, .modulexTslPrep, .modulexTslSoldout {
+    margin: 0;
+    line-height: 1.55;
+    color: --mutedcolor--;
+    font-size: 0.92rem;
+  }
+  .modulexTslNote { font-size: 0.82rem; }
+  .modulexTslSoldout { color: --color--; font-weight: 600; }
+  .modulexTslCut, .modulexTslShip, .modulexTslPkg, .modulexTslPrep {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .modulexTslCut {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: --surfacecolor--;
+    line-height: 1.5;
+    font-size: 0.93rem;
+  }
+  .modulexTslCut .material-symbols-outlined, .modulexTslShip .material-symbols-outlined, .modulexTslPkg .material-symbols-outlined, .modulexTslPrep .material-symbols-outlined {
+    flex: 0 0 auto;
+    font-size: 20px;
+    color: --activecolor--;
+  }
+  .modulexTslCut.is-bugun .material-symbols-outlined { color: --successcolor--; }
+  .modulexTslCutText { font-weight: 600; color: --color--; }
+  .modulexTslCut.is-bugun .modulexTslCutText bdi { color: --successcolor--; }
+  .modulexTslCutNote { color: --mutedcolor--; font-size: 0.86rem; }
+  .modulexTslRegion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .modulexTslLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: --mutedcolor--;
+  }
+  .modulexTslLabel .material-symbols-outlined { font-size: 19px; color: --activecolor--; }
+  .modulexTslSelect {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 40px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 0.93rem;
+    color: --color--;
+    background: --bgcolor--;
+    border: 1px solid --bordercolor--;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .modulexTslSelect:hover { border-color: --activecolor--; }
+  .modulexTslSelect:focus-visible { outline: 2px solid --activecolor--; outline-offset: 2px; }
+
+  .modulexTslShip.is-yeni { animation: modulexTslFade 0.4s ease; }
+  @keyframes modulexTslIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes modulexTslFade {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+  }
+  @media (max-width: 768px) {
+    .modulexTslIcon { width: 38px; height: 38px; font-size: 22px; }
+    .modulexTslRegion { align-items: stretch; flex-direction: column; }
+    .modulexTslSelect { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modulexTslBox, .modulexTslDate.is-yeni, .modulexTslShip.is-yeni { animation: none; }
+    .modulexTslSelect { transition: none; }
+  }
+</style>
+
+<script>
+/* Teslim tahmini istemcisi (ES5, tek IIFE): tarihi, kesim saati geri sayimini, bolge secimini ve (1.1.0, parite #28)
+   desi/bolge kargo tutarini yazar.
+   Hesap MxStore.teslim.urunIcin (kural mxTeslimV1, bolge mxTeslimBolgeV1 — sepet ve odeme ayni bolgeyi gorur).
+   Sunucu metni («2–3 is gununde teslim») MxStore yoksa yerinde kalir. 30 sn'de bir yeniden hesaplanir:
+   kesim saati gecince «bugun kargoda» → «yarin kargoya verilir», gece yarisi tarih kayar. */
+(function () {
+  var kok = document.getElementById("modulex-tsl-{{id}}");
+  if (!kok || kok.hasAttribute("hidden")) { return; }
+  var id = kok.getAttribute("data-mx-id") || "";
+  var dil = kok.getAttribute("data-tsl-lang") || "tr";
+  var hz = parseInt(kok.getAttribute("data-tsl-hz"), 10) || 0;
+  var tukendi = kok.getAttribute("data-tsl-tukendi") === "1";
+  var tarife = kok.getAttribute("data-tsl-tarife") === "1";
+  var desiHam = kok.getAttribute("data-mx-desi");
+  var desi = desiHam ? parseFloat(desiHam) : null;
+  var store = null;
+  var sonMetin = "";
+
+  function q(s) { return kok.querySelector(s); }
+  function t(k) { return kok.getAttribute("data-tsl-t-" + k) || ""; }
+  /* sablon → DOM: {min}/{tarih}/{sure} degerleri bdi icinde. Yalniz rakam/aralik («2–3», «12:00») → dir=ltr (RTL'de tire
+     sirasi korunur); harf iceren deger («7 س 16 د», «الجمعة، 27 نوفمبر», «26 Kas Per») → dir verilmez (bdi = auto, ilk guclu
+     harfe gore): ar geri sayimi ltr'ye zorlanirsa bastaki rakam soldan baglanir ve saat/dakika ters okunurdu (25 Kas 2026). */
+  /* ltr (istege bagli): yonu her zaman ltr olan anahtarlar — tutar «129,90 ₺» (₺ harf sayilmaz ama guclu yon de vermez;
+     RTL'de sembol rakamin oteki yanina gecmesin: sunucu tslLtr ve odeme-demo paraDugumu ile ayni) */
+  function yaz(el, sablon, deg, ltr) {
+    el.textContent = "";
+    var parca = String(sablon || "").split(/(\{[a-z]+\})/);
+    for (var i = 0; i < parca.length; i++) {
+      var m = /^\{([a-z]+)\}$/.exec(parca[i]);
+      if (m && Object.prototype.hasOwnProperty.call(deg, m[1])) {
+        var b = document.createElement("bdi");
+        if ((ltr && ltr[m[1]]) || !/[^0-9\s.,:\u2013\u2212+\-]/.test(String(deg[m[1]]))) {
+          b.setAttribute("dir", "ltr");
+        }
+        b.textContent = deg[m[1]];
+        el.appendChild(b);
+      } else if (parca[i]) {
+        el.appendChild(document.createTextNode(parca[i]));
+      }
+    }
+  }
+  function sure(dk) {
+    var sa = Math.floor(dk / 60);
+    var d = dk % 60;
+    return sa > 0 ? t("sa").replace("{sa}", String(sa)).replace("{dk}", String(d)) : t("dk").replace("{dk}", String(Math.max(1, d)));
+  }
+
+  function ciz() {
+    if (!store || !store.teslim) { return; }
+    var r = store.teslim.urunIcin(id, { hazirlik: hz });
+    if (!r) { return; }
+    var sec = q("[data-tsl-bolge]");
+    if (sec && sec.value !== r.bolge) { sec.value = r.bolge; }
+    var gunler = q("[data-tsl-gunler]");
+    var a = r.minGun + r.hazirlik;
+    var b = r.maxGun + r.hazirlik;
+    if (a === b) { yaz(gunler, t("gun1"), { gun: String(a) }); } else { yaz(gunler, t("gun"), { aralik: a + "–" + b }); }
+    var tarih = q("[data-tsl-tarih]");
+    var kesim = q("[data-tsl-kesim]");
+    if (tukendi) {
+      tarih.setAttribute("hidden", "");
+      kesim.setAttribute("hidden", "");
+      return;
+    }
+    var bmin = store.teslim.bicim(r.min, dil);
+    var bmax = store.teslim.bicim(r.max, dil);
+    if (r.min === r.max) { yaz(tarih, t("tek"), { tarih: bmin }); } else { yaz(tarih, t("aralik"), { min: bmin, max: bmax }); }
+    var yeni = r.bolge + "|" + r.min + "|" + r.max;
+    if (sonMetin && sonMetin !== yeni) {
+      tarih.classList.remove("is-yeni");
+      void tarih.offsetWidth;
+      tarih.classList.add("is-yeni");
+    }
+    sonMetin = yeni;
+    tarih.removeAttribute("hidden");
+    var km = q("[data-tsl-kesim-metin]");
+    if (r.bugunKargoda && r.kesimKalanDk > 0) {
+      yaz(km, t("kesim"), { sure: sure(r.kesimKalanDk) });
+      kesim.classList.add("is-bugun");
+    } else {
+      kesim.classList.remove("is-bugun");
+      if (r.bugunKargoda) { km.textContent = t("bugun"); } else if (r.yarinKargoda) { km.textContent = t("yarin"); } else { yaz(km, t("kargo"), { tarih: store.teslim.bicim(r.kargo, dil) }); }
+    }
+    yaz(q("[data-tsl-kesim-not]"), t("kesimnot"), { saat: r.kesimSaati });
+    kesim.setAttribute("data-tsl-kargo", r.kargo);
+    kesim.removeAttribute("hidden");
+    kargoCiz(r);
+  }
+
+  /* parite #28: desi/bolge kargo tutari — MxStore.kargo.urunIcin (urun desisi × 1, secili bolge, esik = urun fiyati).
+     Sunucu varsayilan bolgenin rakamini basar; bolge degisince ayni cumle yeni tutarla yeniden yazilir. */
+  function kargoCiz(r) {
+    var satir = q("[data-tsl-kargo-satir]");
+    var metin = q("[data-tsl-kargo-metin]");
+    if (!tarife || !satir || !metin || !store.kargo) { return; }
+    var esikHam = kok.getAttribute("data-tsl-esik");
+    var kr = store.kargo.urunIcin(id, {
+      desi: desi, bolge: r.bolge, ara: parseFloat(kok.getAttribute("data-tsl-fiyat")) || 0,
+      esik: esikHam === null || esikHam === "" ? undefined : parseFloat(esikHam)
+    });
+    if (!kr) { return; }
+    var ad = r.bolgeAd ? (store.kampanya ? store.kampanya.dil(r.bolgeAd, dil) : (typeof r.bolgeAd === "string" ? r.bolgeAd : r.bolge)) : r.bolge;
+    var cur = kok.getAttribute("data-tsl-cur") || "";
+    yaz(metin, kr.ucretsiz ? t("desibedava") : t("desiucret"), { bolge: ad, ucret: store.para(kr.tarife, cur, dil) }, { ucret: true });
+    var ek = document.createElement("span");
+    if (kr.asiriDesi) {
+      yaz(ek, " " + t("desisinir"), { sinir: String(kr.sinir), desi: String(kr.ucretDesi) });
+    } else if (!kr.ucretsiz && kr.esik) {
+      if (kr.sinir) {
+        yaz(ek, " " + t("desiesiksinir"), { esik: store.para(kr.esik, cur, dil), sinir: String(kr.sinir) }, { esik: true });
+      } else {
+        yaz(ek, " " + t("desiesik"), { esik: store.para(kr.esik, cur, dil) }, { esik: true });
+      }
+    }
+    while (ek.firstChild) { metin.appendChild(ek.firstChild); }
+    var imza = kr.bolge + "|" + kr.tutar;
+    if (satir.getAttribute("data-tsl-kargo-tutar") !== null && satir.getAttribute("data-tsl-imza") !== imza) {
+      satir.classList.remove("is-yeni");
+      void satir.offsetWidth;
+      satir.classList.add("is-yeni");
+    }
+    satir.setAttribute("data-tsl-imza", imza);
+    satir.setAttribute("data-tsl-kargo-tutar", String(kr.tutar));
+    satir.setAttribute("data-tsl-kargo-bolge", kr.bolge);
+    satir.setAttribute("data-tsl-kargo-desi", String(kr.ucretDesi));
+  }
+
+  var sec = q("[data-tsl-bolge]");
+  if (sec) {
+    sec.addEventListener("change", function () {
+      if (store && store.teslim) { store.teslim.bolgeSec(sec.value, "pdp"); }
+      ciz();
+    });
+  }
+
+  (window.mxStoreQ = window.mxStoreQ || []).push(function (S) {
+    store = S;
+    /* defter bu sayfanin kural + urun hazirligiyla tazelenir (bagla zaten tarar; tekrar zararsiz) */
+    if (S.teslim) { S.teslim.tara(kok.parentNode || document); S.teslim.abone(ciz); }
+    ciz();
+    setInterval(ciz, 30000);
+  });
+  window.addEventListener("load", function () {
+    if (!window.MxStore) {
+      var s = document.createElement("script");
+      s.src = "/src/mx-store.js";
+      document.head.appendChild(s);
+    }
+  });
+})();
+</script>

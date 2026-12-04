@@ -1,4 +1,4 @@
-<section class="modulex-op" id="op-{{id}}" data-op-root
+<section class="modulex-op" id="op-{{id}}" data-op-root{{opKampanyalar}}{{opVergi}}
   data-op-id="{{id}}"
   data-lang="{{lang}}"
   data-currency="{{currency}}"
@@ -26,6 +26,10 @@
   data-t-success="{{successText}}"
   data-t-wa-header="{{waHeader}}"
   data-t-wa-total="{{waTotal}}"
+  data-t-wa-coupon="@coupon-discount@"
+  data-t-kgift="@campaign-gift@"
+  data-t-kfree="@campaign-free@"
+  data-t-kdv-rate="@kdv-rate@"
   data-t-wa-name="{{waName}}"
   data-t-wa-phone="{{waPhone}}"
   data-t-wa-address="{{waAddress}}"
@@ -237,8 +241,11 @@
         <div class="modulex-op-items" data-op-items></div>
         <dl class="modulex-op-totals">
           <div class="modulex-op-line"><dt>{{subtotalText}}</dt><dd data-op-sub></dd></div>
+          <div class="modulex-op-line modulex-op-disc" data-op-disc-row hidden><dt>@coupon-discount@ <span class="modulex-op-dcode" data-op-disc-code></span></dt><dd data-op-disc></dd></div>
           <div class="modulex-op-line"><dt>{{shippingText}}</dt><dd>{{shipServerText}}</dd></div>
+          <div class="modulex-op-line modulex-op-kdv" data-op-kdv-row hidden><dt>@kdv-total@ <small class="modulex-op-kdvoran" data-op-kdv-oran></small></dt><dd data-op-kdv></dd></div>
         </dl>
+        <p class="mx-help modulex-op-kdvnote" data-op-kdv-not hidden>@kdv-note@</p>
         <p class="mx-help modulex-op-note2">{{serverNote}}</p>
       </aside>
     </div>
@@ -551,6 +558,57 @@
     margin: 0;
     font-weight: 700;
     text-align: end;
+  }
+
+  .modulex-op-disc dd {
+    color: color-mix(in srgb, var(--mx-color-success, #15803d) 75%, var(--mx-color-text, #111827));
+  }
+
+  /* miktar bazli kampanya (parite #25): ozet satiri + hediye kalemi */
+  .modulex-op-kline dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .modulex-op-kline dt .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  .modulex-op-item.modulex-op-gift .modulex-op-iprice {
+    color: color-mix(in srgb, var(--mx-color-success, #15803d) 75%, var(--mx-color-text, #111827));
+  }
+
+  .modulex-op-gtag {
+    margin-inline-end: 4px;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--mx-color-success, #15803d) 75%, var(--mx-color-text, #111827));
+  }
+
+  .modulex-op-dcode {
+    font-size: var(--mx-fs-xs, 12px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  /* KDV (MxStore.kdv, parite #30): urunlerin tahmini KDV'si — fiyatlar KDV dahil, kargo sunucuda */
+  .modulex-op-kdv, .modulex-op-kdvrate {
+    font-size: 0.86rem;
+    animation: modulexOpKdvIn 0.3s ease both;
+  }
+  .modulex-op-kdvrate { padding-inline-start: 12px; font-size: 0.8rem; }
+  .modulex-op-kdvrate dd { font-weight: 500; }
+  .modulex-op-kdvoran { font-size: 0.86em; font-weight: 400; }
+  .modulex-op-kdvnote { margin: 0 0 4px; font-size: 0.8rem; }
+  @keyframes modulexOpKdvIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (max-width: 768px) {
+    .modulex-op-kdvrate { padding-inline-start: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modulex-op-kdv, .modulex-op-kdvrate { animation: none; }
   }
 
   .modulex-op-note2 {
@@ -952,8 +1010,117 @@
         h += '<span class="modulex-op-iname">' + esc(it.name || it.id) + "</span>";
         h += '<span class="modulex-op-iprice">' + esc(para((Number(it.price) || 0) * (it.qty || 1))) + "</span></div>";
       }
+      /* kampanya (parite #25): hediye kalemleri «Ucretsiz»; uygulanan kampanyalar ozet satiri (tahmini — API kipinde kesin tutar sunucuda) */
+      var kh = store.kampanya ? store.kampanya.durum(liste) : null;
+      var hed = kh ? kh.hediyeler : [];
+      for (var hi = 0; hi < hed.length; hi++) {
+        var himg = gorselUrl(hed[hi].img);
+        h += '<div class="modulex-op-item modulex-op-gift" data-op-gift="' + esc(hed[hi].id) + '"><span class="modulex-op-ithumb">';
+        if (himg) {
+          h += '<img src="' + esc(himg) + '" alt="" loading="lazy" />';
+        }
+        h += '<span class="modulex-op-iqty">1</span></span>';
+        h += '<span class="modulex-op-iname"><span class="modulex-op-gtag">' + esc(t("kgift")) + "</span>" + esc(store.kampanya.dil(hed[hi].ad, LANG)) + "</span>";
+        h += '<span class="modulex-op-iprice">' + esc(t("kfree")) + "</span></div>";
+      }
       q("[data-op-items]").innerHTML = h;
       q("[data-op-sub]").textContent = para(store.sepet.toplam());
+      qa("[data-op-kamp-row]").forEach(function (el) {
+        el.parentNode.removeChild(el);
+      });
+      var kRef = q("[data-op-disc-row]");
+      var uyg = kh ? kh.uygulanan : [];
+      for (var ku = 0; ku < uyg.length && kRef; ku++) {
+        if (!(uyg[ku].indirim > 0)) {
+          continue;
+        }
+        var kRow = document.createElement("div");
+        kRow.className = "modulex-op-line modulex-op-disc modulex-op-kline";
+        kRow.setAttribute("data-op-kamp-row", uyg[ku].id);
+        kRow.innerHTML = '<dt><span class="material-symbols-outlined" aria-hidden="true">local_offer</span><span>' + esc(store.kampanya.dil(uyg[ku].ad, LANG)) +
+          '</span></dt><dd><bdi dir="ltr">\u2212' + esc(para(uyg[ku].indirim)) + "</bdi></dd>";
+        kRef.parentNode.insertBefore(kRow, kRef);
+      }
+      /* kupon (parite #22): tahmini indirim (kampanya SONRASI tutardan); kesin tutar siparis aninda sunucuda (siparis govdesine yalniz kod gider) */
+      var kd = store.kupon ? store.kupon.durum() : null;
+      var dRow = q("[data-op-disc-row]");
+      if (dRow) {
+        dRow.hidden = !(kd && kd.gecerli);
+        q("[data-op-disc-code]").textContent = kd && kd.gecerli ? "(" + kd.kupon.kod + ")" : "";
+        /* bdi dir=ltr: RTL sayfada eksi isareti tutarin basinda kalsin */
+        var dEl = q("[data-op-disc]");
+        dEl.textContent = "";
+        if (kd && kd.gecerli) {
+          var bd = document.createElement("bdi");
+          bd.setAttribute("dir", "ltr");
+          bd.textContent = "\u2212" + para(kd.indirim);
+          dEl.appendChild(bd);
+        }
+      }
+      /* parite #30: urunlerin KDV kirilimi (kampanya + kupon sonrasi; kargo sunucuda → kirilima girmez) */
+      kdvCiz(store.kdv && store.kdv.kural() && liste.length
+        ? store.kdv.sepet(liste, { kampanya: kh || undefined, kupon: kd && kd.gecerli ? kd.indirim : 0, kargo: 0 })
+        : null);
+    }
+
+    /* ---- KDV (MxStore.kdv, parite #30) — tek oran «KDV (dahil) (%20)», birden cok oran alt satir «KDV %10» ---- */
+    function kdvLtr(metin) {
+      var b = document.createElement("bdi");
+      b.setAttribute("dir", "ltr");
+      b.textContent = metin;
+      return b;
+    }
+    function kdvSablon(el, sablon, deger) {
+      el.textContent = "";
+      var parca = String(sablon || "").split(/(\{oran\})/);
+      for (var i = 0; i < parca.length; i++) {
+        if (parca[i] === "{oran}") {
+          el.appendChild(kdvLtr(deger));
+        } else if (parca[i]) {
+          el.appendChild(document.createTextNode(parca[i]));
+        }
+      }
+    }
+    function kdvCiz(r) {
+      var satir = q("[data-op-kdv-row]");
+      if (!satir) {
+        return;
+      }
+      qa("[data-op-kdv-rate]").forEach(function (el) {
+        el.parentNode.removeChild(el);
+      });
+      var goster = !!(r && r.kdv > 0);
+      satir.hidden = !goster;
+      q("[data-op-kdv-not]").hidden = !goster;
+      if (!goster) {
+        satir.removeAttribute("data-op-kdv-tutar");
+        return;
+      }
+      var dd = q("[data-op-kdv]");
+      dd.textContent = "";
+      dd.appendChild(kdvLtr(para(r.kdv)));
+      satir.setAttribute("data-op-kdv-tutar", String(r.kdv));
+      satir.setAttribute("data-op-kdv-oranlar", r.oranlar.map(function (o) { return o.oran + ":" + o.kdv; }).join(","));
+      var oranEl = q("[data-op-kdv-oran]");
+      if (r.oranlar.length === 1) {
+        kdvSablon(oranEl, "({oran})", store.kdv.yuzde(r.oranlar[0].oran, LANG));
+        return;
+      }
+      oranEl.textContent = "";
+      var ref = satir;
+      for (var j = 0; j < r.oranlar.length; j++) {
+        var div = document.createElement("div");
+        div.className = "modulex-op-line modulex-op-kdvrate";
+        div.setAttribute("data-op-kdv-rate", String(r.oranlar[j].oran));
+        var dt = document.createElement("dt");
+        kdvSablon(dt, t("kdv-rate") || "{oran}", store.kdv.yuzde(r.oranlar[j].oran, LANG));
+        var odd = document.createElement("dd");
+        odd.appendChild(kdvLtr(para(r.oranlar[j].kdv)));
+        div.appendChild(dt);
+        div.appendChild(odd);
+        ref.parentNode.insertBefore(div, ref.nextSibling);
+        ref = div;
+      }
     }
 
     function ozetDoldur() {
@@ -1049,7 +1216,12 @@
        YALNIZ kullanici "gonderdim" derse (waOnayla) — acilir pencere engellense de sayfa terk edilmez. */
     function yedekSiparis(liste, odeme, notu) {
       var a = formAdres();
-      var toplam = store.sepet.toplam();
+      var kupon = store.kupon ? store.kupon.durum() : null;
+      var indirim = kupon && kupon.gecerli ? kupon.indirim : 0;
+      /* kampanya (parite #25): indirim satirlari + hediye kalemi mesaja ve yerel kayda */
+      var kh = store.kampanya ? store.kampanya.durum(liste) : null;
+      var kampIndirim = kh ? kh.indirim : 0;
+      var toplam = Math.max(0, Math.round((store.sepet.toplam() - kampIndirim - indirim) * 100) / 100);
       var no = "MX-" + Date.now().toString(36).toUpperCase();
       var kalemler = [];
       var satirlar = [t("wa-header") + " " + no, ""];
@@ -1059,7 +1231,22 @@
         satirlar.push("- " + (it.name || it.id) + " x" + (it.qty || 1) + " = " + para(satirToplam));
         kalemler.push({ urun_id: it.id, ad: it.name || it.id, adet: it.qty || 1, birim_fiyat: Number(it.price) || 0, satir_toplam: satirToplam, gorsel: it.img || "" });
       }
+      var khed = kh ? kh.hediyeler : [];
+      for (var hk = 0; hk < khed.length; hk++) {
+        var hAd = store.kampanya.dil(khed[hk].ad, LANG);
+        satirlar.push("- " + t("kgift") + ": " + hAd + " x1 = " + t("kfree"));
+        kalemler.push({ urun_id: khed[hk].id, ad: hAd, adet: 1, birim_fiyat: 0, satir_toplam: 0, gorsel: khed[hk].img || "", hediye: true, kampanya: khed[hk].kampanyaId });
+      }
       satirlar.push("");
+      var kuy = kh ? kh.uygulanan : [];
+      for (var ky = 0; ky < kuy.length; ky++) {
+        if (kuy[ky].indirim > 0) {
+          satirlar.push(store.kampanya.dil(kuy[ky].ad, LANG) + ": -" + para(kuy[ky].indirim));
+        }
+      }
+      if (indirim > 0) {
+        satirlar.push(t("wa-coupon") + " " + kupon.kupon.kod + ": -" + para(indirim));
+      }
       satirlar.push(t("wa-total") + ": " + para(toplam));
       satirlar.push(t("wa-pay") + ": " + odemeEtiket(odeme));
       satirlar.push(t("wa-name") + ": " + a.ad_soyad);
@@ -1365,6 +1552,14 @@
         return;
       }
       olaylariBagla();
+      /* vergi kurali / PDP urun orani degisirse (parite #30) */
+      if (S.kdv) {
+        S.kdv.abone(function () {
+          if (hazir) {
+            sepetCiz();
+          }
+        });
+      }
       S.sepet.abone(function () {
         if (hazir) {
           sepetCiz();

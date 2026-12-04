@@ -1,0 +1,29 @@
+{
+  "name": "KDV Dahil / Hariç",
+  "description": "E-ticaret ürün detay (PDP) KDV kartı: fiyatın yanında «KDV dahil 4.990,00 ₺» ve «KDV hariç 4.158,33 ₺ (KDV %20: 831,67 ₺)» satırları + vergi sınıfı («Vergi sınıfı: Giyim»). Oran ürün detayında (page.kdvOrani · page.vergiSinifi); sınıf oranları, varsayılan oran ve KDV'siz ürünler site belgesi magaza-vergi.json'da (yönetim /api/admin/data/magaza-vergi). Belge ya da ürün verisi yoksa Türkiye genel oranı %20; KDV'siz üründe (vergisiz listesi ya da oran 0) kart gizlenir. Ürünün çözülmüş oranı MxStore.kdv defterine (mxVergiV1) yazılır: sepet-pro ve odeme-demo / odeme-pro özetindeki KDV kırılımı (kampanya + kupon sonrası net tutar, kargo dahil) aynı oranı kullanır. Fiyatlar KDV dahildir (TR perakende); hesap haric = dahil / (1 + oran), KDV = dahil − haric. OpenCart / WooCommerce «tax class / tax rate» karşılığı (parite #30).",
+  "version": "1.0.0",
+  "icon": "receipt_long",
+  "category": "e-commerce",
+  "tags": ["eticaret", "kdv", "vergi", "vergi-sinifi", "kdv-dahil", "kdv-haric", "pdp", "fiyat"],
+  "desing": {
+    "max": "1200px",
+    "color": "#1f2933",
+    "mutedcolor": "#5b6670",
+    "bgcolor": "#ffffff",
+    "surfacecolor": "#f4f6f8",
+    "bordercolor": "#dfe3e8",
+    "activecolor": "#0f766e",
+    "activebg": "#e6f4f1",
+    "currency": "₺",
+    "sinifSatiri": true,
+    "inclText": { "tr": "KDV dahil {dahil}", "en": "{dahil} incl. VAT", "ar": "{dahil} شامل ضريبة القيمة المضافة" },
+    "exclText": { "tr": "KDV hariç {haric} (KDV {oran}: {kdv})", "en": "{haric} excl. VAT (VAT {oran}: {kdv})", "ar": "{haric} دون الضريبة (ضريبة القيمة المضافة {oran}: {kdv})" },
+    "classText": { "tr": "Vergi sınıfı: {sinif}", "en": "Tax class: {sinif}", "ar": "فئة الضريبة: {sinif}" }
+  },
+  "data": {},
+  "veri": {
+    "statik": true,
+    "dinamik": true,
+    "kaynak": "page (ürün: price, kdvOrani, vergiSinifi) + webmakerdata[\"magaza-vergi\"] (matrix/magaza-vergi.json · yönetim /api/admin/data/magaza-vergi: varsayilanOran, kargoOrani, siniflar, vergisiz, urunler) · istemci: MxStore.kdv (mxVergiV1 defteri — sepet / ödeme KDV kırılımı)"
+  }
+}

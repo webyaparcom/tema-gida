@@ -1,0 +1,367 @@
+<style>
+  .modulex {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: --max--;
+    margin-inline: auto;
+    padding-block: clamp(16px, 3vw, 32px);
+    padding-inline: clamp(16px, 4vw, 32px);
+    color: --color--;
+  }
+  .modulex[hidden] { display: none; }
+  .modulex *, .modulex *::before, .modulex *::after { box-sizing: border-box; }
+
+  .modulexKiBox {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(16px, 3vw, 24px);
+    background: --bgcolor--;
+    border: 1px solid --bordercolor--;
+    border-radius: 14px;
+    animation: modulexKiIn 0.35s ease both;
+  }
+  .modulexKiHead { display: flex; flex-direction: column; gap: 6px; }
+  .modulexKiTitle { margin: 0; font-size: clamp(1.15rem, 1rem + 0.7vw, 1.45rem); line-height: 1.25; color: --color--; }
+  .modulexKiDesc, .modulexKiNote { margin: 0; line-height: 1.6; color: --mutedcolor--; font-size: 0.93rem; }
+
+  /* Kademe seridi: her kutu bir kademe; tiklaninca adet o kademenin alt sinirina gelir */
+  .modulexKiStrip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .modulexKiTierLi { display: flex; }
+  .modulexKiTier {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid --bordercolor--;
+    border-radius: 12px;
+    background: --surfacecolor--;
+    color: --color--;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .modulexKiTier:hover:not(:disabled) { border-color: --activecolor--; transform: translateY(-1px); }
+  .modulexKiTier:disabled { cursor: not-allowed; opacity: 0.6; }
+  .modulexKiTier[aria-pressed="true"] {
+    border-color: --activecolor--;
+    background: --activebg--;
+    box-shadow: inset 0 0 0 1px --activecolor--;
+  }
+  .modulexKiTierQty { font-size: 0.85rem; font-weight: 700; color: --mutedcolor--; }
+  .modulexKiTier[aria-pressed="true"] .modulexKiTierQty { color: --activecolor--; }
+  .modulexKiTierPrice { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .modulexKiTierPrice small { font-size: 0.75rem; font-weight: 500; color: --mutedcolor--; }
+  .modulexKiTierOff { font-size: 0.82rem; font-weight: 700; color: --successcolor--; }
+  .modulexKiBest {
+    position: absolute;
+    top: -9px;
+    inset-inline-end: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: --activecolor--;
+    color: --activetext--;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .modulexKiBuy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: --surfacecolor--;
+  }
+  .modulexKiQty { display: flex; align-items: center; gap: 10px; }
+  .modulexKiQtyL { font-weight: 700; font-size: 0.92rem; }
+  .modulexKiStep {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid --bordercolor--;
+    border-radius: 10px;
+    background: --bgcolor--;
+    overflow: hidden;
+  }
+  .modulexKiStepB {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: --color--;
+    font: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+  }
+  .modulexKiStepB:hover:not(:disabled) { background: --activebg--; }
+  .modulexKiStepB:disabled { cursor: not-allowed; opacity: 0.45; }
+  .modulexKiIn {
+    width: 56px;
+    height: 44px;
+    border: 0;
+    border-inline: 1px solid --bordercolor--;
+    background: --bgcolor--;
+    color: --color--;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    -moz-appearance: textfield;
+  }
+  .modulexKiIn::-webkit-outer-spin-button, .modulexKiIn::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+  .modulexKiSum { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; flex: 1 1 260px; }
+  .modulexKiSum > div { display: flex; flex-direction: column; gap: 2px; }
+  .modulexKiSum > div[hidden] { display: none; }
+  .modulexKiSum dt { font-size: 0.8rem; color: --mutedcolor--; }
+  .modulexKiSum dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; transition: color 0.2s ease; }
+  .modulexKiSum del { color: --mutedcolor--; font-weight: 500; font-size: 0.85rem; font-family: inherit; }
+  .modulexKiSum del[hidden] { display: none; }
+  .modulexKiTotal { font-size: 1.2rem; }
+  .modulexKiSave dd { color: --successcolor--; }
+  .modulexKiSum dd.modulexKiFlash { animation: modulexKiFlash 0.45s ease; }
+
+  .modulexKiAdd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid --activecolor--;
+    border-radius: 10px;
+    background: --activecolor--;
+    color: --activetext--;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .modulexKiAdd:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+  .modulexKiAdd:disabled { cursor: not-allowed; opacity: 0.5; }
+
+  .modulexKiHint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: --activecolor--;
+  }
+  .modulexKiHint .material-symbols-outlined { font-size: 20px; }
+  .modulexKiHint.is-ok { color: --successcolor--; }
+
+  .modulex button:focus-visible, .modulex input:focus-visible {
+    outline: 3px solid --activecolor--;
+    outline-offset: 2px;
+  }
+
+  @keyframes modulexKiIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes modulexKiFlash { 0% { opacity: 0.35; } 100% { opacity: 1; } }
+
+  @media (max-width: 768px) {
+    [class*="modulex"] { max-width: 100%; }
+    .modulexKiStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .modulexKiBuy { flex-direction: column; align-items: stretch; }
+    /* dikey eksende flex-basis yukseklige donusur (260 px bos alan) — mobilde icerik kadar */
+    .modulexKiSum { flex: 0 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .modulexKiQty { justify-content: space-between; }
+    .modulexKiAdd { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [class*="modulex"], [class*="modulex"] * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<!-- data-mx-noanim: kendi giris animasyonu var (.modulexKiBox); mx-ui «reveal»i gizli kokte opacity 0 birakmasin -->
+<section class="modulex" data-mx-noanim aria-labelledby="modulex-ki-{{id}}-baslik"{{kiRoot}}>
+  <div class="modulexKiBox">
+    <header class="modulexKiHead">
+      <h2 class="modulexKiTitle" id="modulex-ki-{{id}}-baslik">{{title}}</h2>
+      <p class="modulexKiDesc">{{description}}</p>
+    </header>
+    {{kiBody}}
+    <p class="modulexKiNote" role="note">{{note}}</p>
+  </div>
+</section>
+
+<script>
+/* Kademeli indirim istemcisi (ES5, tek IIFE): adet → gecerli kademe (serit aria-pressed), ozet (birim · toplam · kazanc),
+   ipucu ve «N adet sepete ekle». Kural ve fiyatlar sunucuda; burada ayni kural (MxStore.kademe varsa ondan, yoksa yerel kopya).
+   Urun detayindaki adet kutusuyla ([data-mx-qty-for="<id>"], eticaret-urun-detay) iki yonlu esitlenir: oradaki −/+ olay
+   uretmedigi icin belge tiklamasindan sonra deger okunur. Sepete ekleme window.mxCartAdd (widget toast'u + mx:sepet) ile. */
+(function () {
+  var kok = document.getElementById("modulex-ki-{{id}}");
+  if (!kok || kok.hasAttribute("hidden")) { return; }
+  var MAX = 99;
+  var id = kok.getAttribute("data-mx-id");
+  var fiyat = parseFloat(kok.getAttribute("data-ki-fiyat")) || 0;
+  var dil = kok.getAttribute("data-ki-lang") || "tr";
+  var cur = kok.getAttribute("data-ki-cur") || "";
+  var tukendi = kok.getAttribute("data-ki-tukendi") === "1";
+  var kademe = [];
+  try { kademe = JSON.parse(kok.getAttribute("data-mx-kademe") || "[]"); } catch (e) { kademe = []; }
+  var adet = 1;
+
+  function q(s) { return kok.querySelector(s); }
+  function hepsi(s) { var nl = kok.querySelectorAll(s); var o = []; for (var i = 0; i < nl.length; i++) { o.push(nl[i]); } return o; }
+  function t(k) { return kok.getAttribute("data-ki-t-" + k) || ""; }
+  function yuv(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+  /* back.js kiPara ile ayni bicim */
+  function para(n) {
+    var x = yuv(n);
+    var p = Math.abs(x).toFixed(2).split(".");
+    var trB = dil === "tr" || dil === "ar";
+    return (x < 0 ? "−" : "") + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, trB ? "." : ",") + (trB ? "," : ".") + p[1] + (cur ? " " + cur : "");
+  }
+  function yuzde(n) { var m = String(yuv(n)); return dil === "tr" ? "%" + m.replace(".", ",") : m + "%"; }
+  function bul(n) {
+    if (window.MxStore && window.MxStore.kademe) { return window.MxStore.kademe.bul(kademe, n); }
+    var b = null;
+    for (var i = 0; i < kademe.length; i++) { if (n >= kademe[i].min) { b = kademe[i]; } }
+    return b;
+  }
+  function sonraki(n) {
+    for (var i = 0; i < kademe.length; i++) { if (kademe[i].min > n) { return { min: kademe[i].min, indirimYuzde: kademe[i].indirimYuzde, eksik: kademe[i].min - n }; } }
+    return null;
+  }
+  function bdi(el, metin) {
+    el.textContent = "";
+    var b = document.createElement("bdi");
+    b.setAttribute("dir", "ltr");
+    b.textContent = metin;
+    el.appendChild(b);
+  }
+  function parlat(el) {
+    if (!el) { return; }
+    el.classList.remove("modulexKiFlash");
+    void el.offsetWidth;
+    el.classList.add("modulexKiFlash");
+  }
+  function disKutular() {
+    var nl = document.querySelectorAll('[data-mx-qty-for="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    var o = [];
+    for (var i = 0; i < nl.length; i++) { if (!kok.contains(nl[i])) { o.push(nl[i]); } }
+    return o;
+  }
+
+  function ciz(kaynak) {
+    var k = bul(adet);
+    var birim = k ? yuv(fiyat * (1 - k.indirimYuzde / 100)) : fiyat;
+    var toplam = yuv(birim * adet);
+    var kazanc = yuv(fiyat * adet - toplam);
+    /* serit: gecerli kademenin kutusu basili */
+    var aktifMin = k ? k.min : 1;
+    hepsi("[data-ki-min]").forEach(function (b) { b.setAttribute("aria-pressed", String(parseInt(b.getAttribute("data-ki-min"), 10) === aktifMin)); });
+    var gir = q("[data-ki-adet]");
+    if (gir && String(gir.value) !== String(adet)) { gir.value = String(adet); }
+    hepsi("[data-ki-adim]").forEach(function (b) {
+      var d = parseInt(b.getAttribute("data-ki-adim"), 10);
+      b.disabled = tukendi || (d < 0 ? adet <= 1 : adet >= MAX);
+    });
+    var liste = q("[data-ki-liste]");
+    if (liste) {
+      if (k) { liste.textContent = para(fiyat); liste.removeAttribute("hidden"); } else { liste.setAttribute("hidden", ""); }
+    }
+    var bEl = q("[data-ki-birim]");
+    var tEl = q("[data-ki-toplam]");
+    if (bEl) { bdi(bEl, para(birim)); }
+    if (tEl) { bdi(tEl, para(toplam)); }
+    var ks = q("[data-ki-kazanc-satir]");
+    if (ks) {
+      if (kazanc > 0) { ks.removeAttribute("hidden"); bdi(q("[data-ki-kazanc]"), para(kazanc)); } else { ks.setAttribute("hidden", ""); }
+    }
+    if (kaynak !== "ilk") { parlat(tEl); }
+    var ip = q("[data-ki-ipucu]");
+    var ipm = q("[data-ki-ipucu-metin]");
+    var s = sonraki(adet);
+    if (ip && ipm) {
+      if (s) {
+        ipm.textContent = t("hint").replace("{eksik}", String(s.eksik)).replace("{min}", String(s.min)).replace("{yuzde}", yuzde(s.indirimYuzde));
+        ip.classList.remove("is-ok");
+      } else {
+        ipm.textContent = t("top").replace("{yuzde}", yuzde(k ? k.indirimYuzde : 0));
+        ip.classList.add("is-ok");
+      }
+    }
+    var em = q("[data-ki-ekle-metin]");
+    if (em && !tukendi) { em.textContent = t("add").replace("{adet}", String(adet)); }
+    /* urun detayindaki adet kutusu: sepete ekle (mxCartAddFromEl) o kutuyu okur → ayni adet */
+    if (kaynak !== "dis") {
+      disKutular().forEach(function (x) { if (String(x.value) !== String(adet)) { x.value = String(adet); } });
+    }
+  }
+  function adetAyarla(n, kaynak) {
+    var v = parseInt(n, 10);
+    if (!isFinite(v) || v < 1) { v = 1; }
+    if (v > MAX) { v = MAX; }
+    if (v === adet && kaynak !== "ilk") {
+      var gir = q("[data-ki-adet]");
+      if (gir && String(gir.value) !== String(v)) { gir.value = String(v); }
+      return;
+    }
+    adet = v;
+    ciz(kaynak);
+  }
+
+  hepsi("[data-ki-min]").forEach(function (b) {
+    b.addEventListener("click", function () { adetAyarla(b.getAttribute("data-ki-min"), "serit"); });
+  });
+  hepsi("[data-ki-adim]").forEach(function (b) {
+    b.addEventListener("click", function () { adetAyarla(adet + parseInt(b.getAttribute("data-ki-adim"), 10), "adim"); });
+  });
+  var gir = q("[data-ki-adet]");
+  if (gir) {
+    gir.addEventListener("change", function () { adetAyarla(gir.value, "giris"); });
+    gir.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); adetAyarla(gir.value, "giris"); } });
+  }
+  /* dis adet kutusu (eticaret-urun-detay changeQty olay uretmez): tiklama/giris sonrasi oku */
+  function disOku() {
+    var d = disKutular();
+    if (d.length) {
+      var v = parseInt(d[0].value, 10);
+      if (isFinite(v) && v !== adet) { adetAyarla(v, "dis"); }
+    }
+  }
+  document.addEventListener("click", function (ev) {
+    if (kok.contains(ev.target)) { return; }
+    setTimeout(disOku, 0);
+  });
+  document.addEventListener("input", function (ev) { if (!kok.contains(ev.target)) { disOku(); } });
+
+  var ekle = q("[data-ki-ekle]");
+  if (ekle) {
+    ekle.addEventListener("click", function () {
+      if (tukendi) { return; }
+      var urun = { id: id, name: kok.getAttribute("data-ki-ad") || "", price: fiyat, img: kok.getAttribute("data-ki-img") || "", url: kok.getAttribute("data-ki-url") || "", qty: adet, kademe: kademe };
+      if (window.MxStore && window.MxStore.kademe) { window.MxStore.kademe.kaydet(id, kademe); }
+      if (typeof window.mxCartAdd === "function") { window.mxCartAdd(urun); } else if (window.MxStore) { window.MxStore.sepet.ekle(urun); } else { return; }
+      var ipm = q("[data-ki-ipucu-metin]");
+      if (ipm) { ipm.textContent = t("added").replace("{adet}", String(adet)); q("[data-ki-ipucu]").classList.add("is-ok"); }
+    });
+  }
+  /* MxStore gelince kural ondan (tek kaynak) — kayit defterini de yazar (bagla zaten tarar; tekrar zararsiz) */
+  (window.mxStoreQ = window.mxStoreQ || []).push(function (S) {
+    if (S.kademe) { kademe = S.kademe.normal(kademe); S.kademe.kaydet(id, kademe); }
+    disOku();
+    ciz("ilk");
+  });
+  adetAyarla(1, "ilk");
+  disOku();
+})();
+</script>

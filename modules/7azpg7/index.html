@@ -1,0 +1,83 @@
+<section class="modulex"{{ekdvRoot}}>
+  <div class="modulexEkdvBox">
+    <span class="modulexEkdvIcon material-symbols-outlined" aria-hidden="true">receipt_long</span>
+    <div class="modulexEkdvMain">
+      <p class="modulexEkdvIncl" data-ekdv-dahil-satir>{{ekdvDahil}}</p>
+      <p class="modulexEkdvExcl" data-ekdv-haric-satir>{{ekdvHaric}}</p>
+      {{ekdvSinif}}
+    </div>
+  </div>
+</section>
+
+<style>
+  .modulex {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: --max--;
+    margin-inline: auto;
+    padding-block: clamp(6px, 1.4vw, 14px);
+    padding-inline: clamp(16px, 4vw, 32px);
+    color: --color--;
+  }
+  .modulex[hidden] { display: none; }
+  .modulex *, .modulex *::before, .modulex *::after { box-sizing: border-box; }
+
+  .modulexEkdvBox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: clamp(12px, 2.2vw, 18px);
+    background: --surfacecolor--;
+    border: 1px solid --bordercolor--;
+    border-radius: 14px;
+    animation: modulexEkdvIn 0.35s ease both;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .modulexEkdvBox:hover {
+    border-color: --activecolor--;
+    box-shadow: 0 6px 18px -14px --activecolor--;
+  }
+  .modulexEkdvIcon {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: --activebg--;
+    color: --activecolor--;
+    font-size: 24px;
+  }
+  .modulexEkdvMain { min-width: 0; display: grid; gap: 4px; }
+  .modulexEkdvIncl {
+    margin: 0;
+    font-size: clamp(1rem, 0.96rem + 0.3vw, 1.12rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: --color--;
+    overflow-wrap: anywhere;
+  }
+  .modulexEkdvIncl bdi { color: --activecolor--; }
+  .modulexEkdvExcl, .modulexEkdvClass {
+    margin: 0;
+    line-height: 1.55;
+    color: --mutedcolor--;
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+  }
+  .modulexEkdvExcl bdi { font-weight: 600; color: --color--; }
+  .modulexEkdvClass { font-size: 0.84rem; }
+
+  @keyframes modulexEkdvIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (max-width: 768px) {
+    .modulexEkdvBox { gap: 10px; padding: 12px; }
+    .modulexEkdvIcon { width: 34px; height: 34px; font-size: 21px; border-radius: 10px; }
+    .modulexEkdvExcl { font-size: 0.88rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modulexEkdvBox { animation: none; transition: none; }
+  }
+</style>

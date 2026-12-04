@@ -1,395 +1,458 @@
-<div class="modulex">
-  <div class="modulexTitle">
-    <span class="material-symbols-outlined">favorite</span>
-    {{moduleTitle}}
-  </div>
-  <div class="modulexBody">
-    <div class="modulexGrid" id="modulexGrid">
-      <!-- Favori ürünler veri kaynağından yüklenecek -->
+<section class="modulex-efv" id="modulex-efv-{{id}}" aria-labelledby="modulex-efv-{{id}}-h"
+  data-efv-sepete="@add-to-cart@" data-efv-eklendi="@added-to-cart@" data-efv-kaldir="@wishlist-remove@" data-efv-tukendi="@out-of-stock@"
+  data-efv-stokta="@in-stock@" data-efv-kars-ekle="@compare-add@" data-efv-kars-cikar="@compare-remove@" data-efv-kars-dolu="@compare-full@">
+  <div class="modulex-efv-ic">
+    <header class="modulex-efv-bas">
+      <h1 class="modulex-efv-baslik" id="modulex-efv-{{id}}-h">
+        <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+        {{efvbaslik}}
+        <span class="modulex-efv-sayi" data-mx-favori-sayi data-mx-bos="1">0</span>
+      </h1>
+      <div class="modulex-efv-araclar">
+        {{efvkarslink}}
+        <button type="button" class="modulex-efv-temizle" data-efv-temizle hidden>@wishlist-clear@</button>
+      </div>
+    </header>
+    <p class="modulex-efv-not">@device-list-note@</p>
+    <p class="modulex-efv-hesap" data-mxv-mesaj role="status" aria-live="polite" hidden></p>
+    <p class="modulex-efv-durum" data-efv-durum data-mx-karsilastir-mesaj role="status" aria-live="polite"></p>
+    <ul class="modulex-efv-liste" data-efv-liste></ul>
+    <div class="modulex-efv-bos" data-efv-bos hidden>
+      <span class="material-symbols-outlined modulex-efv-bos-ikon" aria-hidden="true">heart_plus</span>
+      <h2 class="modulex-efv-bos-baslik">@wishlist-empty@</h2>
+      <p>@wishlist-empty-hint@</p>
+      <a class="modulex-efv-git" href="{{efvurunler}}">@browse-products@</a>
     </div>
   </div>
-</div>
+  <script type="application/json" data-efv-veri>{{efvveri}}</script>
+</section>
 
 <style>
-  .modulex {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-
-    max-width: var(--max);
-    width: 100%;
+  /* eticaret-favorilerim v2 — favori / istek listesi sayfası (20 Kas 2026, parite #33). Liste MxStore.favori (localStorage mxFavoriV1);
+     ızgara kart, mantıksal CSS → RTL. Kalp ve karşılaştır düğmelerinin durumu aria-pressed (MxStore yazar). */
+  .modulex-efv { box-sizing: border-box; width: 100%; padding: clamp(28px, 5vw, 56px) 20px; background: --bg--; color: --text--; font-size: 1rem; line-height: 1.45; }
+  .modulex-efv *, .modulex-efv *::before, .modulex-efv *::after { box-sizing: border-box; }
+  .modulex-efv :where(*) { font-size: inherit; font-weight: inherit; line-height: inherit; }
+  .modulex-efv [hidden] { display: none; }
+  .modulex-efv .material-symbols-outlined { font-size: 20px; line-height: 1; font-weight: 400; }
+  .modulex-efv-ic { max-width: --max--; margin-inline: auto; }
+  .modulex-efv-bas { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-block-end: 6px; }
+  .modulex-efv-baslik { display: flex; align-items: center; gap: 10px; margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; }
+  .modulex-efv-baslik .material-symbols-outlined { font-size: 1.1em; color: --accent--; font-variation-settings: "FILL" 1; }
+  .modulex-efv-sayi {
+    display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding-inline: 8px; border-radius: 999px;
+    background: color-mix(in srgb, --accent-- 14%, transparent); color: --text--; font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums;
   }
-
-  .modulexTitle {
-    background: linear-gradient(135deg, #333 0%, #4a4a4a 100%);
-    border-radius: 8px;
-    color: #fff;
-    padding: 15px;
-    font-size: 1.2em;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  .modulex-efv-araclar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .modulex-efv-temizle, .modulex-efv-kars {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 14px; background: transparent; color: --muted--;
+    border: 1px solid --cizgi--; border-radius: 999px; font: inherit; font-size: 0.9rem; text-decoration: none; cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
-
-  .modulexBody {
-    display: flex;
-    min-height: 200px;
-    gap: 20px;
+  .modulex-efv-temizle:hover, .modulex-efv-kars:hover { color: --text--; border-color: --accent--; }
+  .modulex-efv-kars:has([data-mx-bos]) { display: none; }
+  .modulex-efv-kars b { font-variant-numeric: tabular-nums; }
+  .modulex-efv-not { margin: 0 0 8px; color: --muted--; font-size: 0.85rem; }
+  .modulex-efv-hesap { margin: 0 0 8px; color: --muted--; font-size: 0.85rem; }
+  .modulex-efv-hesap[data-tur="ok"] { color: --accent--; }
+  .modulex-efv-hesap[data-tur="hata"] { color: --uyari--; }
+  .modulex-efv[data-durum="devre-disi"] .modulex-efv-hesap { font-style: italic; }
+  .modulex-efv-durum { min-height: 1.4em; margin: 0 0 12px; color: --accent--; font-size: 0.9rem; font-weight: 600; }
+  .modulex-efv :focus-visible { outline: 2px solid --accent--; outline-offset: 2px; }
+  .modulex-efv-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .modulex-efv-kart {
+    position: relative; display: flex; flex-direction: column; min-width: 0; background: --kartBg--; border: 1px solid --cizgi--; border-radius: --yuvarlak--;
+    overflow: hidden; animation: modulexEfvIn 0.4s ease both; transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
-
-  .modulexGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 20px;
-    width: 100%;
+  .modulex-efv-kart:hover { transform: translateY(-3px); box-shadow: 0 12px 28px color-mix(in srgb, --text-- 12%, transparent); }
+  @keyframes modulexEfvIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .modulex-efv-gorsel-bag { display: block; color: inherit; }
+  .modulex-efv-gorsel { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: --cizgi--; }
+  .modulex-efv-gorsel--bos { display: grid; place-items: center; color: --muted--; }
+  .modulex-efv-gorsel--bos.material-symbols-outlined { font-size: 40px; }
+  .modulex-efv-govde { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 12px 14px 14px; }
+  .modulex-efv-ad { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: inherit; font-weight: 600; text-decoration: none; }
+  .modulex-efv-ad:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .modulex-efv-fiyat { font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .modulex-efv-stok { color: --muted--; font-size: 0.82rem; }
+  .modulex-efv-stok--yok { color: --uyari--; font-weight: 600; }
+  .modulex-efv-eylem { display: flex; gap: 8px; margin-block-start: auto; padding-block-start: 6px; }
+  .modulex-efv-sepet {
+    display: inline-flex; flex: 1; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding-inline: 12px;
+    background: --accent--; color: --accentText--; border: 0; border-radius: 10px; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
   }
-
-  .modulexGridItem {
-    background: #fff;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s;
-    position: relative;
+  .modulex-efv-sepet:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .modulex-efv-sepet:disabled { opacity: 0.5; cursor: default; transform: none; filter: none; }
+  .modulex-efv-ikon {
+    display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; background: transparent; color: --text--;
+    border: 1px solid --cizgi--; border-radius: 10px; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease;
   }
-
-  .modulexGridItem:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  .modulex-efv-ikon:hover { border-color: --accent--; color: --accent--; }
+  .modulex-efv-ikon[aria-pressed="true"] { border-color: --accent--; color: --accent--; background: color-mix(in srgb, --accent-- 10%, transparent); }
+  .modulex-efv-ikon[data-mx-dolu] { border-color: --uyari--; animation: modulexEfvSalla 0.4s ease; }
+  @keyframes modulexEfvSalla { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .modulex-efv-sil {
+    position: absolute; inset-block-start: 10px; inset-inline-end: 10px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+    background: color-mix(in srgb, --bg-- 90%, transparent); color: --accent--; border: 1px solid --cizgi--; border-radius: 50%; cursor: pointer;
+    transition: transform 0.2s ease;
   }
-
-  .favorite-badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ff4757;
-    cursor: pointer;
-    transition: transform 0.2s;
+  .modulex-efv-sil .material-symbols-outlined { font-size: 22px; font-variation-settings: "FILL" 1; }
+  .modulex-efv-sil:hover { transform: scale(1.08); }
+  .modulex-efv-bos { display: grid; justify-items: center; gap: 8px; padding: clamp(32px, 6vw, 64px) 16px; text-align: center; border: 1px dashed --cizgi--; border-radius: --yuvarlak--; }
+  .modulex-efv-bos[hidden] { display: none; }
+  .modulex-efv-bos-ikon.material-symbols-outlined { font-size: 56px; color: --accent--; animation: modulexEfvIn 0.5s ease both; }
+  .modulex-efv-bos-baslik { margin: 0; font-size: 1.25rem; font-weight: 800; }
+  .modulex-efv-bos p { max-width: 46ch; margin: 0; color: --muted--; }
+  .modulex-efv-git {
+    display: inline-flex; align-items: center; min-height: 44px; margin-block-start: 8px; padding-inline: 20px; background: --accent--; color: --accentText--;
+    border-radius: 999px; font-weight: 700; text-decoration: none; transition: filter 0.2s ease;
   }
-
-  .favorite-badge:hover {
-    transform: scale(1.1);
+  .modulex-efv-git:hover { filter: brightness(1.08); }
+  @media (max-width: 767px) {
+    .modulex-efv { padding-inline: 12px; }
+    .modulex-efv-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .modulex-efv-eylem { flex-wrap: wrap; }
+    .modulex-efv-sepet { flex-basis: 100%; }
   }
-
-  .modulexGridItemImg {
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-  }
-
-  .modulexGridItemImg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s;
-  }
-
-  .modulexGridItemImg img:hover {
-    transform: scale(1.05);
-  }
-
-  .modulexGridItemBody {
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .modulexGridItemTitle {
-    font-size: 1em;
-    font-weight: 500;
-    color: #333;
-  }
-
-  .modulexGridItemSpot {
-    color: #666;
-    font-size: 0.9em;
-  }
-
-  .modulexGridItemPrice {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 5px;
-  }
-
-  .price {
-    font-size: 1.2em;
-    font-weight: 600;
-    color: #2c3e50;
-  }
-
-  .add-to-cart {
-    background: #2ecc71;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition:
-      transform 0.2s,
-      background-color 0.2s;
-  }
-
-  .add-to-cart:hover {
-    transform: scale(1.1);
-    background: #27ae60;
-  }
-
-  @media (max-width: 768px) {
-    .modulexGrid {
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    }
-
-    .modulexGridItemImg {
-      height: 150px;
-    }
-  }
-
-  /* W2: mobil tasma kontrolu */
-  @media (max-width: 768px) {
-    [class*="modulex"] {
-      max-width: 100%;
-      box-sizing: border-box;
-    }
-  }
-
-  /* W2: erisilebilirlik — animasyon kapatma */
   @media (prefers-reduced-motion: reduce) {
-    [class*="modulex"],
-    [class*="modulex"] * {
-      animation: none !important;
-      transition: none !important;
-    }
+    .modulex-efv-kart, .modulex-efv-sepet, .modulex-efv-ikon, .modulex-efv-sil, .modulex-efv-bos-ikon, .modulex-efv-git { animation: none; transition: none; }
+    .modulex-efv-kart:hover, .modulex-efv-sepet:hover, .modulex-efv-sil:hover { transform: none; }
   }
 </style>
 
 <script>
 (() => {
-  const modulexEsc = (v) =>
-    String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  "use strict";
+  const kok = document.getElementById("modulex-efv-{{id}}");
+  if (!kok) return;
+  let veri = {};
+  try { veri = JSON.parse((kok.querySelector("[data-efv-veri]") || {}).textContent || "{}"); } catch (e) { veri = {}; }
+  const liste = kok.querySelector("[data-efv-liste]");
+  const bos = kok.querySelector("[data-efv-bos]");
+  const temizle = kok.querySelector("[data-efv-temizle]");
+  const durum = kok.querySelector("[data-efv-durum]");
+  const m = kok.dataset;
+  let durumZaman = 0;
 
-  // Fiyat formatla
-  const formatPrice = (price) =>
-    new Intl.NumberFormat('tr-TR', {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    }).format(price || 0);
-
-  //
-  const showNotification = (message, type = 'info') => {
-    document.querySelector('.notification')?.remove();
-
-    const notification = document.createElement('div');
-    notification.className = `notification ${type}`;
-    notification.innerHTML = `
-      <span class="material-symbols-outlined">
-        ${type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info'}
-      </span>
-      ${message}
-    `;
-
-    notification.style.cssText = `
-      position: fixed; top: 20px; right: 20px;
-      background: ${type === 'success' ? '#22c55e' : type === 'error' ? '#ef4444' : '#3b82f6'};
-      color: white; padding: 12px 16px; border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000;
-      display: flex; align-items: center; gap: 8px; font-weight: 500;
-      animation: slideIn 0.3s ease-out;
-    `;
-
-    if (!document.querySelector('#notification-styles')) {
-      const style = document.createElement('style');
-      style.id = 'notification-styles';
-      style.textContent = `{{keyframesSlideinFromTransform}}`;
-      document.head.appendChild(style);
-    }
-
-    document.body.appendChild(notification);
-
-    setTimeout(() => {
-      if (notification.parentNode) {
-        notification.remove();
-      }
-    }, 3000);
+  const yeni = (etiket, sinif, metin) => {
+    const el = document.createElement(etiket);
+    if (sinif) el.className = sinif;
+    if (metin != null) el.textContent = metin;
+    return el;
+  };
+  const ikon = (ad) => { const s = yeni("span", "material-symbols-outlined", ad); s.setAttribute("aria-hidden", "true"); return s; };
+  const bildir = (metin) => {
+    durum.textContent = metin;
+    clearTimeout(durumZaman);
+    durumZaman = setTimeout(() => { durum.textContent = ""; }, 2600);
   };
 
-  //
-  const loadFavorites = async () => {
-    try {
-      if (!user.isLoggedIn || !user.id) {
-        document.getElementById('modulexGrid').innerHTML = '<div class="no-favorites">{{favoriUrunleriniziGormekIcin}}</div>';
-        return;
-      }
-
-      const favoritesSnapshot = await dataListWeb(`users/${user.id}/favorites`);
-      const favoritesGrid = document.getElementById('modulexGrid');
-
-      favoritesGrid.innerHTML = '';
-
-      if (favoritesSnapshot.empty) {
-        favoritesGrid.innerHTML = '<div style="text-align: center; padding: 50px;">{{henuzFavoriUrununuzBulunmuyor}}</div>';
-        return;
-      }
-
-      //
-      favoritesSnapshot.forEach((doc) => {
-        const favorite = doc.data();
-        const favoriteId = doc.id;
-
-        const favoriteHTML = `
-          <div class="modulexGridItem" data-favorite-id="${favoriteId}">
-            <div class="favorite-badge" data-act="remove" data-id="${modulexEsc(favoriteId)}">
-              <span class="material-symbols-outlined">favorite</span>
-            </div>
-            <div class="modulexGridItemImg">
-              <img src="${modulexEsc(favorite.image || 'https://via.placeholder.com/200x200')}" alt="${modulexEsc(favorite.name)}" />
-            </div>
-            <div class="modulexGridItemBody">
-              <div class="modulexGridItemTitle">${modulexEsc(favorite.name)}</div>
-              <div class="modulexGridItemSpot">${modulexEsc(favorite.category || 'Genel')}</div>
-              <div class="modulexGridItemPrice">
-                <div class="price">${formatPrice(favorite.price)} ₺</div>
-                <button class="add-to-cart" data-act="cart" data-id="${modulexEsc(favoriteId)}" data-product-id="${modulexEsc(favorite.productId ?? '')}">
-                  <span class="material-symbols-outlined">shopping_cart</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-
-        favoritesGrid.innerHTML += favoriteHTML;
-      });
-
-    } catch (error) {
-      console.error('{{favorilerYuklenirkenHata}}', error);
-      document.getElementById('modulexGrid').innerHTML =
-        '<div style="text-align: center; padding: 50px; color: #dc3545;">{{favorilerYuklenirkenBirHata}}</div>';
-    }
-  };
-
-  //
-  const removeFromFavorites = async (favoriteId) => {
-    if (!confirm('{{buUrunuFavorilerdenCikarmak}}')) return;
-
-    try {
-      await dataDeleteWeb(`users/${user.id}/favorites/${favoriteId}`);
-      showNotification('{{urunFavorilerdenCikarildi}}', 'success');
-      loadFavorites(); // Listeyi yenile
-    } catch (error) {
-      console.error('{{favoriCikarilirkenHata}}', error);
-      showNotification('{{islemSirasindaHataOlustu}}', 'error');
-    }
-  };
-
-  // Sepete ekle
-  const addToCart = async (favoriteId, productId) => {
-    try {
-      //
-      const favoriteDoc = await dataGetWeb(`users/${user.id}/favorites/${favoriteId}`);
-      if (!favoriteDoc.exists()) {
-        showNotification('{{urunBulunamadi}}', 'error');
-        return;
-      }
-
-      const favorite = favoriteDoc.data();
-
-      // Sepete ekle
-      const cartItem = {
-        productId: productId || favoriteId,
-        name: favorite.name,
-        price: favorite.price,
-        image: favorite.image,
-        quantity: 1,
-        addedAt: new Date()
-      };
-
-      await dataAddWeb(`users/${user.id}/cart`, cartItem);
-      showNotification('{{urunSepeteEklendi}}', 'success');
-
-    } catch (error) {
-      console.error('{{sepeteEklenirkenHata}}', error);
-      showNotification('{{sepeteEklemeSirasindaHata}}', 'error');
-    }
-  };
-
-  //
-  const addDemoFavorites = async () => {
-    if (!user.isLoggedIn || !user.id) {
-      showNotification('{{demoUrunEklemekIcin}}', 'error');
-      return;
-    }
-
-    const demoProduct = {
-      productId: "demo_1",
-      name: "{{nikeAirMax270}}",
-      price: 1299,
-      image: "https://cdn.dsmcdn.com/ty967/product/media/images/20230717/17/394487857/972401512/1/1_org_zoom.jpg",
-      category: "{{sporAyakkabi}}",
-      addedAt: new Date()
-    };
-
-    try {
-      await dataAddWeb(`users/${user.id}/favorites`, demoProduct);
-      showNotification('{{demoUrunFavorilereEklendi}}', 'success');
-      loadFavorites();
-    } catch (error) {
-      console.error('{{demoUrunEklenirkenHata}}', error);
-      showNotification('{{demoUrunEklenirkenHata2}}', 'error');
-    }
-  };
-
-  // Olay delegasyonu (kok: modulex) — cift baglamayi dataset bayragi engeller
-  const root = document.getElementById('modulexGrid')?.closest('.modulex');
-  if (root && !root.dataset.mxBound) {
-    root.dataset.mxBound = '1';
-    root.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-act]');
-      if (!t || !root.contains(t)) return;
-      switch (t.dataset.act) {
-        case 'remove': removeFromFavorites(t.dataset.id); break;
-        case 'cart': addToCart(t.dataset.id, t.dataset.productId); break;
-      }
-    });
-  }
-
-  //
-  authStateListenerWeb((authUser) => {
-    if (authUser) {
-      //
-      setTimeout(() => {
-        loadFavorites();
-
-        //
-        if (user && user.id === 's8RDlo2GsQblcPLWTsMHrudF0sm2') {
-          //
-          setTimeout(() => {
-            //
-            dataListWeb(`users/${user.id}/favorites`).then((snapshot) => {
-              if (snapshot.empty) {
-                addDemoFavorites();
-              }
-            });
-          }, 2000);
-        }
-      }, 500); // Kullanıcı objesi güncellenmesi için biraz bekle
+  /* kart: görsel + ad bağlantısı, fiyat, stok, sepete ekle, karşılaştır (MxStore temsilcisi), favoriden çıkar */
+  const kart = (S, u) => {
+    const li = yeni("li", "modulex-efv-kart");
+    /* MxStore karşılaştır düğmesi ürün bilgisini en yakın [data-mx-id] atadan okur */
+    li.dataset.mxId = u.id; li.dataset.mxName = u.name; li.dataset.mxPrice = String(u.price || 0);
+    li.dataset.mxImg = u.img || ""; li.dataset.mxUrl = u.url || "";
+    if (u.stok) li.dataset.mxStok = u.stok;
+    const gorselBag = yeni("a", "modulex-efv-gorsel-bag");
+    if (u.url) gorselBag.href = u.url;
+    gorselBag.tabIndex = -1; gorselBag.setAttribute("aria-hidden", "true");
+    if (u.img) {
+      const img = yeni("img", "modulex-efv-gorsel");
+      img.src = u.img; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.width = 320; img.height = 320;
+      gorselBag.append(img);
     } else {
-      //
-      document.getElementById('modulexGrid').innerHTML =
-        '<div class="no-favorites">{{favoriUrunleriniziGormekIcin2}}</div>';
+      const g = ikon("image"); g.className = "modulex-efv-gorsel modulex-efv-gorsel--bos material-symbols-outlined";
+      gorselBag.append(g);
     }
-  });
+    const govde = yeni("div", "modulex-efv-govde");
+    const ad = yeni(u.url ? "a" : "span", "modulex-efv-ad", u.name || u.id);
+    if (u.url) ad.href = u.url;
+    govde.append(ad);
+    if (u.price > 0) {
+      const f = yeni("span", "modulex-efv-fiyat");
+      const b = yeni("bdi", "", S.para(u.price, veri.para || "")); b.dir = "ltr";
+      f.append(b); govde.append(f);
+    }
+    if (u.stok) govde.append(yeni("span", `modulex-efv-stok${u.stok === "yok" ? " modulex-efv-stok--yok" : ""}`, u.stok === "yok" ? m.efvTukendi : m.efvStokta));
+    const eylem = yeni("div", "modulex-efv-eylem");
+    const sepet = yeni("button", "modulex-efv-sepet");
+    sepet.type = "button"; sepet.dataset.efvSepet = u.id;
+    sepet.append(ikon("add_shopping_cart"), yeni("span", "", m.efvSepete));
+    if (u.stok === "yok" || !(u.price > 0)) { sepet.disabled = true; sepet.setAttribute("aria-disabled", "true"); }
+    eylem.append(sepet);
+    if (veri.karsilastir) {
+      const kars = yeni("button", "modulex-efv-ikon");
+      kars.type = "button";
+      kars.setAttribute("data-mx-karsilastir-dugme", "");
+      kars.setAttribute("aria-pressed", "false");
+      kars.dataset.mxEtiketEkle = `${m.efvKarsEkle}: ${u.name}`;
+      kars.dataset.mxEtiketCikar = `${m.efvKarsCikar}: ${u.name}`;
+      kars.dataset.mxEtiketDolu = m.efvKarsDolu;
+      kars.setAttribute("aria-label", kars.dataset.mxEtiketEkle);
+      kars.append(ikon("compare_arrows"));
+      eylem.append(kars);
+    }
+    govde.append(eylem);
+    const sil = yeni("button", "modulex-efv-sil");
+    sil.type = "button"; sil.dataset.efvSil = u.id;
+    sil.setAttribute("aria-label", `${m.efvKaldir}: ${u.name}`); sil.title = m.efvKaldir;
+    sil.append(ikon("favorite"));
+    li.append(gorselBag, govde, sil);
+    return li;
+  };
+
+  const ciz = (S) => {
+    const kayitlar = S.favori.oku();
+    liste.replaceChildren(...kayitlar.map((u) => kart(S, u)));
+    bos.hidden = kayitlar.length > 0;
+    liste.hidden = kayitlar.length === 0;
+    temizle.hidden = kayitlar.length === 0;
+    /* yeni çizilen karşılaştır düğmelerinin aria-pressed durumu + sayaçlar */
+    S.bagla(kok);
+  };
+
+  const basla = (S) => {
+    if (!S.favori) return;
+    ciz(S);
+    S.favori.abone(() => ciz(S));
+    kok.addEventListener("click", (ev) => {
+      const sil = ev.target.closest("[data-efv-sil]");
+      if (sil) { S.favori.sil(sil.dataset.efvSil); return; }
+      const sepet = ev.target.closest("[data-efv-sepet]");
+      if (sepet && !sepet.disabled) {
+        const u = S.favori.oku().find((x) => x.id === sepet.dataset.efvSepet);
+        if (!u) return;
+        const satir = { id: u.id, name: u.name, price: u.price, img: u.img, url: u.url, qty: 1 };
+        /* sepet sözleşmesi aynen: widget varsa onun mxCartAdd'i (MxStore sarar, mx:sepet yayar), yoksa MxStore.sepet */
+        if (typeof window.mxCartAdd === "function") window.mxCartAdd(satir); else S.sepet.ekle(satir);
+        bildir(m.efvEklendi);
+        return;
+      }
+      if (ev.target.closest("[data-efv-temizle]")) S.favori.temizle();
+    });
+  };
+  (window.mxStoreQ = window.mxStoreQ || []).push(basla);
 })();
 </script>
+
+<!-- mxv-favori: E-V10 hesap eşitleme katmanı (eticaret-favorilerim.js; uye-modul-esitle.js üretir) -->
+<script>
+  /* eticaret-favorilerim köprüsü — davranış eticaret-favorilerim.js (aşağıda gömülü; skills/eticaret/script/tools/uye-modul-esitle.js üretir) */
+  (function () {
+    var T = {
+      lang: "{{lang}}",
+      hata: "{{mxv_hata}}",
+      yogun: "{{mxv_yogun}}",
+      ag: "{{mxv_ag}}",
+      devre_disi: "{{mxv_devre_disi}}",
+      misafir: "{{mxv_misafir}}",
+      esitlendi: "{{mxv_esitlendi}}"
+    };
+    var kok = document.getElementById("modulex-efv-{{id}}");
+    if (!kok) {
+      return;
+    }
+    /* >>> gömülü kopya: eticaret-favorilerim.js */
+    /* eticaret-favorilerim.js — hesap eşitleme katmanının davranış TEK KAYNAĞI (E-V10 favoriler sunucuda, 3 Ara 2026).
+     * index.html sonundaki «mxv-favori» bloğu bu dosyanın aynısını gömer: skills/eticaret/script/tools/uye-modul-esitle.js
+     * (elle index.html'deki kopyayı düzeltme; burada değiştir → aracı koş).
+     * Sözleşme değişmez: liste yine MxStore.favori (localStorage mxFavoriV1) üzerinden çizilir; v2 betiği (kart, sepet
+     * mxCartV1, karşılaştır) olduğu gibi kalır. Bu katman yalnız ÜYE oturumu varken yerel listeyi hesaba eşitler:
+     *   GET    /api/public/uye/favori                 → [{id, name, price, img, url, stokta, eklenme}]
+     *   POST   /api/public/uye/favori {liste:[{id, url, img, name}]} | {urunId, url, img, name} → güncel liste
+     *   DELETE /api/public/uye/favori/:urunId         → güncel liste
+     * Üç yönlü birleştirme (bu cihazda son eşitlenen kimlikler localStorage mxFavoriSunucuV1 {uye, ids}):
+     *   sunucuda var, yerelde yok, daha önce eşitlenmiş → bu cihazda silinmiş: sunucudan DELETE
+     *   sunucuda var, yerelde yok, hiç eşitlenmemiş    → başka cihazdan gelmiş: yerele ekle
+     *   yerelde var, sunucuda yok                       → POST {liste}
+     * Bu sayfadaki ekle/sil/temizle (mx:favori olayı) anında sunucuya yazılır. Bağlantı yalnız MxStore.api ile.
+     * Durumlar (kök data-durum): "hazir" (eşitlendi) · "misafir" (oturum yok — liste yalnız bu cihazda) ·
+     *   "devre-disi" (API yok / üyelik kullanılamıyor — liste yine yerelde çalışır, T.devre_disi yazılır).
+     * kur(kok, T, MxStore, w): kok = modül kökü (#modulex-efv-<id>), T = metinler (desing mxv_* → önek atılmış), w = window.
+     * Dönüş: { durum, hazir, esitle(), degisti(detay) }.
+     */
+    (function (kapsam, fabrika) {
+      if (typeof module === "object" && module.exports) { module.exports = fabrika; return; }
+      (kapsam.MxUyeModul = kapsam.MxUyeModul || {})["eticaret-favorilerim"] = fabrika;
+    })(typeof window !== "undefined" ? window : this, function kur(kok, T, MxStore, w) {
+      "use strict";
+      var S = MxStore;
+      var BILINEN = "mxFavoriSunucuV1";
+      var PARCA = 100;
+      var YOL = "/api/public/uye/favori";
+      function q(s) { return kok.querySelector(s); }
+      function goster(e, acik) {
+        if (!e) { return; }
+        if (acik) { e.removeAttribute("hidden"); } else { e.setAttribute("hidden", ""); }
+      }
+      function mesaj(metin, tur) {
+        var m = q("[data-mxv-mesaj]");
+        if (!m) { return; }
+        m.textContent = metin || "";
+        m.setAttribute("data-tur", tur || "bilgi");
+        goster(m, !!metin);
+      }
+      function veri(g) { return g && g.data !== undefined ? g.data : g; }
+      function hataMetni(err) {
+        if (!err) { return T.hata; }
+        if (err.status === 429) { return T.yogun; }
+        if (err.kod === "zaman-asimi" || err.kod === "ag") { return T.ag; }
+        return err.error || T.hata;
+      }
+
+      var ozet = { durum: "", hazir: null };
+      function durum(d) { kok.setAttribute("data-durum", d); ozet.durum = d; }
+      function devreDisi() {
+        durum("devre-disi");
+        mesaj(T.devre_disi, "bilgi");
+      }
+
+      var uye = null;
+      var sessiz = false;
+      function bilinenOku() {
+        try {
+          var o = JSON.parse(w.localStorage.getItem(BILINEN) || "null");
+          if (!o || !uye || String(o.uye) !== String(uye.id) || !Array.isArray(o.ids)) { return null; }
+          var m = {};
+          o.ids.forEach(function (id) { m[String(id)] = true; });
+          return m;
+        } catch (e) { return null; }
+      }
+      function bilinenYaz(list) {
+        try {
+          w.localStorage.setItem(BILINEN, JSON.stringify({ uye: uye.id, ids: (list || []).map(function (x) { return String(x.id); }) }));
+        } catch (e) { /* depo kapalı: bir sonraki eşitleme yeniden birleştirir */ }
+      }
+      function kume(list) {
+        var m = {};
+        (list || []).forEach(function (x) { m[String(x.id)] = true; });
+        return m;
+      }
+      function yereleUygun(x) {
+        var u = { id: x.id, name: x.name, price: x.price, img: x.img, url: x.url };
+        if (x.stokta === false) { u.stok = "yok"; } else if (x.stokta === true) { u.stok = "var"; }
+        return u;
+      }
+      function gonderUygun(x) { return { id: x.id, url: x.url || "", img: x.img || "", name: x.name || "" }; }
+
+      function esitle() {
+        if (!uye) { return Promise.resolve(null); }
+        return S.api(YOL, { uyeGerekli: true }).then(function (g) {
+          var sunucu = veri(g) || [];
+          var yerel = S.favori.oku();
+          var yK = kume(yerel);
+          var sK = kume(sunucu);
+          var bil = bilinenOku();
+          var silinecek = sunucu.filter(function (x) { return !yK[x.id] && bil && bil[x.id]; });
+          var gelen = sunucu.filter(function (x) { return !yK[x.id] && !(bil && bil[x.id]); });
+          var giden = yerel.filter(function (x) { return !sK[x.id]; });
+          /* sunucu yeniden eskiye sıralı; eski önce eklenir → en yenisi başa gelir */
+          sessiz = true;
+          try { gelen.slice().reverse().forEach(function (x) { S.favori.ekle(yereleUygun(x)); }); } finally { sessiz = false; }
+          var son = sunucu;
+          var zincir = Promise.resolve();
+          silinecek.forEach(function (x) {
+            zincir = zincir.then(function () {
+              return S.api(YOL + "/" + encodeURIComponent(x.id), { method: "DELETE", uyeGerekli: true }).then(function (r) { son = veri(r) || son; });
+            });
+          });
+          for (var i = 0; i < giden.length; i += PARCA) {
+            (function (parca) {
+              zincir = zincir.then(function () {
+                return S.api(YOL, { method: "POST", body: { liste: parca.map(gonderUygun) }, uyeGerekli: true }).then(function (r) { son = veri(r) || son; });
+              });
+            })(giden.slice(i, i + PARCA));
+          }
+          return zincir.then(function () {
+            bilinenYaz(son);
+            durum("hazir");
+            mesaj(T.esitlendi, "ok");
+            return son;
+          });
+        }).catch(hata);
+      }
+      function hata(err) {
+        if (err && (err.kod === "api-yok" || err.kod === "uye-kullanilamiyor")) { devreDisi(); return null; }
+        if (err && err.status === 401) { uye = null; durum("misafir"); mesaj(T.misafir, "bilgi"); return null; }
+        mesaj(hataMetni(err), "hata");
+        return null;
+      }
+      /* mx:favori olayı (MxStore listeDeposu): {kaynak: ekle|tazele|sil|temizle|…, id, liste} */
+      function degisti(d) {
+        if (sessiz || !uye || ozet.durum !== "hazir" || !d) { return Promise.resolve(null); }
+        var istek = null;
+        if (d.kaynak === "ekle" && d.id) {
+          var x = (d.liste || []).filter(function (u) { return u.id === d.id; })[0] || { id: d.id };
+          istek = S.api(YOL, { method: "POST", body: { urunId: x.id, url: x.url || "", img: x.img || "", name: x.name || "" }, uyeGerekli: true });
+        } else if (d.kaynak === "sil" && d.id) {
+          istek = S.api(YOL + "/" + encodeURIComponent(d.id), { method: "DELETE", uyeGerekli: true });
+        } else if (d.kaynak === "temizle") {
+          var bil = bilinenOku() || {};
+          var zincir = Promise.resolve(null);
+          Object.keys(bil).forEach(function (id) {
+            zincir = zincir.then(function () { return S.api(YOL + "/" + encodeURIComponent(id), { method: "DELETE", uyeGerekli: true }); });
+          });
+          istek = zincir.then(function (r) { return r || { data: [] }; });
+        }
+        if (!istek) { return Promise.resolve(null); }
+        return istek.then(function (r) {
+          var l = veri(r) || [];
+          bilinenYaz(l);
+          return l;
+        }).catch(hata);
+      }
+
+      ozet.esitle = esitle;
+      ozet.degisti = degisti;
+      if (!S || !S.favori) {
+        devreDisi();
+        ozet.hazir = Promise.resolve();
+        return ozet;
+      }
+      function apiYok() {
+        if (typeof S.api !== "function") { return true; }
+        var b = S.apiBilgi ? S.apiBilgi() : { yok: false, uye: true };
+        return !!b.yok || b.uye === false;
+      }
+      if (apiYok()) {
+        devreDisi();
+        ozet.hazir = Promise.resolve();
+        return ozet;
+      }
+      durum("yukleniyor");
+      if (typeof S.favori.abone === "function") { S.favori.abone(degisti); }
+      var ben = S.uye && typeof S.uye.ben === "function" ? S.uye.ben() : Promise.resolve(null);
+      ozet.hazir = ben.then(function (u) {
+        if (apiYok()) { devreDisi(); return null; }
+        if (!u) { durum("misafir"); mesaj(T.misafir, "bilgi"); return null; }
+        uye = u;
+        return esitle();
+      });
+      return ozet;
+    });
+    /* <<< gömülü kopya: eticaret-favorilerim.js */
+    var kur = window.MxUyeModul && window.MxUyeModul["eticaret-favorilerim"];
+    var basladi = false;
+    function baslat(store) {
+      if (basladi || !kur) {
+        return;
+      }
+      basladi = true;
+      kur(kok, T, store, window);
+    }
+    (window.mxStoreQ = window.mxStoreQ || []).push(baslat);
+    window.addEventListener("load", function () {
+      if (window.MxStore) {
+        return;
+      }
+      var s = document.createElement("script");
+      s.src = "/src/mx-store.js";
+      s.onerror = function () { baslat(null); };
+      document.head.appendChild(s);
+      window.setTimeout(function () { baslat(window.MxStore || null); }, 8000);
+    });
+  })();
+</script>
+<!-- /mxv-favori -->

@@ -1,0 +1,280 @@
+<section class="modulex"{{kfRoot}} aria-labelledby="modulex-kf-{{id}}-baslik">
+  <div class="modulexKfBox">
+    <div class="modulexKfHead">
+      <h2 class="modulexKfTitle" id="modulex-kf-{{id}}-baslik">
+        <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+        <span>{{title}}</span>
+      </h2>
+      <p class="modulexKfLead">{{description}}</p>
+    </div>
+    <ul class="modulexKfList" role="list" aria-label="{{listLabel}}">{{kfCards}}</ul>
+    <p class="modulexKfMsg" data-kf-mesaj role="status" aria-live="polite"></p>
+    <p class="modulexKfNote">{{note}}</p>
+  </div>
+</section>
+
+<style>
+  .modulex {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: --max--;
+    margin-inline: auto;
+    padding-block: clamp(12px, 2.4vw, 24px);
+    padding-inline: clamp(16px, 4vw, 32px);
+    color: --color--;
+  }
+  .modulex[hidden] { display: none; }
+  .modulex *, .modulex *::before, .modulex *::after { box-sizing: border-box; }
+
+  .modulexKfBox {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(16px, 3vw, 24px);
+    background: --bgcolor--;
+    border: 1px solid --bordercolor--;
+    border-radius: 14px;
+    animation: modulexKfIn 0.35s ease both;
+  }
+  .modulexKfHead { display: flex; flex-direction: column; gap: 6px; }
+  .modulexKfTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: clamp(1.1rem, 1rem + 0.6vw, 1.4rem);
+    line-height: 1.25;
+    color: --color--;
+  }
+  .modulexKfTitle .material-symbols-outlined { color: --activecolor--; font-size: 1.2em; }
+  .modulexKfLead, .modulexKfNote, .modulexKfDesc { margin: 0; line-height: 1.6; color: --mutedcolor--; font-size: 0.93rem; }
+  .modulexKfNote { font-size: 0.85rem; }
+
+  .modulexKfList {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .modulexKfCard {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 14px;
+    padding: 14px 16px;
+    border: 1px solid --bordercolor--;
+    border-inline-start: 4px solid --activecolor--;
+    border-radius: 12px;
+    background: --surfacecolor--;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .modulexKfCard:hover { transform: translateY(-1px); box-shadow: 0 6px 18px color-mix(in srgb, --color-- 8%, transparent); }
+  .modulexKfCard[hidden] { display: none; }
+  .modulexKfCard.is-ok { border-inline-start-color: --successcolor--; }
+  .modulexKfIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: --activebg--;
+    color: --activecolor--;
+    font-size: 24px;
+  }
+  .modulexKfCard.is-ok .modulexKfIcon { color: --successcolor--; }
+  .modulexKfBody { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .modulexKfName { margin: 0; font-size: 1.02rem; line-height: 1.3; color: --color--; }
+  .modulexKfRule { margin: 0; line-height: 1.55; color: --color--; font-size: 0.95rem; }
+  .modulexKfEnd {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: 0.85rem;
+    color: --mutedcolor--;
+  }
+  .modulexKfEnd .material-symbols-outlined { font-size: 16px; }
+  .modulexKfLive { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .modulexKfLive[hidden] { display: none; }
+  .modulexKfLiveText {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: --activecolor--;
+    animation: modulexKfIn 0.25s ease both;
+  }
+  .modulexKfCard.is-ok .modulexKfLiveText { color: --successcolor--; }
+  .modulexKfBar {
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, --color-- 10%, transparent);
+    overflow: hidden;
+  }
+  .modulexKfBar[hidden] { display: none; }
+  .modulexKfFill {
+    display: block;
+    height: 100%;
+    background: --activecolor--;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .modulexKfAdd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: --activecolor--;
+    color: --activetext--;
+    font: inherit;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+  .modulexKfAdd:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+  .modulexKfAdd:disabled { cursor: not-allowed; opacity: 0.6; }
+  .modulexKfAdd:focus-visible { outline: 2px solid --activecolor--; outline-offset: 2px; }
+  .modulexKfMsg { margin: 0; min-height: 0; font-size: 0.9rem; font-weight: 600; color: --successcolor--; }
+  .modulexKfMsg:empty { display: none; }
+
+  @keyframes modulexKfIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (max-width: 768px) {
+    .modulexKfCard {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .modulexKfAdd { grid-column: 1 / -1; width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modulexKfBox, .modulexKfLiveText { animation: none; }
+    .modulexKfCard, .modulexKfFill, .modulexKfAdd { transition: none; }
+    .modulexKfCard:hover, .modulexKfAdd:hover:not(:disabled) { transform: none; }
+  }
+</style>
+
+<script>
+/* Kampanya firsati istemcisi (ES5, tek IIFE): her karta canli sepet durumu (MxStore.kampanya.durum) ve X al Y ode kartinda
+   «N adet sepete ekle». Kural ve kart metinleri sunucuda; burada yalniz sepetin kampanyaya gore durumu yazilir:
+     xaly   → ipucu varsa «{eksik} urun daha ekleyin» + ilerleme; uygulandiysa «Sepetinizde uygulandi: −X»
+     sepet  → ipucu varsa «{tutar} daha ekleyin» + ilerleme; uygulandiysa «Sepetinizde uygulandi: −X»
+     hediye → ipucu varsa «{tutar} daha ekleyin» + ilerleme; kazanildiysa «Hediyeniz sepete eklendi»
+   Kampanya kalkar/biterse MxStore karti [hidden] yapar; hic kart kalmazsa modul gizlenir. */
+(function () {
+  var kok = document.getElementById("modulex-kf-{{id}}");
+  if (!kok || kok.hasAttribute("hidden")) { return; }
+  var id = kok.getAttribute("data-mx-id") || "";
+  var fiyat = parseFloat(kok.getAttribute("data-kf-fiyat")) || 0;
+  var dil = kok.getAttribute("data-kf-lang") || "tr";
+  var cur = kok.getAttribute("data-kf-cur") || "";
+  var tukendi = kok.getAttribute("data-kf-tukendi") === "1";
+  var store = null;
+
+  function q(s) { return kok.querySelector(s); }
+  function hepsi(s, k) { var nl = (k || kok).querySelectorAll(s); var o = []; for (var i = 0; i < nl.length; i++) { o.push(nl[i]); } return o; }
+  function t(k) { return kok.getAttribute("data-kf-t-" + k) || ""; }
+  function yuv(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+  /* back.js kfPara ile ayni bicim */
+  function para(n) {
+    var x = yuv(n);
+    var p = Math.abs(x).toFixed(2).split(".");
+    var trB = dil === "tr" || dil === "ar";
+    return (x < 0 ? "−" : "") + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, trB ? "." : ",") + (trB ? "," : ".") + p[1] + (cur ? " " + cur : "");
+  }
+  /* sablon → DOM: {tutar} gibi degerler ltr bdi dugumu (RTL sayfada eksi isareti tutarin basinda) */
+  function yaz(el, sablon, deg) {
+    el.textContent = "";
+    var parca = String(sablon || "").split(/(\{[a-z]+\})/);
+    for (var i = 0; i < parca.length; i++) {
+      var m = /^\{([a-z]+)\}$/.exec(parca[i]);
+      if (m && Object.prototype.hasOwnProperty.call(deg, m[1])) {
+        var b = document.createElement("bdi");
+        b.setAttribute("dir", "ltr");
+        b.textContent = deg[m[1]];
+        el.appendChild(b);
+      } else if (parca[i]) {
+        el.appendChild(document.createTextNode(parca[i]));
+      }
+    }
+  }
+  function bul(liste, kid) {
+    for (var i = 0; i < liste.length; i++) { if (liste[i].id === kid) { return liste[i]; } }
+    return null;
+  }
+
+  function ciz() {
+    if (!store || !store.kampanya) { return; }
+    var d = store.kampanya.durum();
+    var gorunen = 0;
+    hepsi("[data-kf-kart]").forEach(function (kart) {
+      if (!kart.hasAttribute("hidden")) { gorunen++; }
+      var kid = kart.getAttribute("data-kf-kart");
+      var tip = kart.getAttribute("data-kf-tip");
+      var canli = kart.querySelector("[data-kf-canli]");
+      var metin = kart.querySelector("[data-kf-canli-metin]");
+      var bar = kart.querySelector("[data-kf-bar]");
+      var dolgu = kart.querySelector("[data-kf-fill]");
+      var uyg = bul(d.uygulanan, kid);
+      var ip = bul(d.ipuclari, kid);
+      kart.classList.toggle("is-ok", !!uyg);
+      if (uyg) {
+        if (tip === "hediye") { yaz(metin, t("hediye"), {}); } else { yaz(metin, t("uygulandi"), { tutar: "−" + para(uyg.indirim) }); }
+        bar.setAttribute("hidden", "");
+        canli.removeAttribute("hidden");
+        /* xaly tamamlandi ama yeni bir grup baslamissa ipucu da yazilir */
+        if (ip && tip === "xaly") {
+          metin.appendChild(document.createTextNode(" "));
+          var ek = document.createElement("span");
+          yaz(ek, t("eksik"), { eksik: String(ip.eksikAdet) });
+          metin.appendChild(ek);
+        }
+        return;
+      }
+      if (ip) {
+        if (tip === "xaly") { yaz(metin, t("eksik"), { eksik: String(ip.eksikAdet) }); } else { yaz(metin, t("tutar"), { tutar: para(ip.eksikTutar) }); }
+        dolgu.style.transform = "translateX(" + (Math.min(100, Number(ip.oran) || 0) - 100) + "%)";
+        bar.removeAttribute("hidden");
+        canli.removeAttribute("hidden");
+        return;
+      }
+      canli.setAttribute("hidden", "");
+    });
+    if (!gorunen) { kok.setAttribute("hidden", ""); }
+  }
+
+  hepsi("[data-kf-ekle]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (tukendi) { return; }
+      var adet = parseInt(b.getAttribute("data-kf-ekle"), 10) || 1;
+      var urun = { id: id, name: kok.getAttribute("data-kf-ad") || "", price: fiyat, img: kok.getAttribute("data-kf-img") || "", url: kok.getAttribute("data-kf-url") || "", qty: adet };
+      if (typeof window.mxCartAdd === "function") { window.mxCartAdd(urun); } else if (window.MxStore) { window.MxStore.sepet.ekle(urun); } else { return; }
+      var m = q("[data-kf-mesaj]");
+      if (m) { m.textContent = t("added").replace("{adet}", String(adet)); }
+      ciz();
+    });
+  });
+
+  (window.mxStoreQ = window.mxStoreQ || []).push(function (S) {
+    store = S;
+    /* defter bu sayfanin tanimiyla tazelenir (bagla zaten tarar; tekrar zararsiz) */
+    if (S.kampanya) { S.kampanya.tara(kok.parentNode || document); }
+    ciz();
+    S.sepet.abone(ciz);
+    if (S.kampanya) { S.kampanya.abone(ciz); }
+  });
+  window.addEventListener("load", function () {
+    if (!window.MxStore) {
+      var s = document.createElement("script");
+      s.src = "/src/mx-store.js";
+      document.head.appendChild(s);
+    }
+  });
+})();
+</script>

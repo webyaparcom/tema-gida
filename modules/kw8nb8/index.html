@@ -1,0 +1,305 @@
+<style>
+  /* Bagimsiz kutu (sayfada kategori filtresi yoksa ya da yerlesim "bagimsiz"): vitrinle ayni icerik genisligi */
+  .modulex {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-block: 12px;
+    color: --color--;
+    box-sizing: border-box;
+  }
+  .modulex[hidden] { display: none; }
+
+  .modulexMfBox {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    background: --bgcolor--;
+    border: 1px solid --bordercolor--;
+    border-radius: 8px;
+  }
+
+  /* Kategori filtresi paneline tasininca (data-mf-panelde): panelin bir bolumu gibi — cerceve yok, panel bolum cizgisi */
+  .modulex[data-mf-panelde="1"] { max-width: none; margin: 0; padding: 12px 0; border-bottom: 1px solid --bordercolor--; flex: 1 1 260px; min-width: 0; }
+  /* Panelde giris animasyonu yok: DOM tasimasi animasyonu yeniden baslatir, kategori paneli zaten kendi gecisini yapar */
+  .modulex[data-mf-panelde="1"] .modulexMfBox { padding: 0; border: 0; background: transparent; animation: none; }
+
+  .modulexMfHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: bold;
+    color: --color--;
+  }
+
+  .modulexMfClear {
+    padding: 4px 10px;
+    border: 1px solid --bordercolor--;
+    border-radius: 999px;
+    background: transparent;
+    color: --color--;
+    font: inherit;
+    font-size: 0.85em;
+    font-weight: normal;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+  .modulexMfClear:hover { border-color: --activecolor--; color: --activecolor--; }
+  .modulexMfClear[hidden] { display: none; }
+
+  .modulexMfChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .modulexMfChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid --bordercolor--;
+    border-radius: 999px;
+    background: transparent;
+    color: --color--;
+    font: inherit;
+    font-size: 0.9em;
+    line-height: 1.1;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .modulexMfChip:hover { border-color: --activecolor--; transform: translateY(-1px); }
+  .modulexMfChip:focus-visible, .modulexMfSel:focus-visible, .modulexMfClear:focus-visible, .modulexMfLink:focus-visible {
+    outline: 2px solid --activecolor--;
+    outline-offset: 2px;
+  }
+  .modulexMfChip[aria-pressed="true"] {
+    background: --activebg--;
+    border-color: --activecolor--;
+    color: --activecolor--;
+    font-weight: bold;
+  }
+  .modulexMfChip[data-mf-bos="1"] { opacity: 0.5; }
+
+  .modulexMfAdet {
+    font-size: 0.8em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(127, 127, 127, 0.16);
+  }
+
+  .modulexMfSelBox { display: flex; flex-direction: column; gap: 4px; }
+  .modulexMfSelLabel { font-size: 0.85em; opacity: 0.75; }
+  .modulexMfSel {
+    min-height: 44px;
+    width: 100%;
+    padding-inline: 10px;
+    border: 1px solid --bordercolor--;
+    border-radius: 8px;
+    background: --bgcolor--;
+    color: --color--;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .modulexMfPages { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.88em; }
+  .modulexMfPagesTitle { opacity: 0.7; }
+  .modulexMfPages ul { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; }
+  .modulexMfLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 32px;
+    color: --activecolor--;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.18s ease;
+  }
+  .modulexMfLink:hover { opacity: 0.8; }
+  .modulexMfLink .material-symbols-outlined { font-size: 16px; }
+
+  .modulexMfSay { font-size: 0.9em; font-weight: bold; color: --activecolor--; }
+  .modulexMfSay:empty { display: none; }
+
+  /* Masaustu: cipler varken acilir liste ikincil (8'den fazla markada tum liste burada) */
+  @media screen and (min-width: 769px) {
+    .modulex:not([data-mf-panelde="1"]) .modulexMfBox { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    .modulex:not([data-mf-panelde="1"]) .modulexMfSelBox { flex: 0 1 240px; }
+  }
+
+  /* W2 — animasyon, mobil, erisilebilirlik */
+  @keyframes modulexMfGir {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  .modulexMfBox { animation: modulexMfGir 0.3s ease; }
+
+  @media (max-width: 768px) {
+    [class*="modulex"] { max-width: 100%; box-sizing: border-box; }
+    .modulex[data-mf-panelde="1"] { flex-basis: 100%; }
+    .modulexMfChip { min-height: 40px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [class*="modulex"], [class*="modulex"] * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<!-- data-mx-noanim: mx-ui kaydirma «reveal»i bu koke uygulanmaz — kok kategori paneline tasininca gozlemci onu gorunur yapmiyor,
+     bolum opacity 0'da kaliyordu (kendi giris animasyonu .modulexMfBox'ta) -->
+<div class="modulex" data-mx-noanim{{mfRoot}}>
+  <div class="modulexMfBox" role="group" aria-label="{{title}}">
+    <div class="modulexMfHead">
+      <span>{{title}}</span>
+      <button type="button" class="modulexMfClear" data-mf-temizle hidden>{{clearText}}</button>
+    </div>
+    <div class="modulexMfChips">{{mfChips}}</div>
+    <label class="modulexMfSelBox">
+      <span class="modulexMfSelLabel">{{selectLabel}}</span>
+      <select class="modulexMfSel" data-mf-sec>
+        <option value="">{{allBrands}}</option>
+        {{mfOpts}}
+      </select>
+    </label>
+    <div class="modulexMfSay" data-mf-say role="status" aria-live="polite"></div>
+    {{mfLinks}}
+  </div>
+</div>
+
+<script>
+/* Marka filtresi istemcisi (ES5, tek IIFE). Iki kip:
+   (a) sayfada eticaret-kategori-filtre gelismis modu var → onun MxFiltre ornegini (kok.mxKf) surer, bolum o panele tasinir
+       (yerlesim "panel"); kart gizleme, vitrin sayaci ve ?marka= URL'si kategori filtresinin tek ornegindedir.
+   (b) yoksa → kendi MxFiltre'si (facet «marka»): kartlari gizler, vitrin [data-vt-say] sayacini esitler, ?marka= yazar. */
+(function () {
+  var kok = document.getElementById("modulex-mf-{{id}}");
+  if (!kok || kok.hasAttribute("hidden")) { return; }
+  var cipler = kok.querySelectorAll("[data-mf-marka]");
+  var secEl = kok.querySelector("[data-mf-sec]");
+  var temizEl = kok.querySelector("[data-mf-temizle]");
+  var sayEl = kok.querySelector("[data-mf-say]");
+  var rcMetin = kok.getAttribute("data-mf-rc") || "";
+  var f = null;
+  var bagimsiz = false;
+  var kartlar = [];
+  var vitrinler = [];
+
+  function dizi(nl) { var o = []; for (var n = 0; n < nl.length; n++) { o.push(nl[n]); } return o; }
+  function secili() { return f ? ((f.durum().facet.marka || []).slice()) : []; }
+
+  function esitle(s) {
+    var sec = s.durum.facet.marka || [];
+    var adet = f.sayim("marka");
+    var i;
+    for (i = 0; i < cipler.length; i++) {
+      var slug = cipler[i].getAttribute("data-mf-marka");
+      var on = sec.indexOf(slug) > -1;
+      cipler[i].setAttribute("aria-pressed", on ? "true" : "false");
+      var n = adet[slug] || 0;
+      var adEl = cipler[i].querySelector("[data-mf-adet]");
+      if (adEl) { adEl.textContent = String(n); }
+      if (n === 0 && !on) { cipler[i].setAttribute("data-mf-bos", "1"); } else { cipler[i].removeAttribute("data-mf-bos"); }
+    }
+    if (secEl) { secEl.value = sec.length === 1 ? sec[0] : ""; }
+    if (temizEl) { if (sec.length) { temizEl.removeAttribute("hidden"); } else { temizEl.setAttribute("hidden", ""); } }
+    if (bagimsiz) {
+      var goster = {};
+      for (i = 0; i < s.tumu.length; i++) { goster[s.tumu[i].id] = true; }
+      for (i = 0; i < kartlar.length; i++) { kartlar[i].style.display = goster[i] ? "" : "none"; }
+      for (i = 0; i < vitrinler.length; i++) {
+        var vs = vitrinler[i].querySelector("[data-vt-say]");
+        if (!vs) { continue; }
+        var g = 0;
+        for (var k = 0; k < kartlar.length; k++) { if (goster[k] && vitrinler[i].contains(kartlar[k])) { g++; } }
+        vs.textContent = String(g);
+      }
+      if (sayEl) { sayEl.textContent = sec.length ? s.toplam + " " + rcMetin : ""; }
+    }
+  }
+
+  function bagla() {
+    kok.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-mf-marka],[data-mf-temizle]") : null;
+      if (!t || !kok.contains(t)) { return; }
+      if (t.hasAttribute("data-mf-temizle")) { f.ayarla({ marka: [] }); return; }
+      var slug = t.getAttribute("data-mf-marka");
+      var sec = secili();
+      var i = sec.indexOf(slug);
+      if (i > -1) { sec.splice(i, 1); } else { sec.push(slug); }
+      f.ayarla({ marka: sec });
+    });
+    if (secEl) {
+      secEl.addEventListener("change", function () { f.ayarla({ marka: secEl.value ? [secEl.value] : [] }); });
+    }
+    f.abone(esitle);
+    esitle(f.sonuc());
+  }
+
+  function panele(kfKok) {
+    if (kok.getAttribute("data-mf-yerlesim") !== "panel") { return; }
+    var sifirla = kfKok.querySelector("[data-kf-reset]");
+    if (sifirla && sifirla.parentNode) {
+      sifirla.parentNode.insertBefore(kok, sifirla);
+      kok.setAttribute("data-mf-panelde", "1");
+      /* mx-ui reveal'i (noanim'den once eklendiyse) panel icinde opacity 0 birakmasin */
+      kok.classList.remove("mx-reveal");
+      kok.classList.remove("mx-reveal-in");
+    }
+  }
+
+  function kfIle(kfKok) {
+    f = kfKok.mxKf;
+    panele(kfKok);
+    bagla();
+  }
+
+  function tekBasina() {
+    var MxF = window.MxFiltre;
+    if (!MxF) { return; }
+    kartlar = dizi(document.querySelectorAll("[data-mx-id][data-category]"));
+    if (!kartlar.length) { return; }
+    var items = [];
+    for (var i = 0; i < kartlar.length; i++) {
+      items.push({ id: i, brand: kartlar[i].getAttribute("data-brand") || "" });
+      var vl = kartlar[i].closest ? kartlar[i].closest("[data-vt-liste]") : null;
+      if (vl && vitrinler.indexOf(vl) === -1) { vitrinler.push(vl); }
+    }
+    bagimsiz = true;
+    f = MxF.olustur({ items: items, facets: { marka: { tip: "coklu", alan: "brand" } }, url: kok.getAttribute("data-mf-url") === "1" });
+    bagla();
+  }
+
+  function basla() {
+    var kfKok = document.querySelector('[data-kf-enh="1"]');
+    if (kfKok) {
+      if (kfKok.mxKf) { kfIle(kfKok); return; }
+      var bekle = function (e) {
+        document.removeEventListener("mxkf:hazir", bekle);
+        kfIle((e && e.detail && e.detail.kok) || kfKok);
+      };
+      document.addEventListener("mxkf:hazir", bekle);
+      return;
+    }
+    if (window.MxFiltre) { tekBasina(); }
+    else if (window.mxLoad) { window.mxLoad("mxfiltre").then(tekBasina, function () {}); }
+  }
+
+  /* Belge ayristirmasi bitmeden kategori filtresi koku henuz DOM'da olmayabilir → "interactive" beklenir */
+  function hazir(fn) {
+    if (document.readyState !== "loading") { setTimeout(fn, 0); return; }
+    var bir = function () {
+      if (document.readyState === "loading") { return; }
+      document.removeEventListener("readystatechange", bir);
+      fn();
+    };
+    document.addEventListener("readystatechange", bir);
+  }
+  hazir(function () {
+    if (window.mxLoad || window.MxFiltre || document.readyState === "complete") { basla(); }
+    else { window.addEventListener("load", basla); }
+  });
+})();
+</script>

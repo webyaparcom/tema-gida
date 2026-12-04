@@ -119,12 +119,18 @@
 
 
   /* Opt-in yerlesim desing.layout:"ust" — tam genislik, masaustunde yatay bolumler; mobil accordion ayni kalir */
-  .modulex[data-kf-layout="ust"] { width: 100%; min-width: 0; position: static; }
+  /* v1.1.0: «ust» yerlesim vitrinle ayni icerik genisligine oturur (eticaret-urun-vitrin .modulex max-width: var(--max)) —
+     onceden panel ekran kenarina yapisiyordu; masaustunde ogeler sikilastirildi (bes bolum tek satirda ~250 px). */
+  .modulex[data-kf-layout="ust"] { width: 100%; min-width: 0; position: static; max-width: var(--max); margin-inline: auto; padding-block-start: 16px; }
   @media screen and (min-width: 769px) {
     .modulex[data-kf-layout="ust"] .modulexFilterPanel { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start; }
     .modulex[data-kf-layout="ust"] .modulexResultCount,
     .modulex[data-kf-layout="ust"] .modulexClearFilters { flex: 1 1 100%; width: auto; margin-top: 0; }
-    .modulex[data-kf-layout="ust"] .modulexFilterSection { flex: 1 1 220px; border-bottom: 0; min-width: 0; }
+    .modulex[data-kf-layout="ust"] .modulexClearFilters { flex: 0 0 auto; margin-inline-start: auto; padding: 8px 16px; }
+    .modulex[data-kf-layout="ust"] .modulexFilterSection { flex: 1 1 180px; border-bottom: 0; min-width: 0; padding: 4px 0; }
+    .modulex[data-kf-layout="ust"] .modulexFilterBody { gap: 2px; padding-top: 6px; }
+    .modulex[data-kf-layout="ust"] .modulexFilterItem { padding: 6px 10px; }
+    .modulex[data-kf-layout="ust"] .modulexResultCount { padding: 0; }
   }
 
   /* ---- Opt-in arama + siralama (desing.search / desing.sort) — yalniz yeni siniflar, mantiksal CSS ---- */
@@ -350,13 +356,17 @@ function clearAllFilters() {
         cat: k.getAttribute("data-category") || "",
         stock: k.getAttribute("data-stock") || "",
         price: parseFloat(k.getAttribute("data-price")) || 0,
+        brand: k.getAttribute("data-brand") || "",
+        brandAd: k.getAttribute("data-brand-ad") || "",
         rank: (k.getAttribute("data-new") === "1" ? 1e14 : 0) + (isFinite(tarih) ? tarih : 0)
       });
     }
     var f = MxF.olustur({
       items: items,
-      arama: { alanlar: ["name", "cat"] },
-      facets: { cat: { tip: "coklu" }, price: { tip: "aralik" }, stock: { tip: "coklu" } },
+      arama: { alanlar: ["name", "cat", "brandAd"] },
+      /* v1.2.0 (parite #4): «marka» facet'i (kart data-brand, ?marka=a,b). Bu panel marka girdisi cizmez — eticaret-marka-filtre
+         ayni ornegi (kok.mxKf) surer; tek MxFiltre = tek URL yazici, iki filtre ayni kartlarda titremez. */
+      facets: { cat: { tip: "coklu" }, price: { tip: "aralik" }, stock: { tip: "coklu" }, marka: { tip: "coklu", alan: "brand" } },
       siralama: { priceAsc: { alan: "price", yon: 1 }, priceDesc: { alan: "price", yon: -1 }, "new": { alan: "rank", yon: -1 } },
       url: true,
       dil: document.documentElement.getAttribute("lang") || "tr"
@@ -400,6 +410,15 @@ function clearAllFilters() {
       for (j = 0; j < s.tumu.length; j++) { var kt = kartlar[s.tumu[j].id]; kt.parentNode.appendChild(kt); }
       for (j = 0; j < kartlar.length; j++) { kartlar[j].style.display = goster[j] ? "" : "none"; }
       if (sayEl) { sayEl.textContent = s.toplam + " " + rcMetin; }
+      /* v1.1.0: kartlari tasiyan vitrinin baslik sayaci ([data-vt-liste] icindeki [data-vt-say]) gorunen kart sayisina esitlenir —
+         yoksa vitrin «9 urun» derken filtre «3 urun bulundu» diyordu. Sinif adlari render onekiyle degistigi icin nitelikle secilir. */
+      for (j = 0; j < vitrinler.length; j++) {
+        var vs = vitrinler[j].querySelector("[data-vt-say]");
+        if (!vs) { continue; }
+        var gor = 0;
+        for (var vk = 0; vk < kartlar.length; vk++) { if (goster[vk] && vitrinler[j].contains(kartlar[vk])) { gor++; } }
+        vs.textContent = String(gor);
+      }
       /* girdileri duruma esitle (URL'den gelen durum dahil); "tumu" secili = kategori suzmesi yok */
       var cs = d.facet.cat || [];
       for (j = 0; j < catIn.length; j++) { catIn[j].checked = catIn[j].value === "all" ? cs.length === 0 : cs.indexOf(catIn[j].value) > -1; }
@@ -414,8 +433,22 @@ function clearAllFilters() {
       if (araEl && document.activeElement !== araEl) { araEl.value = d.q || ""; }
       if (sirEl) { sirEl.value = d.sirala || ""; }
     }
+    /* kartlarin vitrin kokleri (tekil) — sayac esitlemesi icin */
+    var vitrinler = [];
+    for (i = 0; i < kartlar.length; i++) {
+      var vl = kartlar[i].closest ? kartlar[i].closest("[data-vt-liste]") : null;
+      if (vl && vitrinler.indexOf(vl) === -1) { vitrinler.push(vl); }
+    }
+    /* v1.1.0 sayfa kategorisi: kategori sayfasinda URL ?cat= tasimiyorsa o kategori onceden secilir («Tumu» ile kaldirilir) */
+    var sayfaCat = kok.getAttribute("data-kf-sayfacat");
+    if (sayfaCat && !/[?&]cat=/.test(window.location.search || "") && !(f.sonuc().durum.facet.cat || []).length) {
+      f.ayarla({ cat: [sayfaCat] });
+    }
     f.abone(guncelle);
     guncelle(f.sonuc());
+    /* v1.2.0: ornek disari acilir — eticaret-marka-filtre (ve uyumlu ek facet modulleri) kendi MxFiltre'sini kurmaz, bunu surer */
+    kok.mxKf = f;
+    try { document.dispatchEvent(new CustomEvent("mxkf:hazir", { detail: { kok: kok } })); } catch (olayHata) {}
   }
   hazir(function () {
     if (window.MxFiltre) { basla(); }

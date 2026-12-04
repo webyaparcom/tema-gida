@@ -1,0 +1,305 @@
+<section class="modulex-ekr" id="modulex-ekr-{{id}}" aria-labelledby="modulex-ekr-{{id}}-h"
+  data-ekr-gorsel="@compare-image@" data-ekr-fiyat="@compare-price@" data-ekr-stok="@compare-stock@" data-ekr-urun="@compare-product@"
+  data-ekr-stokta="@in-stock@" data-ekr-tukendi="@out-of-stock@" data-ekr-bilinmiyor="@stock-unknown@" data-ekr-enucuz="@compare-lowest@"
+  data-ekr-cikar-etiket="@compare-remove@" data-ekr-sepete="@add-to-cart@" data-ekr-eklendi="@added-to-cart@" data-ekr-kars-ekle="@compare-add@"
+  data-ekr-dolu="@compare-full@">
+  <div class="modulex-ekr-ic">
+    <header class="modulex-ekr-bas">
+      <!-- 3 Ara 2026 (kırık taraması, g-20261203-9dd0): render sayfanın h1'ini düz başlık metnine indiriyor; sayaç h1 içindeyken
+           silinip betik [data-ekr-sinir]'e yazarken «Cannot set properties of null» (MxStore kuyruk) atıyordu → sayaç h1 dışında. -->
+      <div class="modulex-ekr-bsatir">
+        <h1 class="modulex-ekr-baslik" id="modulex-ekr-{{id}}-h">
+          <span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>
+          {{ekrbaslik}}
+        </h1>
+        <span class="modulex-ekr-sayi"><b data-mx-karsilastir-sayi data-mx-bos="1">0</b>/<span data-ekr-sinir>4</span></span>
+      </div>
+      <button type="button" class="modulex-ekr-temizle" data-ekr-temizle hidden>@compare-clear@</button>
+    </header>
+    <p class="modulex-ekr-not">@device-list-note@</p>
+    <p class="modulex-ekr-durum" data-ekr-durum data-mx-karsilastir-mesaj role="status" aria-live="polite"></p>
+
+    <div class="modulex-ekr-kap" data-ekr-kap role="region" aria-labelledby="modulex-ekr-{{id}}-h" tabindex="0" hidden>
+      <table class="modulex-ekr-tablo" data-ekr-tablo></table>
+    </div>
+
+    <p class="modulex-ekr-ipucu" data-ekr-dahafazla hidden>@compare-need-more@</p>
+
+    <div class="modulex-ekr-favori" data-ekr-favori hidden>
+      <h2 class="modulex-ekr-favori-baslik">@compare-from-favorites@</h2>
+      <ul class="modulex-ekr-favori-liste" data-ekr-favori-liste></ul>
+    </div>
+
+    <div class="modulex-ekr-bos" data-ekr-bos hidden>
+      <span class="material-symbols-outlined modulex-ekr-bos-ikon" aria-hidden="true">balance</span>
+      <h2 class="modulex-ekr-bos-baslik">@compare-empty@</h2>
+      <p>@compare-empty-hint@</p>
+      <a class="modulex-ekr-git" href="{{ekrurunler}}">@browse-products@</a>
+    </div>
+    <a class="modulex-ekr-git modulex-ekr-git--ikincil" data-ekr-git href="{{ekrurunler}}" hidden>@browse-products@</a>
+  </div>
+  <script type="application/json" data-ekr-veri>{{ekrveri}}</script>
+</section>
+
+<style>
+  /* eticaret-karsilastir — ürün karşılaştırma tablosu (20 Kas 2026, parite #34). Sütun = ürün (en çok 4), satır = görsel · fiyat · stok · eylem.
+     Liste MxStore.karsilastir (localStorage mxKarsilastirV1). Dar ekranda yatay kaydırma + yapışkan satır başlığı; mantıksal CSS → RTL. */
+  .modulex-ekr { box-sizing: border-box; width: 100%; padding: clamp(28px, 5vw, 56px) 20px; background: --bg--; color: --text--; font-size: 1rem; line-height: 1.45; }
+  .modulex-ekr *, .modulex-ekr *::before, .modulex-ekr *::after { box-sizing: border-box; }
+  .modulex-ekr :where(*) { font-size: inherit; font-weight: inherit; line-height: inherit; }
+  .modulex-ekr [hidden] { display: none; }
+  .modulex-ekr .material-symbols-outlined { font-size: 20px; line-height: 1; font-weight: 400; }
+  .modulex-ekr-ic { max-width: --max--; margin-inline: auto; }
+  .modulex-ekr-bas { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-block-end: 6px; }
+  .modulex-ekr-bsatir { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .modulex-ekr-baslik { display: flex; align-items: center; gap: 10px; margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; }
+  .modulex-ekr-baslik > .material-symbols-outlined { font-size: 1.1em; color: --accent--; }
+  .modulex-ekr-sayi {
+    display: inline-flex; align-items: center; gap: 1px; height: 28px; padding-inline: 10px; border-radius: 999px;
+    background: color-mix(in srgb, --accent-- 14%, transparent); font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .modulex-ekr-temizle {
+    min-height: 44px; padding-inline: 14px; background: transparent; color: --muted--; border: 1px solid --cizgi--; border-radius: 999px;
+    font: inherit; font-size: 0.9rem; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .modulex-ekr-temizle:hover { color: --text--; border-color: --accent--; }
+  .modulex-ekr-not { margin: 0 0 8px; color: --muted--; font-size: 0.85rem; }
+  .modulex-ekr-durum { min-height: 1.4em; margin: 0 0 12px; color: --accent--; font-size: 0.9rem; font-weight: 600; }
+  .modulex-ekr :focus-visible { outline: 2px solid --accent--; outline-offset: 2px; }
+
+  .modulex-ekr-kap { overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid --cizgi--; border-radius: --yuvarlak--; background: --kartBg--; scrollbar-width: thin; }
+  .modulex-ekr-tablo { width: 100%; min-width: max-content; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .modulex-ekr-tablo th, .modulex-ekr-tablo td { padding: 14px 16px; text-align: start; vertical-align: top; border-block-end: 1px solid --cizgi--; }
+  /* yalnız gövdenin son satırı çizgisiz — başlık satırı (thead tek satır = :last-child) çizgisini korur */
+  .modulex-ekr-tablo tbody tr:last-child > * { border-block-end: 0; }
+  .modulex-ekr-tablo th[scope="row"] {
+    position: sticky; inset-inline-start: 0; z-index: 1; width: 132px; min-width: 112px; background: --kartBg--; color: --muted--;
+    font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; border-inline-end: 1px solid --cizgi--;
+  }
+  .modulex-ekr-tablo thead th[scope="row"] { vertical-align: top; padding-block-start: 18px; }
+  .modulex-ekr-tablo thead th { border-block-end-width: 2px; }
+  .modulex-ekr-sutun { width: 220px; min-width: 180px; animation: modulexEkrIn 0.35s ease both; }
+  @keyframes modulexEkrIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .modulex-ekr-urunbas { display: flex; align-items: flex-start; gap: 8px; }
+  .modulex-ekr-ad { flex: 1; min-width: 0; color: inherit; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+  .modulex-ekr-ad:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .modulex-ekr-cikar {
+    display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; margin-block-start: -6px; background: transparent; color: --muted--;
+    border: 1px solid --cizgi--; border-radius: 50%; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .modulex-ekr-cikar:hover { color: --uyari--; border-color: --uyari--; transform: scale(1.06); }
+  .modulex-ekr-gorsel { display: block; width: 100%; max-width: 200px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; background: --cizgi--; }
+  .modulex-ekr-gorsel--bos { display: grid; place-items: center; color: --muted--; }
+  .modulex-ekr-gorsel--bos.material-symbols-outlined { font-size: 40px; }
+  .modulex-ekr-fiyat { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .modulex-ekr-enucuz {
+    display: inline-block; margin-block-start: 6px; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, --basari-- 16%, transparent);
+    color: --basari--; font-size: 0.78rem; font-weight: 700;
+  }
+  .modulex-ekr-stok { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .modulex-ekr-stok--var { color: --basari--; }
+  .modulex-ekr-stok--yok { color: --uyari--; }
+  .modulex-ekr-stok--bos { color: --muted--; font-weight: 400; }
+  .modulex-ekr-sepet {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; padding-inline: 12px;
+    background: --accent--; color: --accentText--; border: 0; border-radius: 10px; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+  .modulex-ekr-sepet:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .modulex-ekr-sepet:disabled { opacity: 0.5; cursor: default; transform: none; filter: none; }
+
+  .modulex-ekr-ipucu { margin: 14px 0 0; color: --muted--; }
+  .modulex-ekr-favori { margin-block-start: 24px; }
+  .modulex-ekr-favori-baslik { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; }
+  .modulex-ekr-favori-liste { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .modulex-ekr-cip {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; max-width: 280px; padding-inline: 12px 14px; background: transparent; color: --text--;
+    border: 1px dashed --cizgi--; border-radius: 999px; font: inherit; font-size: 0.9rem; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .modulex-ekr-cip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modulex-ekr-cip:hover { border-color: --accent--; color: --accent--; }
+  .modulex-ekr-cip[data-mx-dolu] { border-color: --uyari--; animation: modulexEkrSalla 0.4s ease; }
+  @keyframes modulexEkrSalla { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+  .modulex-ekr-bos { display: grid; justify-items: center; gap: 8px; padding: clamp(32px, 6vw, 64px) 16px; text-align: center; border: 1px dashed --cizgi--; border-radius: --yuvarlak--; }
+  .modulex-ekr-bos[hidden] { display: none; }
+  .modulex-ekr-bos-ikon.material-symbols-outlined { font-size: 56px; color: --accent--; animation: modulexEkrIn 0.5s ease both; }
+  .modulex-ekr-bos-baslik { margin: 0; font-size: 1.25rem; font-weight: 800; }
+  .modulex-ekr-bos p { max-width: 50ch; margin: 0; color: --muted--; }
+  .modulex-ekr-git {
+    display: inline-flex; align-items: center; min-height: 44px; margin-block-start: 8px; padding-inline: 20px; background: --accent--; color: --accentText--;
+    border-radius: 999px; font-weight: 700; text-decoration: none; transition: filter 0.2s ease;
+  }
+  .modulex-ekr-git:hover { filter: brightness(1.08); }
+  .modulex-ekr-git--ikincil { margin-block-start: 20px; background: transparent; color: --accent--; border: 1px solid --accent--; }
+  .modulex-ekr-git--ikincil[hidden] { display: none; }
+  @media (max-width: 767px) {
+    .modulex-ekr { padding-inline: 12px; }
+    .modulex-ekr-tablo th, .modulex-ekr-tablo td { padding: 10px 12px; }
+    .modulex-ekr-tablo th[scope="row"] { width: 88px; min-width: 88px; font-size: 0.72rem; }
+    .modulex-ekr-sutun { width: 160px; min-width: 150px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modulex-ekr-sutun, .modulex-ekr-bos-ikon, .modulex-ekr-cip, .modulex-ekr-sepet, .modulex-ekr-cikar, .modulex-ekr-git { animation: none; transition: none; }
+    .modulex-ekr-sepet:hover, .modulex-ekr-cikar:hover { transform: none; }
+  }
+</style>
+
+<script>
+(() => {
+  "use strict";
+  const kok = document.getElementById("modulex-ekr-{{id}}");
+  if (!kok) return;
+  let veri = {};
+  try { veri = JSON.parse((kok.querySelector("[data-ekr-veri]") || {}).textContent || "{}"); } catch (e) { veri = {}; }
+  const m = kok.dataset;
+  const kap = kok.querySelector("[data-ekr-kap]");
+  const tablo = kok.querySelector("[data-ekr-tablo]");
+  const bos = kok.querySelector("[data-ekr-bos]");
+  const dahaFazla = kok.querySelector("[data-ekr-dahafazla]");
+  const favKutu = kok.querySelector("[data-ekr-favori]");
+  const favListe = kok.querySelector("[data-ekr-favori-liste]");
+  const temizle = kok.querySelector("[data-ekr-temizle]");
+  const git = kok.querySelector("[data-ekr-git]");
+  const durum = kok.querySelector("[data-ekr-durum]");
+  let durumZaman = 0;
+
+  const yeni = (etiket, sinif, metin) => {
+    const el = document.createElement(etiket);
+    if (sinif) el.className = sinif;
+    if (metin != null) el.textContent = metin;
+    return el;
+  };
+  const ikon = (ad) => { const s = yeni("span", "material-symbols-outlined", ad); s.setAttribute("aria-hidden", "true"); return s; };
+  const satirBasi = (metin) => { const th = yeni("th", "", metin); th.scope = "row"; return th; };
+  const bildir = (metin) => {
+    durum.textContent = metin;
+    clearTimeout(durumZaman);
+    durumZaman = setTimeout(() => { durum.textContent = ""; }, 2600);
+  };
+
+  /* tablo: sütun başlığı = ürün adı (+ çıkar), satırlar görsel · fiyat · stok · sepete ekle */
+  const tabloCiz = (S, l) => {
+    const fiyatlar = l.map((u) => u.price).filter((p) => p > 0);
+    const enAz = veri.enUcuz && fiyatlar.length > 1 && new Set(fiyatlar).size > 1 ? Math.min(...fiyatlar) : 0;
+    const thead = yeni("thead");
+    const bas = yeni("tr");
+    bas.append(satirBasi(m.ekrUrun));
+    const satirlar = { gorsel: yeni("tr"), fiyat: yeni("tr"), stok: yeni("tr"), eylem: yeni("tr") };
+    satirlar.gorsel.append(satirBasi(m.ekrGorsel));
+    satirlar.fiyat.append(satirBasi(m.ekrFiyat));
+    satirlar.stok.append(satirBasi(m.ekrStok));
+    const eylemBas = satirBasi(""); eylemBas.setAttribute("aria-hidden", "true");
+    satirlar.eylem.append(eylemBas);
+    for (const u of l) {
+      const th = yeni("th", "modulex-ekr-sutun"); th.scope = "col";
+      const ub = yeni("div", "modulex-ekr-urunbas");
+      const ad = yeni(u.url ? "a" : "span", "modulex-ekr-ad", u.name || u.id);
+      if (u.url) ad.href = u.url;
+      const cik = yeni("button", "modulex-ekr-cikar");
+      cik.type = "button"; cik.dataset.ekrCikar = u.id;
+      cik.setAttribute("aria-label", `${m.ekrCikarEtiket}: ${u.name}`); cik.title = m.ekrCikarEtiket;
+      cik.append(ikon("close"));
+      ub.append(ad, cik); th.append(ub); bas.append(th);
+
+      const tdG = yeni("td");
+      if (u.img) {
+        const img = yeni("img", "modulex-ekr-gorsel");
+        img.src = u.img; img.alt = u.name || ""; img.loading = "lazy"; img.decoding = "async"; img.width = 200; img.height = 200;
+        if (u.url) { const a = yeni("a"); a.href = u.url; a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); img.alt = ""; a.append(img); tdG.append(a); } else tdG.append(img);
+      } else {
+        const g = ikon("image"); g.className = "modulex-ekr-gorsel modulex-ekr-gorsel--bos material-symbols-outlined"; tdG.append(g);
+      }
+      satirlar.gorsel.append(tdG);
+
+      const tdF = yeni("td");
+      if (u.price > 0) {
+        const f = yeni("span", "modulex-ekr-fiyat");
+        const b = yeni("bdi", "", S.para(u.price, veri.para || "")); b.dir = "ltr";
+        f.append(b); tdF.append(f);
+        if (enAz && u.price === enAz) { tdF.append(yeni("br"), yeni("span", "modulex-ekr-enucuz", m.ekrEnucuz)); }
+      } else tdF.append(yeni("span", "modulex-ekr-stok--bos", "—"));
+      satirlar.fiyat.append(tdF);
+
+      const tdS = yeni("td");
+      const st = u.stok === "var" ? ["var", "check_circle", m.ekrStokta] : u.stok === "yok" ? ["yok", "cancel", m.ekrTukendi] : ["bos", "help", m.ekrBilinmiyor];
+      const s = yeni("span", `modulex-ekr-stok modulex-ekr-stok--${st[0]}`);
+      s.append(ikon(st[1]), yeni("span", "", st[2]));
+      tdS.append(s); satirlar.stok.append(tdS);
+
+      const tdE = yeni("td");
+      const sep = yeni("button", "modulex-ekr-sepet");
+      sep.type = "button"; sep.dataset.ekrSepet = u.id;
+      sep.setAttribute("aria-label", `${m.ekrSepete}: ${u.name}`);
+      sep.append(ikon("add_shopping_cart"), yeni("span", "", m.ekrSepete));
+      if (u.stok === "yok" || !(u.price > 0)) { sep.disabled = true; sep.setAttribute("aria-disabled", "true"); }
+      tdE.append(sep); satirlar.eylem.append(tdE);
+    }
+    thead.append(bas);
+    const tbody = yeni("tbody");
+    tbody.append(satirlar.gorsel, satirlar.fiyat, satirlar.stok, satirlar.eylem);
+    tablo.replaceChildren(thead, tbody);
+  };
+
+  /* favorilerden ekle: karşılaştırmada olmayan favoriler; düğme MxStore temsilcisine bağlı (data-mx-karsilastir-dugme) */
+  const favoriCiz = (S, l) => {
+    const icinde = new Set(l.map((u) => u.id));
+    const adaylar = veri.favoriden && S.favori ? S.favori.oku().filter((u) => !icinde.has(u.id)).slice(0, 12) : [];
+    favListe.replaceChildren(...adaylar.map((u) => {
+      const li = yeni("li");
+      const b = yeni("button", "modulex-ekr-cip");
+      b.type = "button";
+      b.setAttribute("data-mx-karsilastir-dugme", "");
+      b.setAttribute("aria-pressed", "false");
+      b.dataset.mxId = u.id; b.dataset.mxName = u.name; b.dataset.mxPrice = String(u.price || 0);
+      b.dataset.mxImg = u.img || ""; b.dataset.mxUrl = u.url || "";
+      if (u.stok) b.dataset.mxStok = u.stok;
+      b.dataset.mxEtiketEkle = `${m.ekrKarsEkle}: ${u.name}`;
+      b.dataset.mxEtiketDolu = m.ekrDolu;
+      b.setAttribute("aria-label", b.dataset.mxEtiketEkle);
+      b.append(ikon("add"), yeni("span", "", u.name || u.id));
+      li.append(b);
+      return li;
+    }));
+    favKutu.hidden = adaylar.length === 0;
+  };
+
+  const ciz = (S) => {
+    const l = S.karsilastir.oku();
+    const sinir = S.karsilastir.sinir();
+    const sinirEl = kok.querySelector("[data-ekr-sinir]");
+    if (sinirEl) sinirEl.textContent = String(sinir);
+    if (l.length) tabloCiz(S, l); else tablo.replaceChildren();
+    kap.hidden = l.length === 0;
+    bos.hidden = l.length > 0;
+    temizle.hidden = l.length === 0;
+    dahaFazla.hidden = l.length !== 1;
+    git.hidden = l.length === 0 || l.length >= sinir;
+    favoriCiz(S, l);
+    S.bagla(kok);
+  };
+
+  const basla = (S) => {
+    if (!S.karsilastir) return;
+    ciz(S);
+    S.karsilastir.abone((d) => { if (d.kaynak !== "dolu") ciz(S); });
+    if (S.favori) S.favori.abone(() => ciz(S));
+    kok.addEventListener("click", (ev) => {
+      const cik = ev.target.closest("[data-ekr-cikar]");
+      if (cik) { S.karsilastir.sil(cik.dataset.ekrCikar); return; }
+      const sep = ev.target.closest("[data-ekr-sepet]");
+      if (sep && !sep.disabled) {
+        const u = S.karsilastir.oku().find((x) => x.id === sep.dataset.ekrSepet);
+        if (!u) return;
+        const satir = { id: u.id, name: u.name, price: u.price, img: u.img, url: u.url, qty: 1 };
+        /* sepet sözleşmesi aynen: widget varsa mxCartAdd (MxStore sarar), yoksa MxStore.sepet */
+        if (typeof window.mxCartAdd === "function") window.mxCartAdd(satir); else S.sepet.ekle(satir);
+        bildir(m.ekrEklendi);
+        return;
+      }
+      if (ev.target.closest("[data-ekr-temizle]")) S.karsilastir.temizle();
+    });
+  };
+  (window.mxStoreQ = window.mxStoreQ || []).push(basla);
+})();
+</script>

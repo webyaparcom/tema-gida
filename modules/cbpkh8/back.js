@@ -243,6 +243,76 @@ var mxDetCartAttrs =
   ' data-mx-img="' + mxDetImg + '"' +
   ' data-mx-url="' + (page.url || "") + '"';
 
+/* Favori + karsilastir (parite #33/#34, 20 Kas 2026) — desing.favoriDugme / desing.karsilastirDugme true iken sepet dugmesinin
+   altina basilir; varsayilan KAPALI (cikti degismez). Durum ve tik ham mx-store.js (MxStore.favori / .karsilastir, localStorage)
+   belge temsilcisiyle yonetilir; metinler lang.json (@wishlist-*@ · @compare-*@). Sepet koprusundeki data-mx-url bos olabilir
+   (page.url yoksa) — favori/karsilastir kaydi icin urun adresi dil onekli ic yoldan cozulur. Karsilastirma sayfasi baglantisi
+   desing.karsilastirUrl (slug, ornek "karsilastir"); bos ise baglanti basilmaz. */
+function mxDetTrue(v) {
+  return v === true || String(v).toLowerCase() === "true";
+}
+var mxDetFavOn = mxDetTrue(json.desing && json.desing.favoriDugme);
+var mxDetKarsOn = mxDetTrue(json.desing && json.desing.karsilastirDugme);
+/* Fiyat alarmi (E-V03, 3 Ara 2026) — desing.fiyatAlarmDugme true iken (varsayilan KAPALI, cikti degismez) ve urunun fiyati
+   + gecerli kimligi varsa «Fiyati dusunce haber ver» dugmesi basilir. Tik: acik ticari ileti onayi (checkbox) isaretlenmeden
+   istek gitmez; sonra MxStore.api POST /api/public/uye/alarm {urunId, tur:"fiyat", ticariIzin:true, onayMetni} (uye oturumu;
+   Worker src/uyeFazV.js). API yoksa (mx-api-base=none) dugme gizlenir. Kurulan alarmlar: body/uye-fiyat-alarm. Metinler
+   lang.json (@price-alert-*@). Istemci betigi index.html'de (fiyat-alarm IIFE). */
+var mxDetFiyatAlarmOn = mxDetTrue(json.desing && json.desing.fiyatAlarmDugme) && mxDetPrice > 0 && /^[a-zA-Z0-9_-]{1,64}$/.test(String(page.id == null ? "" : page.id));
+var mxDetAksiyon = "";
+if (mxDetFavOn || mxDetKarsOn || mxDetFiyatAlarmOn) {
+  var mxDetUrunUrl = String(page.url || "").replace(/^\s+|\s+$/g, "");
+  if (!(mxDetUrunUrl.charAt(0) === "/" || /^https?:\/\//i.test(mxDetUrunUrl))) {
+    mxDetUrunUrl = typeof wxLangInternalHref === "function" ? wxLangInternalHref(page.pathnext || page.path || "") : "";
+  }
+  var mxDetAdAttr = mxDetEsc(mxDetName);
+  var mxDetUrunAttrs =
+    ' data-mx-id="' + mxDetEsc(page.id) + '"' +
+    ' data-mx-name="' + mxDetAdAttr + '"' +
+    ' data-mx-price="' + mxDetPrice + '"' +
+    ' data-mx-img="' + mxDetEsc(mxDetImg) + '"' +
+    ' data-mx-url="' + mxDetEsc(mxDetUrunUrl) + '"' +
+    ' data-mx-stok="' + (mxDetSoldOut ? "yok" : "var") + '"';
+  mxDetAksiyon += '<div class="modulexAksiyon">';
+  if (mxDetFavOn) {
+    mxDetAksiyon +=
+      '<button type="button" class="modulexAksBtn modulexAksFav" data-mx-favori-dugme aria-pressed="false"' + mxDetUrunAttrs +
+      ' data-mx-etiket-ekle="@wishlist-add@" data-mx-etiket-cikar="@wishlist-remove@">' +
+      '<span class="material-symbols-outlined" aria-hidden="true">favorite</span>' +
+      '<span class="modulexAksEkle">@wishlist-add@</span><span class="modulexAksCikar">@wishlist-remove@</span></button>';
+  }
+  if (mxDetKarsOn) {
+    mxDetAksiyon +=
+      '<button type="button" class="modulexAksBtn modulexAksKars" data-mx-karsilastir-dugme aria-pressed="false"' + mxDetUrunAttrs +
+      ' data-mx-etiket-ekle="@compare-add@" data-mx-etiket-cikar="@compare-remove@" data-mx-etiket-dolu="@compare-full@">' +
+      '<span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>' +
+      '<span class="modulexAksEkle">@compare-add@</span><span class="modulexAksCikar">@compare-remove@</span></button>';
+    var mxDetKarsSlug = String((json.desing && json.desing.karsilastirUrl) || "").replace(/^\/+|\/+$/g, "");
+    if (mxDetKarsSlug && /^[a-zA-Z0-9_\/-]+$/.test(mxDetKarsSlug) && typeof wxLangInternalHref === "function") {
+      mxDetAksiyon +=
+        '<a class="modulexAksLink" href="' + mxDetEsc(wxLangInternalHref(mxDetKarsSlug)) + '">' +
+        '@compare-view@ <span class="modulexAksSayi" data-mx-karsilastir-sayi data-mx-bos="1">0</span></a>';
+    }
+  }
+  if (mxDetFiyatAlarmOn) {
+    var mxDetAlarmId = String(page.id);
+    mxDetAksiyon +=
+      '<button type="button" class="modulexAksBtn modulexAksAlarm" data-mx-fiyat-alarm-dugme aria-pressed="false"' +
+      ' data-mx-alarm-urun="' + mxDetAlarmId + '"' +
+      ' data-mx-etiket-onay="@price-alert-consent-required@" data-mx-etiket-tamam="@price-alert-done@"' +
+      ' data-mx-etiket-giris="@price-alert-login@" data-mx-etiket-hata="@price-alert-error@">' +
+      '<span class="material-symbols-outlined" aria-hidden="true">notifications</span><span>@price-alert-add@</span></button>' +
+      '<label class="modulexAksOnay" data-mx-fiyat-alarm-onay="' + mxDetAlarmId + '" hidden>' +
+      '<input type="checkbox"> <span>@price-alert-consent@</span></label>' +
+      '<p class="modulexAksMesaj" data-mx-fiyat-alarm-mesaj="' + mxDetAlarmId + '" role="status" aria-live="polite"></p>';
+  }
+  if (mxDetFavOn || mxDetKarsOn) {
+    mxDetAksiyon += '<p class="modulexAksMesaj" data-mx-karsilastir-mesaj role="status" aria-live="polite"></p>';
+  }
+  mxDetAksiyon += '</div>';
+}
+html = html.replace(/\{\{detAksiyon\}\}/g, function () { return mxDetAksiyon; });
+
 html = html.replace(/\{\{name\}\}/g, mxDetName);
 /* E1: breadcrumb kategori ADI — page.category kategori kimligi (ya da eski projede path); category.json'dan
    cozulur. Ozellik etiketleri (mxDetDescLabels) kategori adi DEGILDIR. Cozulemeyen kimlik ham basilmaz. */

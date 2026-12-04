@@ -39,7 +39,7 @@
     "ar": "بقلاوة بالفستق"
   },
   "date": "2026-10-30T18:55:15.105Z",
-  "update": "2026-11-12T07:35:49.100Z",
+  "update": "2026-12-03T21:48:51.536Z",
   "desc": {
     "net": "500 g",
     "mense": "Gaziantep",
@@ -53,5 +53,15 @@
   "badges": [
     "new"
   ],
-  "sku": "fistikli-baklava"
+  "sku": "fistikli-baklava",
+  "brand": "Antep Sofrası",
+  "hazirlikGun": 1,
+  "agirlik": 1.3,
+  "boyut": {
+    "en": 30,
+    "boy": 30,
+    "yukseklik": 8
+  },
+  "vergiSinifi": "temel-gida",
+  "kdvOrani": 1
 }

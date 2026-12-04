@@ -111,16 +111,18 @@
     "secureText": {
       "tr": "Güvenli alışveriş",
       "en": "Secure shopping"
-    }
+    },
+    "kuponAlani": false,
+    "demoKuponlar": ""
   },
   "data": [],
   "category": "e-commerce",
-  "description": "Profesyonel sepet sayfası (PLAN-PRO F3). MxStore (mxCartV1) ile satır listesi, adet −/+ ve giriş alanı, satır silme (çıkış animasyonu), ara toplam / kargo / toplam özeti, ücretsiz kargo ilerleme çubuğu (desing.ucretsizKargoLimit), boş sepet durumu ve iskelet yükleme. Sepet değişince (mx:sepet, diğer sekmeler) yeniden çizer; footer/sepet-widget ile aynı veriyi paylaşır.",
-  "version": "1.0.0",
+  "description": "Profesyonel sepet sayfası (PLAN-PRO F3). MxStore (mxCartV1) ile satır listesi, adet −/+ ve giriş alanı, satır silme (çıkış animasyonu), ara toplam / kargo / toplam özeti, ücretsiz kargo ilerleme çubuğu (desing.ucretsizKargoLimit), boş sepet durumu ve iskelet yükleme. Sepet değişince (mx:sepet, diğer sekmeler) yeniden çizer; footer/sepet-widget ile aynı veriyi paylaşır. v1.2.0 (parite #10): adet/kademeli indirim — satırda üstü çizili liste fiyatı + kademe çipi + «X adet daha» ipucu, özette «Adet indirimi» satırı (MxStore.kademe). v1.3.0 (parite #25): miktar bazlı kampanya — X al Y öde satır çipi, hediye ürün satırı (ücretsiz), «N ürün daha / X ₺ daha» ipucu bandı + ilerleme çubuğu, özette kampanya başına indirim satırı; kupon kampanya sonrası tutardan (MxStore.kampanya, site belgesi magaza-kampanya.json). v1.4.0 (parite #29): tahmini teslim — özet kartında «26 Kas Per – 27 Kas Cum arası kapınızda», kesim saati geri sayımı ya da kargo günü ve teslimat bölgesi seçici (MxStore.teslim.sepet: satırların en uzun hazırlığı; site belgesi magaza-teslim.json; bölge PDP ve ödeme ile ortak). v1.5.0 (parite #28): desi/ağırlık + bölgeye göre kargo — MxStore.kargo tarifesi (magaza-teslim.json kargo + bölge kargoEk) düz kargo ücretinin yerine geçer; kargo satırında «(Ege · 4 desi)», tarife notu, bölge seçimi tutarı da değiştirir. v1.6.0 (parite #30): KDV — toplamın altında «KDV (dahil)» satırı + oran kırılımı («KDV %20» · «KDV %10»); kampanya ve kupon sonrası net tutar + kargo üzerinden (MxStore.kdv; site belgesi magaza-vergi.json, ürün oranı eticaret-kdv PDP defterinden ya da belgenin urunler özetinden). Fiyatlar KDV dahil — toplama eklenmez.",
+  "version": "1.6.0",
   "icon": "shopping_cart",
   "veri": {
     "statik": true,
     "dinamik": true,
-    "kaynak": "desing/data | MxStore (/api/*)"
+    "kaynak": "desing/data | MxStore (/api/*) | kupon: /api/public/kupon/dogrula ya da desing.demoKuponlar | kampanya: magaza-kampanya.json (webmakerdata) → data-mx-kampanyalar | KDV: magaza-vergi.json → data-mx-vergi"
   }
 }

@@ -1,0 +1,42 @@
+{
+  "name": "Ürün Karşılaştırma — tablo",
+  "description": "Ürün karşılaştırma sayfası (OpenCart · Ticimax paritesi #34). Liste tarayıcıda MxStore.karsilastir (localStorage mxKarsilastirV1; en çok 4 ürün, misafir, sunucuya veri gitmez). Sütun = ürün, satır = görsel · fiyat (en uygun fiyat rozeti) · stok · sepete ekle; sütun başında ürün adı (ürün sayfasına) ve «karşılaştırmadan çıkar». Favorilerden tek tıkla ekleme, «karşılaştırmayı temizle», tek ürünle «bir ürün daha ekleyin» ipucu, boş durum + ürünlere bağlantı, sekmeler arası eşitleme. Ürünler PDP «Karşılaştır» düğmesiyle eklenir (eticaret-urun-detay desing.karsilastirDugme). karsilastirma-tablo (hizmet paketi) ile karıştırma. Metinler lang.json (@compare-*@); dar ekranda yatay kaydırma + yapışkan satır başlığı; mantıksal CSS → RTL.",
+  "version": "1.0.0",
+  "icon": "compare_arrows",
+  "category": "e-commerce",
+  "subCategory": "karsilastir",
+  "tags": ["eticaret", "karsilastir", "compare", "urun-karsilastirma", "localstorage", "mxstore", "parite", "rtl"],
+  "desing": {
+    "max": "1200px",
+    "baslik": "",
+    "para": "₺",
+    "urunlerUrl": "urunler",
+    "favoridenEkle": true,
+    "enUcuzVurgu": true,
+    "yuvarlak": "14px",
+    "bg": "var(--mx-site-bg, #ffffff)",
+    "text": "var(--mx-site-text, #111318)",
+    "muted": "color-mix(in srgb, var(--mx-site-text, #111318) 64%, var(--mx-site-bg, #ffffff))",
+    "kartBg": "var(--mx-site-surface, #f6f7f9)",
+    "cizgi": "color-mix(in srgb, var(--mx-site-text, #111318) 12%, transparent)",
+    "accent": "var(--mx-site-primary, #2563eb)",
+    "accentText": "var(--mx-site-primary-contrast, #ffffff)",
+    "uyari": "var(--mx-site-danger, #c62828)",
+    "basari": "var(--mx-site-success, #1b7f3b)",
+    "bgcolor": "var(--mx-site-bg, #ffffff)",
+    "color": "var(--mx-site-text, #111318)"
+  },
+  "data": [],
+  "veri": {
+    "statik": true,
+    "dinamik": true,
+    "kaynak": "localStorage mxKarsilastirV1 (MxStore.karsilastir) + mxFavoriV1 (favorilerden ekle)",
+    "alanlar": {
+      "para": "para birimi simgesi",
+      "baslik": "isteğe bağlı başlık (boşsa @compare-title@)",
+      "urunlerUrl": "boş / eksik listede «ürünlere göz at» hedef slug",
+      "favoridenEkle": "karşılaştırmada olmayan favorileri ekleme çipleri",
+      "enUcuzVurgu": "2+ farklı fiyatta en düşük fiyata rozet"
+    }
+  }
+}

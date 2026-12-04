@@ -39,7 +39,7 @@
     "ar": "عسل أزهار"
   },
   "date": "2026-10-30T18:55:15.146Z",
-  "update": "2026-11-12T07:35:49.118Z",
+  "update": "2026-12-03T21:48:51.558Z",
   "desc": {
     "net": "450 g",
     "mense": "Gaziantep (Islahiye)",
@@ -53,5 +53,24 @@
   "badges": [
     "new"
   ],
-  "sku": "cicek-bali"
+  "sku": "cicek-bali",
+  "brand": "Ege Hasadı",
+  "adetIndirim": [
+    {
+      "min": 2,
+      "indirimYuzde": 5
+    },
+    {
+      "min": 5,
+      "indirimYuzde": 10
+    }
+  ],
+  "agirlik": 0.95,
+  "boyut": {
+    "en": 12,
+    "boy": 12,
+    "yukseklik": 14
+  },
+  "vergiSinifi": "temel-gida",
+  "kdvOrani": 1
 }

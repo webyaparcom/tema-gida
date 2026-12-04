@@ -1,0 +1,36 @@
+{
+  "name": "Marka Filtre",
+  "description": "Musteri tarafinda marka (uretici) filtresi. Urunlerin brand alanindan marka cipleri + acilir liste uretir, ?marka= URL durumu tutar, vitrin sayacini esitler ve marka sayfalarina ic baglanti verir. Sayfada eticaret-kategori-filtre varsa onun paneline bolum olarak yerlesir ve ayni MxFiltre ornegini surer.",
+  "version": "1.0.0",
+  "icon": "sell",
+  "category": "e-commerce",
+  "desing": {
+    "color": "#333333",
+    "bgcolor": "#ffffff",
+    "bordercolor": "#e0e0e0",
+    "activecolor": "#2196f3",
+    "activebg": "#e3f2fd",
+    "title": { "tr": "Marka", "en": "Brand", "ar": "العلامة التجارية" },
+    "allBrands": { "tr": "Tüm markalar", "en": "All brands", "ar": "كل العلامات التجارية" },
+    "selectLabel": { "tr": "Marka seçin", "en": "Choose a brand", "ar": "اختر علامة تجارية" },
+    "pagesTitle": { "tr": "Marka sayfaları", "en": "Brand pages", "ar": "صفحات العلامات التجارية" },
+    "resultCount": { "tr": "ürün bulundu", "en": "products found", "ar": "منتجات" },
+    "clearText": { "tr": "Temizle", "en": "Clear", "ar": "مسح" },
+    "yerlesim": "panel",
+    "sayfaBaglanti": true,
+    "urlState": true,
+    "chipSiniri": 8
+  },
+  "data": {
+    "markalar": [
+      { "slug": "antep-sofrasi", "ad": "Antep Sofrası", "adet": 4 },
+      { "slug": "bagbozumu", "ad": "Bağbozumu", "adet": 3 },
+      { "slug": "ege-hasadi", "ad": "Ege Hasadı", "adet": 2 }
+    ]
+  },
+  "veri": {
+    "statik": true,
+    "dinamik": false,
+    "kaynak": "products.brand / desing/data"
+  }
+}

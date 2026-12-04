@@ -1,0 +1,39 @@
+{
+  "id": "v36o4cbpbo",
+  "name": {
+    "tr": "Karşılaştır",
+    "en": "Compare",
+    "ar": "المقارنة"
+  },
+  "description": {
+    "tr": "Seçtiğiniz ürünleri yan yana karşılaştırın.",
+    "en": "Compare the products you picked side by side.",
+    "ar": "قارن المنتجات التي اخترتها جنبًا إلى جنب."
+  },
+  "keyword": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+  },
+  "path": "karsilastir",
+  "icon": "compare_arrows",
+  "category": "",
+  "status": "play",
+  "desing": {
+    "header": [],
+    "body": [
+      "y24gy5"
+    ],
+    "footer": []
+  },
+  "index": 0,
+  "url": "",
+  "text": {},
+  "title": {
+    "tr": "Ürün karşılaştırma",
+    "en": "Product comparison",
+    "ar": "مقارنة المنتجات"
+  },
+  "date": "2026-11-20T00:26:01.350Z",
+  "update": "2026-11-20T00:26:01.356Z"
+}

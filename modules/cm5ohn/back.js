@@ -52,12 +52,27 @@ categoryHtml += '<input type="checkbox" name="category" value="all" onchange="ap
 categoryHtml += '<span>{{allCategories}}</span>';
 categoryHtml += '</label>';
 
+/* v1.1.0 (24 Kas 2026, parite #13): slug/etiket HTML kacisli; etiket dil yedegi json.lang → tr → en → ilk dolu dil
+   (data.categories / priceRanges yalniz tr yazilmis temada en/ar sayfasi bos etiket gosteriyordu). */
+function kfEsc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function kfLang(v) {
+  if (v == null) { return ""; }
+  if (typeof v !== "object") { return String(v); }
+  if (v[json.lang] != null && v[json.lang] !== "") { return String(v[json.lang]); }
+  if (v.tr != null && v.tr !== "") { return String(v.tr); }
+  if (v.en != null && v.en !== "") { return String(v.en); }
+  for (var kfK in v) { if (Object.prototype.hasOwnProperty.call(v, kfK) && v[kfK]) { return String(v[kfK]); } }
+  return "";
+}
+
 for (var i = 0; i < categories.length; i++) {
   var c = categories[i];
-  var cName = (c.name && c.name[json.lang]) ? c.name[json.lang] : "";
+  var cName = kfLang(c.name);
   categoryHtml += '<label class="modulexFilterItem">';
-  categoryHtml += '<input type="checkbox" name="category" value="' + c.slug + '" onchange="applyFilters()" />';
-  categoryHtml += '<span>' + cName + ' (' + (c.count || 0) + ')</span>';
+  categoryHtml += '<input type="checkbox" name="category" value="' + kfEsc(c.slug) + '" onchange="applyFilters()" />';
+  categoryHtml += '<span>' + kfEsc(cName) + ' (' + (c.count || 0) + ')</span>';
   categoryHtml += '</label>';
 }
 
@@ -78,7 +93,7 @@ priceHtml += '</label>';
 
 for (var i = 0; i < priceRanges.length; i++) {
   var r = priceRanges[i];
-  var rLabel = (r.label && r.label[json.lang]) ? r.label[json.lang] : "";
+  var rLabel = kfEsc(kfLang(r.label));
   var rValue = r.min + "-" + (r.max === null ? "null" : r.max);
   priceHtml += '<label class="modulexFilterItem">';
   priceHtml += '<input type="radio" name="price" value="' + rValue + '" onchange="applyFilters()" />';
@@ -122,6 +137,19 @@ if (kfEnh) {
    sticky yan sutun) aynen kalir — filtre tek basina/urun izgarasinin ustunde kullanilinca 280 px'lik bos sutun birakiyordu. */
 if (String(kfD.layout || "").toLowerCase() === "ust") {
   kfRoot += ' data-kf-layout="ust"';
+}
+/* v1.1.0 sayfa kategorisi (desing.sayfaKategori, gelismis modda varsayilan ACIK): filtre bir kategori sayfasindaysa
+   (page.path ya da page.id bir kategori slug'ina esit — urun.category kimi temada path, kimi temada category.json kimligidir)
+   istemci, URL'de ?cat= yoksa o kategoriyi onceden secer. Onceden kategori sayfalari tum katalogu gosteriyordu. */
+if (kfEnh && !(kfD.sayfaKategori === false || String(kfD.sayfaKategori).toLowerCase() === "false") &&
+    typeof page !== "undefined" && page) {
+  var kfPageKeys = [page.path, page.id].filter(function (x) { return x != null && x !== ""; }).map(String);
+  for (var kpi = 0; kpi < categories.length; kpi++) {
+    if (kfPageKeys.indexOf(String(categories[kpi].slug)) > -1) {
+      kfRoot += ' data-kf-sayfacat="' + kfEsc(categories[kpi].slug) + '"';
+      break;
+    }
+  }
 }
 html = html.replace(/\{\{kfRoot\}\}/g, function () { return kfRoot; });
 html = html.replace(/\{\{kfSearch\}\}/g, function () { return kfSearchHtml; });

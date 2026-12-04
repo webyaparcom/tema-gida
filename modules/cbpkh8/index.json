@@ -1,7 +1,7 @@
 {
   "name": "Urun Detay",
   "description": "E-ticaret urun detay sayfasi modulu. Gorsel galerisi, urun bilgisi, sepete ekle, sekmeli icerik ve iliskili urunler icerir.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "icon": "inventory_2",
   "category": "e-commerce",
   "desing": {
@@ -58,6 +58,11 @@
       "en": "Home"
     },
     "currency": "₺",
+    "favoriDugme": false,
+    "karsilastirDugme": false,
+    "karsilastirUrl": "",
+    "fiyatAlarmDugme": false,
+    "favcolor": "#e53935",
     "relatedCount": 4,
     "noSpecs": {
       "tr": "Bu ürün için özellik bilgisi eklenmemiş.",

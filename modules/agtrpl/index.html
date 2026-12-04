@@ -1,0 +1,418 @@
+<style>
+  .modulex {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding-block: 24px 36px;
+    color: --color--;
+    box-sizing: border-box;
+  }
+
+  /* Marka basligi: logo/monogram + ad (h1) + aciklama + urun sayisi */
+  .modulexHero {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 22px 24px;
+    margin-block-end: 22px;
+    border: 1px solid --bordercolor--;
+    border-radius: 16px;
+    background: --accentbg--;
+    animation: modulexGir 0.4s ease both;
+  }
+  .modulexLogo,
+  .modulexMonogram {
+    flex: 0 0 96px;
+    width: 96px;
+    height: 96px;
+    border-radius: 18px;
+    background: --bgcolor--;
+    border: 1px solid --bordercolor--;
+    object-fit: contain;
+    box-sizing: border-box;
+  }
+  .modulexLogo { padding: 8px; }
+  .modulexMonogram {
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    font-weight: 800;
+    color: --buttonbg--;
+  }
+  .modulexHeroText { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .modulexEyebrow {
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: --pricecolor--;
+  }
+  .modulexHeroText h1 {
+    margin: 0;
+    font-size: clamp(1.6em, 3.2vw, 2.3em);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: --color--;
+  }
+  .modulexLead { margin: 0; max-width: 62ch; line-height: 1.55; opacity: 0.82; }
+  .modulexMeta { font-size: 0.9em; opacity: 0.7; }
+  .modulexMeta b { font-weight: 700; }
+
+  .modulexEmpty { padding: 36px 16px; text-align: center; border: 1px dashed --bordercolor--; border-radius: 14px; margin: 0; }
+
+  /* Diger markalar + tum urunler */
+  .modulexNav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-block-start: 26px;
+    padding-block-start: 18px;
+    border-top: 1px solid --bordercolor--;
+  }
+  .modulexNavTitle { font-weight: 700; }
+  .modulexNav ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .modulexOther,
+  .modulexAll {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid --bordercolor--;
+    border-radius: 999px;
+    color: --color--;
+    text-decoration: none;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .modulexAll { margin-inline-start: auto; }
+  .modulexOther:hover,
+  .modulexAll:hover { border-color: --buttonbg--; transform: translateY(-1px); }
+  .modulexOther:focus-visible,
+  .modulexAll:focus-visible { outline: 2px solid --buttonbg--; outline-offset: 2px; }
+
+  @keyframes modulexGir {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Izgara */
+  .modulexGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .modulexCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid --bordercolor--;
+    border-radius: 14px;
+    overflow: hidden;
+    background: --bgcolor--;
+    box-sizing: border-box;
+    min-width: 0;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+
+  .modulexCard:hover,
+  .modulexCard:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+    border-color: --buttonbg--;
+  }
+
+  .modulexCardImage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: rgba(127, 127, 127, 0.08);
+  }
+
+  .modulexCardImage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .modulexCard:hover .modulexCardImage img {
+    transform: scale(1.04);
+  }
+
+  .modulexCardNoImage {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: --color--;
+    opacity: 0.4;
+  }
+
+  .modulexCardNoImage .material-symbols-outlined {
+    font-size: 48px;
+  }
+
+  .modulexBadges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 2;
+  }
+
+  .modulexBadge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: --badgecolor--;
+  }
+
+  .modulexBadgeNew {
+    background: --badgebg-new--;
+  }
+
+  .modulexBadgeSale {
+    background: --badgebg-sale--;
+  }
+
+  .modulexSoldout {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    color: --badgecolor--;
+    font-size: 17px;
+    font-weight: 700;
+    z-index: 2;
+  }
+
+  .modulexCardSoldout .modulexCardImage img {
+    filter: grayscale(0.6);
+  }
+
+  .modulexCardInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px 16px;
+    flex: 1;
+  }
+
+  .modulexCardCat {
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: --pricecolor--;
+    opacity: 0.9;
+  }
+
+  .modulexCardName {
+    font-size: 1.02em;
+    font-weight: 600;
+    line-height: 1.35;
+    color: --color--;
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Ad linki kartin tamamina yayilir: tam kart tiklanabilir, HTML gecerli kalir */
+  .modulexCardName::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .modulexCardName:focus-visible {
+    outline: none;
+  }
+
+  .modulexCard:focus-within {
+    outline: 2px solid --buttonbg--;
+    outline-offset: 2px;
+  }
+
+  .modulexCardDesc {
+    margin: 0;
+    font-size: 0.86em;
+    line-height: 1.45;
+    color: --color--;
+    opacity: 0.72;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .modulexCardBottom {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modulexCardPrice {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .modulexOldPrice {
+    text-decoration: line-through;
+    color: --oldpricecolor--;
+    font-size: 0.88em;
+  }
+
+  .modulexPrice {
+    color: --pricecolor--;
+    font-size: 1.2em;
+    font-weight: 700;
+  }
+
+  .modulexAddCart {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 11px 12px;
+    background: --buttonbg--;
+    color: --buttoncolor--;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font: inherit;
+    font-size: 0.92em;
+    font-weight: 600;
+    transition: filter 0.18s ease, transform 0.18s ease;
+  }
+
+  .modulexAddCart .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .modulexAddCart:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .modulexAddCart:focus-visible {
+    outline: 2px solid --buttonbg--;
+    outline-offset: 2px;
+  }
+
+  .modulexAddCart:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  @media screen and (max-width: 900px) {
+    .modulexGrid {
+      gap: 16px;
+    }
+  }
+
+  @media screen and (max-width: 640px) {
+    .modulexGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .modulexCardInfo {
+      padding: 10px 12px 12px;
+    }
+    .modulexCardDesc {
+      display: none;
+    }
+    .modulexPrice {
+      font-size: 1.05em;
+    }
+    .modulexAddCart {
+      padding: 9px 10px;
+      font-size: 0.86em;
+    }
+  }
+
+  @media screen and (max-width: 400px) {
+    .modulexGrid {
+      grid-template-columns: 1fr;
+    }
+    .modulexCardDesc {
+      display: -webkit-box;
+    }
+  }
+
+
+  @media screen and (max-width: 640px) {
+    .modulexHero { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px; }
+    .modulexLogo, .modulexMonogram { width: 72px; height: 72px; flex-basis: 72px; }
+    .modulexMonogram { font-size: 32px; }
+    .modulexAll { margin-inline-start: 0; }
+  }
+
+  /* W2: mobil tasma kontrolu */
+  @media (max-width: 768px) {
+    [class*="modulex"] { max-width: 100%; box-sizing: border-box; }
+  }
+
+  /* W2: erisilebilirlik — animasyon kapatma */
+  @media (prefers-reduced-motion: reduce) {
+    [class*="modulex"],
+    [class*="modulex"] * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<section class="modulex" data-ms-marka="{{msSlug}}" data-vt-liste>
+  <header class="modulexHero">
+    {{msLogo}}
+    <div class="modulexHeroText">
+      <span class="modulexEyebrow">{{eyebrow}}</span>
+      <h1>{{msAd}}</h1>
+      {{msAciklama}}
+      <span class="modulexMeta"><b data-vt-say>{{msSay}}</b> {{resultCount}}</span>
+    </div>
+  </header>
+  <div class="modulexGrid">
+    {{msCards}}
+  </div>
+  {{msEmpty}}
+  {{msNav}}
+  {{msLd}}
+</section>
+
+<script>
+/* Sepete ekle (vitrin sozlesmesi): kart linkini tetiklemez; urun bilgisi kart kokunun data-mx-* alanlarindan okunur */
+(function () {
+  var kok = document.querySelector('[data-ms-marka="{{msSlug}}"]');
+  if (!kok) { return; }
+  kok.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-ms-sepet]") : null;
+    if (!btn || !kok.contains(btn)) { return; }
+    e.preventDefault();
+    e.stopPropagation();
+    if (btn.disabled) { return; }
+    var kart = btn.closest("[data-mx-id][data-category]") || btn;
+    if (typeof window.mxCartAddFromEl === "function") { window.mxCartAddFromEl(kart); return; }
+    if (typeof window.addToCart === "function") { window.addToCart(kart.getAttribute("data-mx-id")); }
+  });
+})();
+</script>

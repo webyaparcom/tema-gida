@@ -95,3 +95,42 @@ html = html.split("{{odIban}}").join(odEsc(String(odDes.demoIban || "")));
 html = html.split("{{odShopHref}}").join(odEsc(odVeri.shop));
 html = html.split("{{odCartHref}}").join(odEsc(odVeri.cart));
 html = html.split("{{odVeri}}").join(odJson);
+
+/* 5) Miktar bazli kampanya (parite #25): site belgesi magaza-kampanya.json → kok nitelik data-mx-kampanyalar
+   (MxStore mxKampanyaV1 defteri; hesap istemcide MxStore.kampanya). Belge yoksa bos dizi: kaldirilan kampanya defterden duser. */
+var odKamp = "[]";
+try {
+  var odKd = typeof webmakerdata === "object" && webmakerdata ? webmakerdata["magaza-kampanya"] : null;
+  if (odKd && Array.isArray(odKd.kampanyalar)) {
+    odKamp = JSON.stringify(odKd.kampanyalar.slice(0, 20));
+  }
+} catch (odKe) {
+  odKamp = "[]";
+}
+html = html.split("{{odKampanyalar}}").join(' data-mx-kampanyalar="' + odEsc(odKamp) + '"');
+
+/* 6) Tahmini teslim (parite #29): site belgesi magaza-teslim.json → kok nitelik data-mx-teslim (MxStore mxTeslimV1; hesap
+   istemcide MxStore.teslim.sepet, bolge adresin ilinden). Belge yoksa "null": kaldirilan kural defterden duser. */
+var odTes = "null";
+try {
+  var odTd = typeof webmakerdata === "object" && webmakerdata ? webmakerdata["magaza-teslim"] : null;
+  if (odTd && typeof odTd === "object" && Array.isArray(odTd.bolgeler)) {
+    odTes = JSON.stringify(odTd);
+  }
+} catch (odTe) {
+  odTes = "null";
+}
+html = html.split("{{odTeslim}}").join(' data-mx-teslim="' + odEsc(odTes) + '"');
+
+/* 7) KDV (parite #30): site belgesi magaza-vergi.json → kok nitelik data-mx-vergi (MxStore mxVergiV1; kirilim istemcide
+   MxStore.kdv.sepet — kampanya + kupon sonrasi net + kargo). Belge yoksa "null": KDV satiri gizli, kaldirilan kural defterden duser. */
+var odVer = "null";
+try {
+  var odVd = typeof webmakerdata === "object" && webmakerdata ? webmakerdata["magaza-vergi"] : null;
+  if (odVd && typeof odVd === "object" && !Array.isArray(odVd)) {
+    odVer = JSON.stringify(odVd);
+  }
+} catch (odVe) {
+  odVer = "null";
+}
+html = html.split("{{odVergi}}").join(' data-mx-vergi="' + odEsc(odVer) + '"');

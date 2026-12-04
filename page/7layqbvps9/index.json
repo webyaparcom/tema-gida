@@ -39,7 +39,7 @@
     "ar": "علبة فطور محلية"
   },
   "date": "2026-11-05T22:24:10.781Z",
-  "update": "2026-11-12T07:35:49.130Z",
+  "update": "2026-12-03T21:48:51.573Z",
   "desc": {
     "net": "4 items · 1530 g + 500 ml",
     "mense": "Gaziantep",
@@ -54,5 +54,15 @@
     "sale"
   ],
   "sku": "yoresel-kahvalti-paketi",
-  "oldPrice": 1080
+  "oldPrice": 1080,
+  "brand": "Bağbozumu",
+  "hazirlikGun": 1,
+  "agirlik": 4.2,
+  "boyut": {
+    "en": 40,
+    "boy": 30,
+    "yukseklik": 20
+  },
+  "vergiSinifi": "temel-gida",
+  "kdvOrani": 1
 }

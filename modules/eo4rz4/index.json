@@ -348,12 +348,12 @@
   },
   "data": [],
   "category": "e-commerce",
-  "description": "Profesyonel 3 adımlı ödeme (PLAN-PRO F3): Bilgiler/Adres → Ödeme yöntemi (kapıda / havale) → Onay. Üye ise kayıtlı adres seçimi + yeni adres (isteğe bağlı adres defterine kaydetme), misafir ise misafir formu + giriş bağlantısı. MxStore.siparis.olustur ile POST /api/public/siparis (fiyat sunucuda); başarıda siparis-tamam sayfasına no ile geçer, sepet temizlenir. Sunucu alan hatası ilgili adıma döner. API yoksa (statik yayın) desing.number doluysa WhatsApp + mxOrdersV1 yedeği; o da yoksa kapalı uyarısı.",
-  "version": "1.0.0",
+  "description": "Profesyonel 3 adımlı ödeme (PLAN-PRO F3): Bilgiler/Adres → Ödeme yöntemi (kapıda / havale) → Onay. Üye ise kayıtlı adres seçimi + yeni adres (isteğe bağlı adres defterine kaydetme), misafir ise misafir formu + giriş bağlantısı. MxStore.siparis.olustur ile POST /api/public/siparis (fiyat sunucuda); başarıda siparis-tamam sayfasına no ile geçer, sepet temizlenir. Sunucu alan hatası ilgili adıma döner. API yoksa (statik yayın) desing.number doluysa WhatsApp + mxOrdersV1 yedeği; o da yoksa kapalı uyarısı. v1.2.0 (parite #25): miktar bazlı kampanya — özette kampanya başına tahmini indirim satırı, hediye ürün kalemi, WhatsApp yedeğinde kampanya/hediye satırları (MxStore.kampanya). v1.3.0 (parite #30): KDV — özette ürünlerin «KDV (dahil)» satırı + oran kırılımı (kampanya ve kupon sonrası; kargo sunucuda hesaplandığı için dahil değil; MxStore.kdv, site belgesi magaza-vergi.json).",
+  "version": "1.3.0",
   "icon": "payments",
   "veri": {
     "statik": true,
     "dinamik": true,
-    "kaynak": "desing/data | MxStore (/api/*)"
+    "kaynak": "desing/data | MxStore (/api/*) | kampanya: magaza-kampanya.json → data-mx-kampanyalar | KDV: magaza-vergi.json → data-mx-vergi"
   }
 }

@@ -181,6 +181,56 @@
     background: --badgebg-sale--;
   }
 
+  /* Adet/kademeli indirim rozeti (parite #10): sepete ekle dugmesinin renk cifti (zemin + yazi birlikte tasarlanmis, koyu
+     modda da okunur) — yeni desing anahtari yok (eski tema kopyalari bozulmaz) */
+  .modulexBadgeKademe {
+    background: --buttonbg--;
+    color: --buttoncolor--;
+    white-space: nowrap;
+  }
+
+  /* daha genis kademe rozeti yanindaki «Yeni / Indirim» rozetini sutun genisligine germesin (yalniz kademeli kartta —
+     diger kartlarin gorunumu degismez) */
+  .modulexBadges:has(.modulexBadgeKademe) {
+    align-items: flex-start;
+  }
+
+  /* Miktar bazli kampanya rozeti (parite #25): «3 Al 2 Öde» — kademe rozetiyle ayni renk cifti, ters (cerceveli) gorunum
+     iki rozet yan yana karismasin; MxStore kampanya bitince/kalkinca [hidden] ile gizler */
+  .modulexBadgeKampanya {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: --buttoncolor--;
+    color: --buttonbg--;
+    border: 1.5px solid --buttonbg--;
+    white-space: nowrap;
+    animation: modulexKampIn 0.3s ease both;
+  }
+
+  .modulexBadgeKampanya .material-symbols-outlined {
+    font-size: 14px;
+  }
+
+  .modulexBadgeKampanya[hidden] {
+    display: none;
+  }
+
+  .modulexBadges:has(.modulexBadgeKampanya) {
+    align-items: flex-start;
+  }
+
+  @keyframes modulexKampIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modulexBadgeKampanya {
+      animation: none;
+    }
+  }
+
   .modulexSoldout {
     position: absolute;
     inset: 0;
@@ -323,6 +373,57 @@
     cursor: default;
   }
 
+  /* Favori kalbi (desing.favoriDugme; parite #33): gorselin ust ucunda, kart linkinin (::after, z 1) ve
+     tukendi ortusunun (z 2) ustunde — tukenen urun de favorilenebilir. Durum aria-pressed (MxStore yazar). */
+  .modulexFav {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 10px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: color-mix(in srgb, --bgcolor-- 90%, transparent);
+    color: --color--;
+    border: 1px solid color-mix(in srgb, --color-- 14%, transparent);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .modulexFav .material-symbols-outlined {
+    font-size: 22px;
+    font-variation-settings: "FILL" 0;
+    transition: font-variation-settings 0.18s ease;
+  }
+
+  .modulexFav:hover {
+    transform: scale(1.08);
+    color: --favcolor--;
+  }
+
+  .modulexFav:focus-visible {
+    outline: 2px solid --buttonbg--;
+    outline-offset: 2px;
+  }
+
+  .modulexFav[aria-pressed="true"] {
+    color: --favcolor--;
+  }
+
+  .modulexFav[aria-pressed="true"] .material-symbols-outlined {
+    font-variation-settings: "FILL" 1;
+    animation: modulexFavPop 0.32s ease;
+  }
+
+  @keyframes modulexFavPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.28); }
+    100% { transform: scale(1); }
+  }
+
   @media screen and (max-width: 900px) {
     .modulexGrid {
       gap: 16px;
@@ -403,13 +504,13 @@
   }
 </style>
 
-<div class="modulex"{{vtRoot}}>
+<div class="modulex" data-vt-liste{{vtRoot}}{{vtKampanya}}>
   <div class="modulexHead">
     <div class="modulexTitle">
       <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
       <h2 data-wm-baslik>{{title}}</h2>
     </div>
-    <div class="modulexCount"><b class="modulexCountNum">{{count}}</b> {{resultCount}}</div>
+    <div class="modulexCount"><b class="modulexCountNum" data-vt-say>{{count}}</b> {{resultCount}}</div>
   </div>
   {{vtToolbar}}
   {{chips}}

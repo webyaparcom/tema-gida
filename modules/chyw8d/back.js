@@ -52,7 +52,7 @@ function vitrinEnrich(p) {
       var merged = {};
       var k;
       for (k in p) { merged[k] = p[k]; }
-      var fields = ["price", "oldPrice", "image", "stock_status", "badges", "url", "description"];
+      var fields = ["price", "oldPrice", "image", "stock_status", "badges", "url", "description", "brand", "adetIndirim"];
       for (var fi = 0; fi < fields.length; fi++) {
         if (merged[fields[fi]] == null && detail[fields[fi]] != null) {
           merged[fields[fi]] = detail[fields[fi]];
@@ -127,7 +127,275 @@ function vitrinRankAttrs(p, isNew) {
   if (isFinite(ts)) { out += ' data-date="' + ts + '"'; }
   return out;
 }
+/* Adet/kademeli indirim (parite #10, 25 Kas 2026): urun detayindaki adetIndirim [{min, indirimYuzde}] — kural
+   ham/src/mx-store.js kademeNormal ile AYNI (min 2..99 tam sayi, 0 < y <= 90, artan, ayni min → buyuk yuzde, azalan yuzde
+   atilir, en cok 6; test esitligi denetler). Kart kokune data-mx-kademe (MxStore kayit defteri: vitrinden sepete eklenen
+   urun sepet sayfasinda kademeli fiyat alir) + gorsel rozeti «2+ adet −%5» (ilk kademe). Kademesiz urunde cikti degismez. */
+function vitrinKademe(v) {
+  if (!Array.isArray(v)) { return []; }
+  var ad = [];
+  for (var i = 0; i < v.length; i++) {
+    var x = v[i];
+    if (!x || typeof x !== "object") { continue; }
+    var min = Number(x.min);
+    var y = Number(x.indirimYuzde != null ? x.indirimYuzde : x.yuzde);
+    if (!isFinite(min) || Math.floor(min) !== min || min < 2 || min > 99 || !isFinite(y) || y <= 0 || y > 90) { continue; }
+    ad.push({ min: min, indirimYuzde: Math.round(y * 100) / 100 });
+  }
+  ad.sort(function (a, b) { return a.min - b.min || b.indirimYuzde - a.indirimYuzde; });
+  var out = [];
+  for (var j = 0; j < ad.length && out.length < 6; j++) {
+    var son = out.length ? out[out.length - 1] : null;
+    if (son && (son.min === ad[j].min || ad[j].indirimYuzde <= son.indirimYuzde)) { continue; }
+    out.push(ad[j]);
+  }
+  return out;
+}
+/* yuzde: tr «%5», diger diller «5%» */
+function vitrinYuzde(n) {
+  var m = String(n);
+  return json.lang === "tr" ? "%" + m.replace(".", ",") : m + "%";
+}
+function vitrinKademeRozet(k) {
+  if (!k.length) { return ""; }
+  var ozet = [];
+  for (var i = 0; i < k.length; i++) { ozet.push(k[i].min + "+ −" + vitrinYuzde(k[i].indirimYuzde)); }
+  return '<span class="modulexBadge modulexBadgeKademe" title="@tier-discount@: ' + vitrinEsc(ozet.join(" · ")) + '">' +
+    '<bdi dir="ltr">' + k[0].min + '+</bdi> @tier-pcs@ <bdi dir="ltr">−' + vitrinEsc(vitrinYuzde(k[0].indirimYuzde)) + '</bdi></span>';
+}
+
+/* Miktar bazli kampanya (parite #25, 25 Kas 2026): site belgesi matrix/magaza-kampanya.json (webmakerdata["magaza-kampanya"]).
+   Kart rozeti yalniz URUNE OZEL kampanyada (urunler listesinde bu urun var; site geneli sepet/hediye kampanyasi her karti
+   rozetlemez) — oncelik xaly > hediye > sepet, karta tek rozet. Render anindaki tarih penceresi uygulanir; MxStore
+   [data-mx-kampanya-rozet] rozetini kampanya bitince/kalkinca istemcide gizler (yeniden yayin beklemeden).
+   Kok nitelik data-mx-kampanyalar: MxStore mxKampanyaV1 defteri (vitrinden eklenen urun sepette kampanyayi gorur). */
+/* KURAL KOPYASI — ham/src/mx-store.js kampanyaNormal / kampanyaGecerli (parite #25). Elle degistirme: kaynakla
+   birlikte guncellenir, test (webmodules/test/eticaret-kampanya.test.js) ciktilarin esitligini denetler. */
+var VITRINKMP_KAMPANYA_MAX = 20;
+var VITRINKMP_KAMPANYA_URUN_MAX = 200;
+var VITRINKMP_KAMPANYA_TIPLERI = ["xaly", "sepet", "hediye"];
+function vitrinKmpYuvarla2(n) {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+function vitrinKmpKampanyaMetin(v, sinir) {
+  if (v == null) {
+    return null;
+  }
+  if (typeof v === "string") {
+    var s = v.replace(/^\s+|\s+$/g, "").slice(0, sinir);
+    return s ? s : null;
+  }
+  if (typeof v !== "object" || Array.isArray(v)) {
+    return null;
+  }
+  var out = {};
+  var var1 = false;
+  for (var k in v) {
+    if (Object.prototype.hasOwnProperty.call(v, k) && /^[a-z]{2}$/.test(k) && typeof v[k] === "string") {
+      var m = v[k].replace(/^\s+|\s+$/g, "").slice(0, sinir);
+      if (m) {
+        out[k] = m;
+        var1 = true;
+      }
+    }
+  }
+  return var1 ? out : null;
+}
+
+function vitrinKmpKampanyaDil(v, dil) {
+  if (v == null) {
+    return "";
+  }
+  if (typeof v === "string") {
+    return v;
+  }
+  if (dil && v[dil]) {
+    return v[dil];
+  }
+  if (v.tr) {
+    return v.tr;
+  }
+  for (var k in v) {
+    if (Object.prototype.hasOwnProperty.call(v, k) && v[k]) {
+      return v[k];
+    }
+  }
+  return "";
+}
+
+function vitrinKmpKampanyaTarih(v, gunSonu) {
+  if (v == null || v === "") {
+    return null;
+  }
+  var s = String(v);
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (m) {
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), gunSonu ? 23 : 0, gunSonu ? 59 : 0, gunSonu ? 59 : 0, gunSonu ? 999 : 0);
+    return isFinite(d.getTime()) ? d.getTime() : NaN;
+  }
+  var t = Date.parse(s);
+  return isFinite(t) ? t : NaN;
+}
+
+function vitrinKmpKampanyaPozitif(v) {
+  var n = Number(v);
+  return isFinite(n) && n > 0 ? vitrinKmpYuvarla2(n) : 0;
+}
+
+function vitrinKmpKampanyaNormal(v) {
+  var ham = v;
+  if (typeof ham === "string") {
+    try {
+      ham = JSON.parse(ham);
+    } catch (e) {
+      ham = null;
+    }
+  }
+  if (ham && !Array.isArray(ham) && typeof ham === "object" && Array.isArray(ham.kampanyalar)) {
+    ham = ham.kampanyalar;
+  }
+  if (!Array.isArray(ham)) {
+    return [];
+  }
+  var out = [];
+  var gorulen = {};
+  for (var i = 0; i < ham.length && out.length < VITRINKMP_KAMPANYA_MAX; i++) {
+    var x = ham[i];
+    if (!x || typeof x !== "object") {
+      continue;
+    }
+    var id = String(x.id == null ? "" : x.id).replace(/^\s+|\s+$/g, "").toLowerCase();
+    var tip = VITRINKMP_KAMPANYA_TIPLERI.indexOf(x.tip) !== -1 ? x.tip : "";
+    var ad = vitrinKmpKampanyaMetin(x.ad, 60);
+    if (!/^[a-z0-9_-]{1,40}$/.test(id) || !tip || !ad || gorulen[id] || x.aktif === false) {
+      continue;
+    }
+    var bas = vitrinKmpKampanyaTarih(x.baslangic, false);
+    var bit = vitrinKmpKampanyaTarih(x.bitis, true);
+    if ((bas !== null && !isFinite(bas)) || (bit !== null && !isFinite(bit)) || (bas !== null && bit !== null && bit < bas)) {
+      continue;
+    }
+    var k = { id: id, tip: tip, ad: ad };
+    var ac = vitrinKmpKampanyaMetin(x.aciklama, 160);
+    if (ac) {
+      k.aciklama = ac;
+    }
+    if (x.baslangic) {
+      k.baslangic = String(x.baslangic);
+    }
+    if (x.bitis) {
+      k.bitis = String(x.bitis);
+    }
+    var urunler = [];
+    if (Array.isArray(x.urunler)) {
+      for (var u = 0; u < x.urunler.length && urunler.length < VITRINKMP_KAMPANYA_URUN_MAX; u++) {
+        var uid = String(x.urunler[u] == null ? "" : x.urunler[u]).replace(/^\s+|\s+$/g, "");
+        if (uid && uid.length <= 64 && urunler.indexOf(uid) === -1) {
+          urunler.push(uid);
+        }
+      }
+    }
+    k.urunler = urunler;
+    if (tip === "xaly") {
+      var al = Number(x.al);
+      var ode = Number(x.ode);
+      if (!(Math.floor(al) === al && al >= 2 && al <= 20 && Math.floor(ode) === ode && ode >= 1 && ode < al)) {
+        continue;
+      }
+      k.al = al;
+      k.ode = ode;
+    } else if (tip === "sepet") {
+      var esik = vitrinKmpKampanyaPozitif(x.esik);
+      var it = x.indirimTip === "tutar" ? "tutar" : (x.indirimTip === "yuzde" ? "yuzde" : "");
+      var deger = vitrinKmpKampanyaPozitif(x.deger);
+      if (!esik || !it || !deger || (it === "yuzde" && deger > 90)) {
+        continue;
+      }
+      k.esik = esik;
+      k.indirimTip = it;
+      k.deger = deger;
+      var mx = vitrinKmpKampanyaPozitif(x.maxIndirim);
+      if (mx && it === "yuzde") {
+        k.maxIndirim = mx;
+      }
+    } else {
+      var h = x.hediye && typeof x.hediye === "object" ? x.hediye : null;
+      var hid = h ? String(h.id == null ? "" : h.id).replace(/^\s+|\s+$/g, "") : "";
+      var had = h ? vitrinKmpKampanyaMetin(h.ad, 80) : null;
+      var hesik = Number(x.esik);
+      hesik = isFinite(hesik) && hesik > 0 ? vitrinKmpYuvarla2(hesik) : 0;
+      /* esik 0 + tum urunler = her sepete hediye — anlamsiz, atilir */
+      if (!/^[a-zA-Z0-9_-]{1,64}$/.test(hid) || !had || (!hesik && !urunler.length)) {
+        continue;
+      }
+      k.esik = hesik;
+      k.hediye = { id: hid, ad: had };
+      var himg = h.img != null ? String(h.img) : "";
+      if (himg && himg.length <= 300 && himg.indexOf("<") === -1 && himg.indexOf('"') === -1 && !/^\s*javascript:/i.test(himg)) {
+        k.hediye.img = himg;
+      }
+      var hdeg = vitrinKmpKampanyaPozitif(h.deger);
+      if (hdeg) {
+        k.hediye.deger = hdeg;
+      }
+    }
+    gorulen[id] = true;
+    out.push(k);
+  }
+  return out;
+}
+
+function vitrinKmpKampanyaGecerli(k, simdi) {
+  var t = simdi == null ? Date.now() : Number(simdi);
+  var bas = vitrinKmpKampanyaTarih(k.baslangic, false);
+  var bit = vitrinKmpKampanyaTarih(k.bitis, true);
+  return !(bas !== null && t < bas) && !(bit !== null && t > bit);
+}
+
+
+var vitrinKampanyaHam = [];
+try {
+  var vitrinKd = webmakerdata["magaza-kampanya"];
+  if (vitrinKd && Array.isArray(vitrinKd.kampanyalar)) { vitrinKampanyaHam = vitrinKd.kampanyalar.slice(0, 20); }
+} catch (vitrinKe) { vitrinKampanyaHam = []; }
+var vitrinKampanyalar = vitrinKmpKampanyaNormal(vitrinKampanyaHam);
+var vitrinKmpSimdi = Date.now();
+var vitrinKmpSira = { xaly: 0, hediye: 1, sepet: 2 };
+function vitrinKampanyaRozet(id) {
+  var aday = null;
+  for (var i = 0; i < vitrinKampanyalar.length; i++) {
+    var k = vitrinKampanyalar[i];
+    if (!k.urunler.length || k.urunler.indexOf(String(id)) === -1 || !vitrinKmpKampanyaGecerli(k, vitrinKmpSimdi)) { continue; }
+    if (!aday || vitrinKmpSira[k.tip] < vitrinKmpSira[aday.tip]) { aday = k; }
+  }
+  if (!aday) { return ""; }
+  var ad = vitrinKmpKampanyaDil(aday.ad, json.lang);
+  var baslik = vitrinKmpKampanyaDil(aday.aciklama, json.lang) || ad;
+  return '<span class="modulexBadge modulexBadgeKampanya" data-mx-kampanya-rozet="' + vitrinEsc(aday.id) + '" title="' + vitrinEsc(baslik) + '">' +
+    '<span class="material-symbols-outlined" aria-hidden="true">local_offer</span>' + vitrinEsc(ad) + '</span>';
+}
+
 function vitrinTrue(v) { return v === true || String(v).toLowerCase() === "true"; }
+
+/* Marka (parite #4, 24 Kas 2026): urunun `brand` alani (dize ya da dil nesnesi) kart kokune data-brand (slug) + data-brand-ad
+   olarak yazilir — eticaret-marka-filtre / eticaret-kategori-filtre «marka» facet'i bunu okur. Marka yoksa nitelik basilmaz
+   (markasiz temalarda cikti degismez). Slug: Turkce harfler sadelestirilir, harf/rakam disi «-» (eticaret-marka-* ile ayni kural). */
+function vitrinMarkaSlug(ad) {
+  return String(ad == null ? "" : ad).replace(/İ/g, "i").replace(/I/g, "i").toLowerCase()
+    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
+    .replace(/[âà]/g, "a").replace(/[îì]/g, "i").replace(/[ûù]/g, "u").replace(/[éè]/g, "e")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function vitrinMarkaAttrs(p) {
+  var ad = vitrinLang(p.brand).trim();
+  var slug = vitrinMarkaSlug(ad);
+  return slug ? ' data-brand="' + vitrinEsc(slug) + '" data-brand-ad="' + vitrinEsc(ad) + '"' : "";
+}
+
+/* Favori kalbi (parite #33, 20 Kas 2026) — desing.favoriDugme true iken kart gorselinin ust kosesine basilir; varsayilan KAPALI
+   (cikti degismez). Durum/tik ham mx-store.js (MxStore.favori, localStorage mxFavoriV1) belge temsilcisiyle yonetilir:
+   dugme urun bilgisini kart kokundeki data-mx-* niteliklerinden okur, aria-pressed + etiketi MxStore yazar. Metin lang.json. */
+var vitrinFav = vitrinTrue(vitrinDesing.favoriDugme);
 
 var catOrder = [];
 var catCount = {};
@@ -135,7 +403,7 @@ var visibleCount = 0;
 
 for (var i = 0; i < products.length; i++) {
   var p = vitrinEnrich(products[i]);
-  if (!p || p.status === "stop") { continue; }
+  if (!p || (p.status === "stop" || p.status === "pause")) { continue; }
   var pName = vitrinLang(p.name);
   var pCat = p.category ? String(p.category) : "";
   var badges = p.badges || [];
@@ -150,6 +418,7 @@ for (var i = 0; i < products.length; i++) {
   var pUrl = vitrinUrl(p);
   var pDesc = vitrinSnippet(p.description);
   var pNameAttr = vitrinEsc(pName);
+  var pKademe = hasPrice ? vitrinKademe(p.adetIndirim) : [];
 
   if (pCat) {
     if (!catCount[pCat]) { catCount[pCat] = 0; catOrder.push(pCat); }
@@ -164,10 +433,14 @@ for (var i = 0; i < products.length; i++) {
     ' data-mx-img="' + vitrinEsc(pImg) + '"' +
     ' data-mx-url="' + vitrinEsc(pUrl) + '"';
 
+  /* data-mx-stok yalniz kart kokunde (favori/karsilastir kaydi icin; sepet koprusu okumaz) */
+  var mxStok = isSoldOut ? "yok" : (p.stock_status === "in_stock" ? "var" : "");
   backhtml += '<div class="modulexCard' + (isSoldOut ? ' modulexCardSoldout' : '') + '"' +
     ' data-category="' + vitrinEsc(pCat) + '"' +
     ' data-stock="' + vitrinEsc(p.stock_status || "") + '"' +
-    ' data-price="' + (hasPrice ? priceNum : 0) + '"' + vitrinRankAttrs(p, hasNew) + mxAttrs + '>';
+    ' data-price="' + (hasPrice ? priceNum : 0) + '"' + vitrinRankAttrs(p, hasNew) + vitrinMarkaAttrs(p) + mxAttrs +
+    (mxStok ? ' data-mx-stok="' + mxStok + '"' : '') +
+    (pKademe.length ? ' data-mx-kademe="' + vitrinEsc(JSON.stringify(pKademe)) + '"' : '') + '>';
   backhtml += '<div class="modulexCardImage">';
   if (pImg) {
     backhtml += '<img src="' + vitrinEsc(pImg) + '" alt="' + pNameAttr + '" loading="lazy" />';
@@ -177,8 +450,16 @@ for (var i = 0; i < products.length; i++) {
   backhtml += '<div class="modulexBadges">';
   if (hasNew) { backhtml += '<span class="modulexBadge modulexBadgeNew">{{newText}}</span>'; }
   if (hasSale && hasOldPrice) { backhtml += '<span class="modulexBadge modulexBadgeSale">{{saleText}}</span>'; }
+  if (pKademe.length && !isSoldOut) { backhtml += vitrinKademeRozet(pKademe); }
+  if (!isSoldOut) { backhtml += vitrinKampanyaRozet(p.id); }
   backhtml += '</div>';
   if (isSoldOut) { backhtml += '<div class="modulexSoldout">{{soldOutText}}</div>'; }
+  if (vitrinFav) {
+    backhtml += '<button type="button" class="modulexFav" data-mx-favori-dugme aria-pressed="false"' +
+      ' data-mx-etiket-ekle="@wishlist-add@: ' + pNameAttr + '" data-mx-etiket-cikar="@wishlist-remove@: ' + pNameAttr + '"' +
+      ' aria-label="@wishlist-add@: ' + pNameAttr + '" title="@wishlist-add@">' +
+      '<span class="material-symbols-outlined" aria-hidden="true">favorite</span></button>';
+  }
   backhtml += '</div>';
   backhtml += '<div class="modulexCardInfo">';
   if (pCat) { backhtml += '<span class="modulexCardCat">' + vitrinEsc(vitrinCatLabel(pCat)) + '</span>'; }
@@ -247,5 +528,7 @@ if (vitrinEnh) {
     '<button type="button" class="modulexChip" data-vt-reset>{{clearSearch}}</button></div>';
 }
 html = html.replace(/\{\{vtRoot\}\}/g, function () { return vtRoot; });
+var vtKampanya = ' data-mx-kampanyalar="' + vitrinEsc(JSON.stringify(vitrinKampanyaHam)) + '"';
+html = html.replace(/\{\{vtKampanya\}\}/g, function () { return vtKampanya; });
 html = html.replace(/\{\{vtToolbar\}\}/g, function () { return vtToolbar; });
 html = html.replace(/\{\{vtEmpty\}\}/g, function () { return vtEmpty; });

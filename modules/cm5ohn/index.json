@@ -1,7 +1,7 @@
 {
   "name": "Kategori Filtre",
   "description": "Musteri tarafinda urun filtreleme modulu. Kategori secimi, fiyat araligi ve stok durumu filtreleri icerir. Masaustunde sidebar, mobilde accordion duzeni. Istemci tarafinda filtreleme yapar.",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "icon": "filter_list",
   "category": "e-commerce",
   "desing": {
@@ -23,6 +23,7 @@
     "search": false,
     "sort": false,
     "urlState": false,
+    "sayfaKategori": true,
     "searchLabel": { "tr": "Urun ara", "en": "Search products", "ar": "ابحث عن منتج" },
     "searchPlaceholder": { "tr": "Urun adi veya kategori…", "en": "Product name or category…", "ar": "اسم المنتج أو الفئة…" },
     "sortLabel": { "tr": "Siralama", "en": "Sort by", "ar": "ترتيب حسب" },

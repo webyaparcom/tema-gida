@@ -1,0 +1,86 @@
+{
+  "surum": 1,
+  "kampanyalar": [
+    {
+      "id": "kahvaltilik-3al2",
+      "tip": "xaly",
+      "ad": {
+        "tr": "3 Al 2 Öde",
+        "en": "Buy 3 Pay 2",
+        "ar": "اشترِ 3 وادفع 2"
+      },
+      "aciklama": {
+        "tr": "Kayısı reçeli, çiçek balı ve üzüm pekmezinde; karışık seçebilirsiniz.",
+        "en": "On apricot jam, wildflower honey and grape molasses; mix and match.",
+        "ar": "على مربى المشمش وعسل الأزهار ودبس العنب؛ يمكنك المزج بينها."
+      },
+      "al": 3,
+      "ode": 2,
+      "urunler": [
+        "tm15kl5gtq",
+        "fjhafo152s",
+        "ivgst7600z"
+      ],
+      "baslangic": "2026-11-20",
+      "bitis": "2027-01-31"
+    },
+    {
+      "id": "fistik-4al3",
+      "tip": "xaly",
+      "ad": {
+        "tr": "4 Al 3 Öde",
+        "en": "Buy 4 Pay 3",
+        "ar": "اشترِ 4 وادفع 3"
+      },
+      "aciklama": {
+        "tr": "Kavrulmuş ve iç Antep fıstığında.",
+        "en": "On roasted and shelled pistachios.",
+        "ar": "على الفستق المحمص والمقشر."
+      },
+      "al": 4,
+      "ode": 3,
+      "urunler": [
+        "r42q99suri",
+        "us7tx58ndu"
+      ],
+      "baslangic": "2026-11-20",
+      "bitis": "2027-01-31"
+    },
+    {
+      "id": "hediye-bal-kasigi",
+      "tip": "hediye",
+      "ad": {
+        "tr": "Ahşap kaşık hediye",
+        "en": "Free wooden spoon",
+        "ar": "ملعقة خشبية هدية"
+      },
+      "esik": 750,
+      "hediye": {
+        "id": "ahsap-bal-kasigi",
+        "ad": {
+          "tr": "Ahşap bal kaşığı",
+          "en": "Wooden honey dipper",
+          "ar": "ملعقة عسل خشبية"
+        },
+        "deger": 79
+      },
+      "baslangic": "2026-11-20",
+      "bitis": "2027-01-31"
+    },
+    {
+      "id": "sepette-yuzde-10",
+      "tip": "sepet",
+      "ad": {
+        "tr": "Sepette %10 indirim",
+        "en": "10% off your cart",
+        "ar": "خصم 10% على السلة"
+      },
+      "esik": 1500,
+      "indirimTip": "yuzde",
+      "deger": 10,
+      "maxIndirim": 300,
+      "baslangic": "2026-11-20",
+      "bitis": "2027-01-31"
+    }
+  ]
+}

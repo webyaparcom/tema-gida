@@ -1,0 +1,51 @@
+{
+  "name": "Kademeli Indirim",
+  "description": "E-ticaret urun detay (PDP) adet/kademeli indirim paneli. Urunun adetIndirim kademeleri ([{min:2, indirimYuzde:5}, {min:5, indirimYuzde:10}]) icin kademe seridi (her kademede indirimli birim fiyat, liste fiyati ilk kutuda), adet secici (−/+; urun detayindaki adet kutusuyla iki yonlu esit), canli birim fiyat · toplam · kazanc ozeti, «X adet daha ekleyin, birim fiyat %10 azalsin» ipucu ve «N adet sepete ekle» dugmesi. Kademe MxStore kayit defterine (mxKademeV1) yazilir; sepet-pro satirda ve ozette indirimi uygular, vitrin kartinda «2+ adet −%5» rozeti cikar. Kademesiz/fiyatsiz urunde modul gizlenir. OpenCart urun indirimi (quantity discount) / Ticimax adet indirimi karsiligi (parite #10).",
+  "version": "1.0.0",
+  "icon": "stacked_line_chart",
+  "category": "e-commerce",
+  "tags": ["eticaret", "fiyat", "indirim", "adet", "toptan", "kademe", "pdp"],
+  "desing": {
+    "max": "1200px",
+    "color": "#1f2933",
+    "mutedcolor": "#5b6670",
+    "bgcolor": "#ffffff",
+    "surfacecolor": "#f4f6f8",
+    "bordercolor": "#dfe3e8",
+    "activecolor": "#0f766e",
+    "activebg": "#e6f4f2",
+    "activetext": "#ffffff",
+    "successcolor": "#15803d",
+    "currency": "₺",
+    "adetSecici": true,
+    "sepetDugmesi": true,
+    "kazancGoster": true,
+    "title": { "tr": "Çok alana daha az fiyat", "en": "Buy more, pay less", "ar": "اشترِ أكثر وادفع أقل" },
+    "description": { "tr": "Birim fiyat aldığınız adede göre kademeli düşer; indirim sepette otomatik uygulanır.", "en": "The unit price drops step by step with the quantity you buy; the discount is applied automatically in the cart.", "ar": "ينخفض سعر الوحدة تدريجيًا حسب الكمية التي تشتريها، ويُطبَّق الخصم تلقائيًا في السلة." },
+    "tiersLabel": { "tr": "Adet kademeleri", "en": "Quantity tiers", "ar": "شرائح الكمية" },
+    "pcsText": { "tr": "adet", "en": "pcs", "ar": "قطعة" },
+    "baseText": { "tr": "Liste fiyatı", "en": "List price", "ar": "السعر الأساسي" },
+    "unitSuffix": { "tr": "/ adet", "en": "/ pc", "ar": "/ قطعة" },
+    "bestText": { "tr": "En avantajlı", "en": "Best value", "ar": "الأوفر" },
+    "qtyLabel": { "tr": "Adet", "en": "Quantity", "ar": "الكمية" },
+    "decText": { "tr": "Adedi azalt", "en": "Decrease quantity", "ar": "إنقاص الكمية" },
+    "incText": { "tr": "Adedi artır", "en": "Increase quantity", "ar": "زيادة الكمية" },
+    "unitText": { "tr": "Birim fiyat", "en": "Unit price", "ar": "سعر الوحدة" },
+    "totalText": { "tr": "Toplam", "en": "Total", "ar": "الإجمالي" },
+    "saveText": { "tr": "Kazancınız", "en": "You save", "ar": "توفيرك" },
+    "hintText": { "tr": "{eksik} adet daha ekleyin, {min}+ adette birim fiyat {yuzde} azalsın.", "en": "Add {eksik} more: unit price drops {yuzde} at {min}+.", "ar": "أضف {eksik} قطعة أخرى لينخفض سعر الوحدة {yuzde} عند {min}+." },
+    "topText": { "tr": "En yüksek kademedesiniz: birim fiyat {yuzde} indirimli.", "en": "You are on the top tier: {yuzde} off the unit price.", "ar": "أنت في أعلى شريحة: خصم {yuzde} على سعر الوحدة." },
+    "addText": { "tr": "{adet} adet sepete ekle", "en": "Add {adet} to cart", "ar": "أضف {adet} إلى السلة" },
+    "addedText": { "tr": "{adet} adet sepete eklendi.", "en": "{adet} added to cart.", "ar": "تمت إضافة {adet} إلى السلة." },
+    "soldOutText": { "tr": "Tükendi", "en": "Sold out", "ar": "نفد المخزون" },
+    "note": { "tr": "İndirim sepette satır başına uygulanır; kesin tutar ödeme adımında hesaplanır.", "en": "The discount is applied per cart line; the final amount is calculated at checkout.", "ar": "يُطبَّق الخصم على كل بند في السلة، ويُحسب المبلغ النهائي عند الدفع." }
+  },
+  "data": {
+    "kategoriKademe": {}
+  },
+  "veri": {
+    "statik": true,
+    "dinamik": true,
+    "kaynak": "page.adetIndirim (page/<id>/index.json) | data.kategoriKademe[page.category] · istemci: MxStore.kademe (mxKademeV1) + MxStore.sepet"
+  }
+}

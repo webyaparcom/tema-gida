@@ -1,7 +1,7 @@
 {
   "name": "Urun Vitrin",
-  "description": "Musteri tarafinda modern urun vitrini. Kategori cipleriyle filtre (urunlerin category alanindan + Tumu), tam karti tiklanabilir kart (urun detay sayfasina gider), gorsel, rozetler, ad, aciklama parcasi, fiyat (yoksa gizlenir) ve sepet-widget uyumlu data-mx-* sepete ekle butonu (kart linkini tetiklemez). Canli products.json kataloğunu okur, fiyat/gorseli page/<id>/index.json detayindan zenginlestirir.",
-  "version": "2.0.0",
+  "description": "Musteri tarafinda modern urun vitrini. Kategori cipleriyle filtre (urunlerin category alanindan + Tumu), tam karti tiklanabilir kart (urun detay sayfasina gider), gorsel, rozetler, ad, aciklama parcasi, fiyat (yoksa gizlenir) ve sepet-widget uyumlu data-mx-* sepete ekle butonu (kart linkini tetiklemez). Canli products.json kataloğunu okur, fiyat/gorseli page/<id>/index.json detayindan zenginlestirir. v2.3.0 (parite #25): ürüne özel miktar bazlı kampanyada kart rozeti («3 Al 2 Öde», hediye, sepet indirimi — öncelik xaly), kök data-mx-kampanyalar (MxStore kampanya defteri).",
+  "version": "2.3.0",
   "icon": "storefront",
   "category": "e-commerce",
   "desing": {
@@ -26,6 +26,8 @@
     "soldOutText": { "tr": "Tukendi", "en": "Sold Out" },
     "newText": { "tr": "Yeni", "en": "New" },
     "saleText": { "tr": "Indirim", "en": "Sale" },
+    "favoriDugme": false,
+    "favcolor": "#e53935",
     "search": false,
     "sort": false,
     "searchLabel": { "tr": "Urun ara", "en": "Search products", "ar": "ابحث عن منتج" },

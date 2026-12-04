@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-24T21:00:00.000Z",
+  "id": "wv4xk8ztwi",
+  "path": "antep-sofrasi",
+  "name": {
+    "tr": "Antep Sofrası",
+    "en": "Antep Sofrası",
+    "ar": "Antep Sofrası"
+  },
+  "status": "play",
+  "category": "",
+  "url": "",
+  "index": 5,
+  "icon": "sell",
+  "menu": false,
+  "desing": {
+    "header": [],
+    "body": [
+      "agtrpl"
+    ],
+    "footer": []
+  },
+  "pathnext": "",
+  "description": {
+    "tr": "Gaziantep fıstığı ve fıstıklı tatlılarda üç kuşaklık usta işi.",
+    "en": "Three generations of craft in Gaziantep pistachios and pistachio sweets.",
+    "ar": "ثلاثة أجيال من الحرفة في فستق غازي عنتاب وحلويات الفستق."
+  },
+  "title": {
+    "tr": "Antep Sofrası ürünleri",
+    "en": "Antep Sofrası products",
+    "ar": "منتجات Antep Sofrası"
+  },
+  "keyword": {
+    "tr": "Antep Sofrası, marka",
+    "en": "Antep Sofrası, brand",
+    "ar": "Antep Sofrası"
+  },
+  "text": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+  },
+  "update": "2026-11-24T21:00:00.000Z"
+}

@@ -125,7 +125,11 @@
           "ar": "عدد المنتجات في السلة"
         },
         "supportPhone": "+90 342 000 00 00",
-        "uyelik": false
+        "uyelik": false,
+        "logoimg": "",
+        "catbg": "var(--mxe-238b23, #1e7a1e)",
+        "catcolor": "var(--mxe-on, #ffffff)",
+        "favoriUrl": "favorilerim"
       },
       "version": "1.1.0",
       "icon": "widgets",
@@ -456,7 +460,9 @@
           "tr": "Filtreleri temizle",
           "en": "Clear filters",
           "ar": "مسح عوامل التصفية"
-        }
+        },
+        "favoriDugme": true,
+        "favcolor": "#e53935"
       },
       "version": "2.0.0",
       "icon": "storefront",
@@ -471,8 +477,8 @@
       "id": "e3tl01",
       "desing": {
         "max": "1200px",
-        "bgcolor": "var(--mx-site-text, #111318)",
-        "accent": "color-mix(in srgb, var(--mx-site-primary, #2563eb) 55%, var(--mx-site-bg, #ffffff))",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "accent": "var(--mx-site-primary, #2563eb)",
         "cardbg": "var(--mx-site-surface, #ffffff)",
         "bordercolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 18%, transparent)",
         "accentText": "var(--mx-site-text, #111318)",
@@ -1138,7 +1144,8 @@
         "bgcolor": "var(--mx-site-surface, #ffffff)",
         "pillhover": "#2196f3",
         "border_radius": "24px",
-        "max": "1200px"
+        "max": "1200px",
+        "pillbg": "#ffffff"
       },
       "version": "1.0.1",
       "icon": "bolt",
@@ -1557,124 +1564,52 @@
       "index": 13
     },
     {
-      "name": "Favorilerim",
+      "name": "Favorilerim — istek listesi",
       "description": "Beğenilen ürünleri kaydetme ve wishlist yönetim modülü. Kullanıcıların ilgilendiği ürünleri favorilere ekler, sepete hızlı ekleme yapar. 3 farklı e-ticaret projesinde müşterilerin istek listesini saklar. Favori ürün bildirim sistemi ve fiyat düşüşü takibi özellikleri vardır.",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "icon": "favorite",
       "category": "e-commerce",
       "desing": {
-        "color": "#333333",
-        "bgcolor": "#ffffff",
-        "bordercolor": "#e0e0e0",
-        "favoritecolor": "#dc3545",
-        "primarycolor": "#007bff",
-        "moduleTitle": {
-          "tr": "Favorilerim",
-          "en": "My Favorites"
+        "color": "var(--mx-site-text, #111318)",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "max": "1200px",
+        "baslik": "",
+        "para": "₺",
+        "urunlerUrl": "urunlerimiz",
+        "karsilastirDugme": true,
+        "karsilastirUrl": "karsilastir",
+        "yuvarlak": "14px",
+        "bg": "var(--mx-site-bg, #ffffff)",
+        "text": "var(--mx-site-text, #111318)",
+        "muted": "color-mix(in srgb, var(--mx-site-text, #111318) 64%, var(--mx-site-bg, #ffffff))",
+        "kartBg": "var(--mx-site-surface, #f6f7f9)",
+        "cizgi": "color-mix(in srgb, var(--mx-site-text, #111318) 12%, transparent)",
+        "accent": "var(--mx-site-primary, #2563eb)",
+        "accentText": "var(--mx-site-primary-contrast, #ffffff)",
+        "uyari": "var(--mx-site-danger, #c62828)",
+        "mxv_hata": {
+          "tr": "Favoriler hesabınızla eşitlenemedi. Liste bu cihazda duruyor.",
+          "en": "Favourites could not be synced with your account. The list is kept on this device."
         },
-        "addToCart": {
-          "tr": "Sepete Ekle",
-          "en": "Add to Cart"
+        "mxv_yogun": {
+          "tr": "Çok fazla istek gönderildi; eşitleme biraz sonra yeniden denenecek.",
+          "en": "Too many requests; syncing will be retried shortly."
         },
-        "removeFromFavorites": {
-          "tr": "Favorilerden Çıkar",
-          "en": "Remove from Favorites"
+        "mxv_ag": {
+          "tr": "Bağlantı kurulamadı; favoriler şimdilik yalnız bu cihazda.",
+          "en": "Could not connect; favourites are on this device only for now."
         },
-        "noFavorites": {
-          "tr": "Henüz favori ürününüz bulunmuyor",
-          "en": "No favorite products yet"
+        "mxv_devre_disi": {
+          "tr": "Bu sitede hesap eşitlemesi etkin değil; favorileriniz yalnız bu cihazda saklanır.",
+          "en": "Account sync is not enabled on this site; your favourites are stored on this device only."
         },
-        "favoriUrunleriniziGormekIcin": {
-          "tr": "Favori ürünlerinizi görmek için giriş yapmanız gerekiyor.",
-          "en": "Favori urunlerinizi gormek icin giris yapmaniz gerekiyor."
+        "mxv_misafir": {
+          "tr": "Giriş yaparsanız favorileriniz hesabınıza kaydedilir ve tüm cihazlarınızda görünür.",
+          "en": "Sign in to save your favourites to your account and see them on all your devices."
         },
-        "henuzFavoriUrununuzBulunmuyor": {
-          "tr": "Henüz favori ürününüz bulunmuyor.",
-          "en": "Henuz favori urununuz bulunmuyor."
-        },
-        "favorilerYuklenirkenBirHata": {
-          "tr": "Favoriler yüklenirken bir hata oluştu.",
-          "en": "Favoriler yuklenirken bir hata olustu."
-        },
-        "favoriUrunleriniziGormekIcin2": {
-          "tr": "Favori ürünlerinizi görmek için giriş yapmanız gerekiyor.",
-          "en": "Favori urunlerinizi gormek icin giris yapmaniz gerekiyor."
-        },
-        "favorilerYuklenirkenHata": {
-          "tr": "Favoriler yüklenirken hata:",
-          "en": "Favoriler yuklenirken hata:"
-        },
-        "buUrunuFavorilerdenCikarmak": {
-          "tr": "Bu ürünü favorilerden çıkarmak istediğinizden emin misiniz?",
-          "en": "Bu urunu favorilerden cikarmak istediginizden emin misiniz?"
-        },
-        "urunFavorilerdenCikarildi": {
-          "tr": "Ürün favorilerden çıkarıldı!",
-          "en": "urun favorilerden cikarildi!"
-        },
-        "favoriCikarilirkenHata": {
-          "tr": "Favori çıkarılırken hata:",
-          "en": "Favori cikarilirken hata:"
-        },
-        "islemSirasindaHataOlustu": {
-          "tr": "İşlem sırasında hata oluştu!",
-          "en": "islem sirasinda hata olustu!"
-        },
-        "urunBulunamadi": {
-          "tr": "Ürün bulunamadı!",
-          "en": "urun bulunamadi!"
-        },
-        "urunSepeteEklendi": {
-          "tr": "Ürün sepete eklendi!",
-          "en": "Product sepete eklendi!"
-        },
-        "sepeteEklenirkenHata": {
-          "tr": "Sepete eklenirken hata:",
-          "en": "Sepete eklenirken hata:"
-        },
-        "sepeteEklemeSirasindaHata": {
-          "tr": "Sepete ekleme sırasında hata oluştu!",
-          "en": "Sepete ekleme sirasinda hata olustu!"
-        },
-        "demoUrunEklemekIcin": {
-          "tr": "Demo ürün eklemek için giriş yapmanız gerekiyor.",
-          "en": "Demo urun eklemek icin giris yapmaniz gerekiyor."
-        },
-        "demoUrunFavorilereEklendi": {
-          "tr": "Demo ürün favorilere eklendi!",
-          "en": "Demo product favorilere eklendi!"
-        },
-        "demoUrunEklenirkenHata": {
-          "tr": "Demo ürün eklenirken hata:",
-          "en": "Demo product eklenirken hata:"
-        },
-        "demoUrunEklenirkenHata2": {
-          "tr": "Demo ürün eklenirken hata oluştu!",
-          "en": "Demo urun eklenirken hata olustu!"
-        },
-        "nikeAirMax270": {
-          "tr": "Nike Air Max 270",
-          "en": "Nike Air Max 270"
-        },
-        "sporAyakkabi": {
-          "tr": "Spor Ayakkabı",
-          "en": "Spor Ayakkabi"
-        },
-        "favoriteid": {
-          "tr": "${favoriteId}",
-          "en": "${favoriteId}"
-        },
-        "favoriteid2": {
-          "tr": "${favoriteId}",
-          "en": "${favoriteId}"
-        },
-        "favoriteproductid": {
-          "tr": "${favorite.productId}",
-          "en": "${favorite.productId}"
-        },
-        "keyframesSlideinFromTransform": {
-          "tr": "\r\n        @keyframes slideIn {\r\n          from { transform: translateX(100%); opacity: 0; }\r\n          to { transform: translateX(0); opacity: 1; }\r\n        }\r\n      ",
-          "en": "\r\n        @keyframes slideIn {\r\n          from { transform: translateX(100%); opacity: 0; }\r\n          to { transform: translateX(0); opacity: 1; }\r\n        }\r\n      "
+        "mxv_esitlendi": {
+          "tr": "Favorileriniz hesabınızla eşitlendi.",
+          "en": "Your favourites are synced with your account."
         }
       },
       "id": "tvbkdm",
@@ -2663,8 +2598,8 @@
         "max": "1200px",
         "bgcolor": "transparent",
         "currency": "₺",
-        "kargoUcret": "0",
-        "ucretsizKargoLimit": "0",
+        "kargoUcret": 49.9,
+        "ucretsizKargoLimit": 500,
         "urunlerUrl": "urunlerimiz",
         "odemeUrl": "odeme",
         "title": {
@@ -2796,7 +2731,9 @@
           "tr": "Güvenli alışveriş",
           "en": "Secure shopping",
           "ar": "تسوق آمن"
-        }
+        },
+        "kuponAlani": true,
+        "demoKuponlar": "HOSGELDIN10|yuzde|10|0; TAZE50|tutar|50|500"
       },
       "data": [],
       "category": "e-commerce",
@@ -5914,7 +5851,7 @@
     {
       "name": "Kategori Filtre",
       "description": "Musteri tarafinda urun filtreleme modulu. Kategori secimi, fiyat araligi ve stok durumu filtreleri icerir. Masaustunde sidebar, mobilde accordion duzeni. Istemci tarafinda filtreleme yapar.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "icon": "filter_list",
       "category": "e-commerce",
       "desing": {
@@ -6007,7 +5944,8 @@
           "ar": "الأحدث أولًا"
         },
         "currency": "₺",
-        "layout": "yan"
+        "layout": "ust",
+        "sayfaKategori": true
       },
       "data": {
         "categories": [],
@@ -6129,7 +6067,7 @@
       "local": "body",
       "desing": {
         "img": "gida-uretim-2.webp",
-        "bgcolor": "var(--mx-site-surface, #f6f7f9)",
+        "bgcolor": "var(--mx-site-surface-2, #ececea)",
         "name": {
           "tr": "Bahçeden paketlemeye",
           "en": "From the orchard to the pack",
@@ -6218,8 +6156,8 @@
       "name": "Zaman Dev Yıl — filigran yıllı tam genişlik satırlar",
       "desing": {
         "max": "1200px",
-        "bgcolor": "var(--mx-site-text, #111318)",
-        "accent": "color-mix(in srgb, var(--mx-site-primary, #2563eb) 55%, var(--mx-site-bg, #ffffff))",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "accent": "var(--mx-site-primary, #2563eb)",
         "cardbg": "var(--mx-site-surface, #ffffff)",
         "bordercolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 18%, transparent)",
         "accentText": "var(--mx-site-text, #111318)",
@@ -6436,7 +6374,33 @@
           "tr": "{i} / {n}",
           "en": "{i} / {n}",
           "ar": "{i} من {n}"
-        }
+        },
+        "cats": [
+          {
+            "id": "bahce",
+            "name": {
+              "tr": "Bahçe",
+              "en": "Orchard",
+              "ar": "البستان"
+            }
+          },
+          {
+            "id": "atolye",
+            "name": {
+              "tr": "Atölye",
+              "en": "Workshop",
+              "ar": "الورشة"
+            }
+          },
+          {
+            "id": "sofra",
+            "name": {
+              "tr": "Sofra",
+              "en": "Table",
+              "ar": "المائدة"
+            }
+          }
+        ]
       },
       "data": [
         {
@@ -6551,7 +6515,7 @@
       "local": "body",
       "desing": {
         "img": "gida-uretim-1.webp",
-        "bgcolor": "var(--mx-site-surface, #f6f7f9)",
+        "bgcolor": "var(--mx-site-surface-2, #ececea)",
         "name": {
           "tr": "Belgelerimiz ve etiket bilgisi",
           "en": "Our documents and label information",
@@ -6758,7 +6722,7 @@
       "local": "body",
       "desing": {
         "img": "gida-tarif-1.webp",
-        "bgcolor": "var(--mx-site-surface, #f6f7f9)",
+        "bgcolor": "var(--mx-site-surface-2, #ececea)",
         "name": {
           "tr": "Ballı fıstık kaplı irmik dilimleri",
           "en": "Honeyed pistachio-crusted semolina slices",
@@ -6848,7 +6812,7 @@
       "local": "body",
       "desing": {
         "img": "gida-tarif-2.webp",
-        "bgcolor": "var(--mx-site-surface, #f6f7f9)",
+        "bgcolor": "var(--mx-site-surface-2, #ececea)",
         "name": {
           "tr": "Bal, zeytin ve reçelli kahvaltı sofrası",
           "en": "Breakfast table with honey, olives and jam",
@@ -6938,7 +6902,7 @@
       "local": "body",
       "desing": {
         "img": "gida-urun-fistik-3.webp",
-        "bgcolor": "var(--mx-site-surface, #f6f7f9)",
+        "bgcolor": "var(--mx-site-surface-2, #ececea)",
         "name": {
           "tr": "Fıstık ezmeli ekmek dilimi",
           "en": "Pistachio paste on toast",
@@ -7028,7 +6992,7 @@
       "local": "body",
       "desing": {
         "img": "gida-hasat.webp",
-        "bgcolor": "var(--mx-site-surface, #f6f7f9)",
+        "bgcolor": "var(--mx-site-surface-2, #ececea)",
         "name": {
           "tr": "Koli ve kurumsal hediye paketleri",
           "en": "Cartons and corporate gift boxes",
@@ -7322,7 +7286,12 @@
           "tr": "Bu ürün için açıklama eklenmemiş.",
           "en": "No description added for this product.",
           "ar": "لم تتم إضافة وصف لهذا المنتج."
-        }
+        },
+        "favoriDugme": true,
+        "karsilastirDugme": true,
+        "karsilastirUrl": "karsilastir",
+        "favcolor": "#e53935",
+        "fiyatAlarmDugme": false
       },
       "data": [],
       "id": "cbpkh8",
@@ -7433,7 +7402,9 @@
           "en": "Clear filters",
           "ar": "مسح عوامل التصفية"
         },
-        "urlState": true
+        "urlState": true,
+        "favoriDugme": true,
+        "favcolor": "#e53935"
       },
       "data": [],
       "id": "chyw8d",
@@ -7610,6 +7581,656 @@
       "path": "urun-etiket",
       "local": "body",
       "index": 48
+    },
+    {
+      "name": "Ürün Karşılaştırma — tablo",
+      "description": "Ürün karşılaştırma sayfası (OpenCart · Ticimax paritesi #34). Liste tarayıcıda MxStore.karsilastir (localStorage mxKarsilastirV1; en çok 4 ürün, misafir, sunucuya veri gitmez). Sütun = ürün, satır = görsel · fiyat (en uygun fiyat rozeti) · stok · sepete ekle; sütun başında ürün adı (ürün sayfasına) ve «karşılaştırmadan çıkar». Favorilerden tek tıkla ekleme, «karşılaştırmayı temizle», tek ürünle «bir ürün daha ekleyin» ipucu, boş durum + ürünlere bağlantı, sekmeler arası eşitleme. Ürünler PDP «Karşılaştır» düğmesiyle eklenir (eticaret-urun-detay desing.karsilastirDugme). karsilastirma-tablo (hizmet paketi) ile karıştırma. Metinler lang.json (@compare-*@); dar ekranda yatay kaydırma + yapışkan satır başlığı; mantıksal CSS → RTL.",
+      "version": "1.0.0",
+      "icon": "compare_arrows",
+      "category": "e-commerce",
+      "subCategory": "karsilastir",
+      "tags": [
+        "eticaret",
+        "karsilastir",
+        "compare",
+        "urun-karsilastirma",
+        "localstorage",
+        "mxstore",
+        "parite",
+        "rtl"
+      ],
+      "desing": {
+        "max": "1200px",
+        "baslik": "",
+        "para": "₺",
+        "urunlerUrl": "urunlerimiz",
+        "favoridenEkle": true,
+        "enUcuzVurgu": true,
+        "yuvarlak": "14px",
+        "bg": "var(--mx-site-bg, #ffffff)",
+        "text": "var(--mx-site-text, #111318)",
+        "muted": "color-mix(in srgb, var(--mx-site-text, #111318) 64%, var(--mx-site-bg, #ffffff))",
+        "kartBg": "var(--mx-site-surface, #f6f7f9)",
+        "cizgi": "color-mix(in srgb, var(--mx-site-text, #111318) 12%, transparent)",
+        "accent": "var(--mx-site-primary, #2563eb)",
+        "accentText": "var(--mx-site-primary-contrast, #ffffff)",
+        "uyari": "var(--mx-site-danger, #c62828)",
+        "basari": "var(--mx-site-success, #1b7f3b)",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "color": "var(--mx-site-text, #111318)"
+      },
+      "data": [],
+      "veri": {
+        "statik": true,
+        "dinamik": true,
+        "kaynak": "localStorage mxKarsilastirV1 (MxStore.karsilastir) + mxFavoriV1 (favorilerden ekle)",
+        "alanlar": {
+          "para": "para birimi simgesi",
+          "baslik": "isteğe bağlı başlık (boşsa @compare-title@)",
+          "urunlerUrl": "boş / eksik listede «ürünlere göz at» hedef slug",
+          "favoridenEkle": "karşılaştırmada olmayan favorileri ekleme çipleri",
+          "enUcuzVurgu": "2+ farklı fiyatta en düşük fiyata rozet"
+        }
+      },
+      "id": "y24gy5",
+      "path": "eticaret-karsilastir",
+      "local": "body",
+      "index": 49
+    },
+    {
+      "name": "Marka Filtre",
+      "path": "eticaret-marka-filtre",
+      "local": "body",
+      "category": "e-commerce",
+      "id": "kw8nb8",
+      "desing": {
+        "color": "var(--mx-site-text, #1b1b1b)",
+        "bgcolor": "var(--mx-site-surface, #ffffff)",
+        "bordercolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 18%, transparent)",
+        "activecolor": "var(--mx-site-primary, #2563eb)",
+        "activebg": "var(--mx-site-surface-2, #ececea)",
+        "title": {
+          "tr": "Marka",
+          "en": "Brand",
+          "ar": "العلامة التجارية"
+        },
+        "allBrands": {
+          "tr": "Tüm markalar",
+          "en": "All brands",
+          "ar": "كل العلامات التجارية"
+        },
+        "selectLabel": {
+          "tr": "Marka seçin",
+          "en": "Choose a brand",
+          "ar": "اختر علامة تجارية"
+        },
+        "pagesTitle": {
+          "tr": "Marka sayfaları",
+          "en": "Brand pages",
+          "ar": "صفحات العلامات التجارية"
+        },
+        "resultCount": {
+          "tr": "ürün bulundu",
+          "en": "products found",
+          "ar": "منتجات"
+        },
+        "clearText": {
+          "tr": "Temizle",
+          "en": "Clear",
+          "ar": "مسح"
+        },
+        "yerlesim": "panel",
+        "sayfaBaglanti": true,
+        "urlState": true,
+        "chipSiniri": 8
+      },
+      "data": {
+        "markalar": []
+      },
+      "version": "1.0.0",
+      "icon": "sell",
+      "index": 50
+    },
+    {
+      "name": "Marka Sayfasi",
+      "path": "eticaret-marka-sayfa",
+      "local": "body",
+      "category": "e-commerce",
+      "id": "agtrpl",
+      "desing": {
+        "color": "var(--mx-site-text, #1b1b1b)",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "bordercolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 18%, transparent)",
+        "pricecolor": "var(--mx-site-text, #1b1b1b)",
+        "oldpricecolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 72%, var(--mx-site-bg, #ffffff))",
+        "badgecolor": "var(--mx-site-primary-contrast, #ffffff)",
+        "badgebg-new": "var(--mx-site-primary, #2563eb)",
+        "badgebg-sale": "var(--mx-site-primary, #2563eb)",
+        "buttonbg": "var(--mx-site-primary, #2563eb)",
+        "buttoncolor": "var(--mx-site-primary-contrast, #ffffff)",
+        "accentbg": "var(--mx-site-surface-2, #ececea)",
+        "currency": "₺",
+        "marka": "",
+        "tumUrunlerYolu": "urunlerimiz",
+        "descLength": 110,
+        "eyebrow": {
+          "tr": "Marka",
+          "en": "Brand",
+          "ar": "العلامة التجارية"
+        },
+        "resultCount": {
+          "tr": "ürün",
+          "en": "products",
+          "ar": "منتجات"
+        },
+        "addToCart": {
+          "tr": "Sepete Ekle",
+          "en": "Add to Cart",
+          "ar": "أضف إلى السلة"
+        },
+        "soldOutText": {
+          "tr": "Tükendi",
+          "en": "Sold Out",
+          "ar": "نفدت الكمية"
+        },
+        "newText": {
+          "tr": "Yeni",
+          "en": "New",
+          "ar": "جديد"
+        },
+        "saleText": {
+          "tr": "İndirim",
+          "en": "Sale",
+          "ar": "خصم"
+        },
+        "otherBrands": {
+          "tr": "Diğer markalar",
+          "en": "Other brands",
+          "ar": "علامات تجارية أخرى"
+        },
+        "allProducts": {
+          "tr": "Tüm ürünler",
+          "en": "All products",
+          "ar": "كل المنتجات"
+        },
+        "noProducts": {
+          "tr": "Bu markanın şu an satışta ürünü yok.",
+          "en": "This brand has no products on sale right now.",
+          "ar": "لا توجد منتجات معروضة لهذه العلامة التجارية حاليًا."
+        }
+      },
+      "data": {
+        "markalar": [
+          {
+            "slug": "antep-sofrasi",
+            "ad": "Antep Sofrası",
+            "logo": "/img/marka-antep-sofrasi.svg",
+            "aciklama": {
+              "tr": "Gaziantep fıstığı ve fıstıklı tatlılarda üç kuşaklık usta işi.",
+              "en": "Three generations of craft in Gaziantep pistachios and pistachio sweets.",
+              "ar": "ثلاثة أجيال من الحرفة في فستق غازي عنتاب وحلويات الفستق."
+            }
+          },
+          {
+            "slug": "bagbozumu",
+            "ad": "Bağbozumu",
+            "logo": "/img/marka-bagbozumu.svg",
+            "aciklama": {
+              "tr": "Bağdan ve bahçeden katkısız reçel, pekmez ve kahvaltılıklar.",
+              "en": "Additive-free jams, molasses and breakfast goods from vineyard and orchard.",
+              "ar": "مربيات ودبس ومنتجات فطور خالية من الإضافات من الكروم والبساتين."
+            }
+          },
+          {
+            "slug": "ege-hasadi",
+            "ad": "Ege Hasadı",
+            "logo": "/img/marka-ege-hasadi.svg",
+            "aciklama": {
+              "tr": "Ege'den soğuk sıkım zeytinyağı ve çiçek balı.",
+              "en": "Cold-pressed olive oil and wildflower honey from the Aegean.",
+              "ar": "زيت زيتون معصور على البارد وعسل أزهار من بحر إيجة."
+            }
+          }
+        ]
+      },
+      "version": "1.0.0",
+      "icon": "verified",
+      "index": 51
+    },
+    {
+      "name": "Kademeli Indirim",
+      "path": "eticaret-kademeli-indirim",
+      "local": "body",
+      "category": "e-commerce",
+      "id": "zvc7b8",
+      "desing": {
+        "max": "1200px",
+        "color": "var(--mx-site-text, #1b1b1b)",
+        "mutedcolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 72%, var(--mx-site-bg, #ffffff))",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "surfacecolor": "var(--mx-site-surface, color-mix(in srgb, var(--mx-site-text, #1b1b1b) 4%, var(--mx-site-bg, #ffffff)))",
+        "bordercolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 18%, transparent)",
+        "activecolor": "var(--mx-site-primary, #2563eb)",
+        "activebg": "color-mix(in srgb, var(--mx-site-primary, #2563eb) 12%, var(--mx-site-bg, #ffffff))",
+        "activetext": "var(--mx-site-primary-contrast, #ffffff)",
+        "successcolor": "color-mix(in srgb, var(--mx-site-success, #15803d) 78%, var(--mx-site-text, #1b1b1b))",
+        "currency": "₺",
+        "adetSecici": true,
+        "sepetDugmesi": true,
+        "kazancGoster": true,
+        "title": {
+          "tr": "Çok alana daha az fiyat",
+          "en": "Buy more, pay less",
+          "ar": "اشترِ أكثر وادفع أقل"
+        },
+        "description": {
+          "tr": "Birim fiyat aldığınız adede göre kademeli düşer; indirim sepette otomatik uygulanır.",
+          "en": "The unit price drops step by step with the quantity you buy; the discount is applied automatically in the cart.",
+          "ar": "ينخفض سعر الوحدة تدريجيًا حسب الكمية التي تشتريها، ويُطبَّق الخصم تلقائيًا في السلة."
+        },
+        "tiersLabel": {
+          "tr": "Adet kademeleri",
+          "en": "Quantity tiers",
+          "ar": "شرائح الكمية"
+        },
+        "pcsText": {
+          "tr": "adet",
+          "en": "pcs",
+          "ar": "قطعة"
+        },
+        "baseText": {
+          "tr": "Liste fiyatı",
+          "en": "List price",
+          "ar": "السعر الأساسي"
+        },
+        "unitSuffix": {
+          "tr": "/ adet",
+          "en": "/ pc",
+          "ar": "/ قطعة"
+        },
+        "bestText": {
+          "tr": "En avantajlı",
+          "en": "Best value",
+          "ar": "الأوفر"
+        },
+        "qtyLabel": {
+          "tr": "Adet",
+          "en": "Quantity",
+          "ar": "الكمية"
+        },
+        "decText": {
+          "tr": "Adedi azalt",
+          "en": "Decrease quantity",
+          "ar": "إنقاص الكمية"
+        },
+        "incText": {
+          "tr": "Adedi artır",
+          "en": "Increase quantity",
+          "ar": "زيادة الكمية"
+        },
+        "unitText": {
+          "tr": "Birim fiyat",
+          "en": "Unit price",
+          "ar": "سعر الوحدة"
+        },
+        "totalText": {
+          "tr": "Toplam",
+          "en": "Total",
+          "ar": "الإجمالي"
+        },
+        "saveText": {
+          "tr": "Kazancınız",
+          "en": "You save",
+          "ar": "توفيرك"
+        },
+        "hintText": {
+          "tr": "{eksik} adet daha ekleyin, {min}+ adette birim fiyat {yuzde} azalsın.",
+          "en": "Add {eksik} more: unit price drops {yuzde} at {min}+.",
+          "ar": "أضف {eksik} قطعة أخرى لينخفض سعر الوحدة {yuzde} عند {min}+."
+        },
+        "topText": {
+          "tr": "En yüksek kademedesiniz: birim fiyat {yuzde} indirimli.",
+          "en": "You are on the top tier: {yuzde} off the unit price.",
+          "ar": "أنت في أعلى شريحة: خصم {yuzde} على سعر الوحدة."
+        },
+        "addText": {
+          "tr": "{adet} adet sepete ekle",
+          "en": "Add {adet} to cart",
+          "ar": "أضف {adet} إلى السلة"
+        },
+        "addedText": {
+          "tr": "{adet} adet sepete eklendi.",
+          "en": "{adet} added to cart.",
+          "ar": "تمت إضافة {adet} إلى السلة."
+        },
+        "soldOutText": {
+          "tr": "Tükendi",
+          "en": "Sold out",
+          "ar": "نفد المخزون"
+        },
+        "note": {
+          "tr": "İndirim sepette satır başına uygulanır; kesin tutar ödeme adımında hesaplanır.",
+          "en": "The discount is applied per cart line; the final amount is calculated at checkout.",
+          "ar": "يُطبَّق الخصم على كل بند في السلة، ويُحسب المبلغ النهائي عند الدفع."
+        }
+      },
+      "data": {
+        "kategoriKademe": {}
+      },
+      "version": "1.0.0",
+      "icon": "stacked_line_chart",
+      "index": 52
+    },
+    {
+      "name": "Kampanya Fırsatı",
+      "path": "eticaret-kampanya-firsat",
+      "local": "body",
+      "category": "e-commerce",
+      "id": "z36d6f",
+      "desing": {
+        "max": "1200px",
+        "color": "var(--mx-site-text, #1b1b1b)",
+        "mutedcolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 72%, var(--mx-site-bg, #ffffff))",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "surfacecolor": "var(--mx-site-surface, color-mix(in srgb, var(--mx-site-text, #1b1b1b) 4%, var(--mx-site-bg, #ffffff)))",
+        "bordercolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 18%, transparent)",
+        "activecolor": "var(--mx-site-primary, #2563eb)",
+        "activebg": "color-mix(in srgb, var(--mx-site-primary, #2563eb) 12%, var(--mx-site-bg, #ffffff))",
+        "activetext": "var(--mx-site-primary-contrast, #ffffff)",
+        "successcolor": "color-mix(in srgb, var(--mx-site-success, #15803d) 78%, var(--mx-site-text, #1b1b1b))",
+        "currency": "₺",
+        "sepetDugmesi": true,
+        "title": {
+          "tr": "Bu üründe kampanya var",
+          "en": "This product is on promotion",
+          "ar": "هذا المنتج ضمن العروض"
+        },
+        "description": {
+          "tr": "Kampanyalar sepette otomatik uygulanır; kod girmeniz gerekmez.",
+          "en": "Promotions are applied automatically in the cart; no code needed.",
+          "ar": "تُطبَّق العروض تلقائياً في السلة، ولا حاجة إلى رمز."
+        },
+        "listLabel": {
+          "tr": "Geçerli kampanyalar",
+          "en": "Active promotions",
+          "ar": "العروض السارية"
+        },
+        "xalyText": {
+          "tr": "{al} ürün alana {ode} ürün fiyatı: her {al} uygun üründe en ucuz {bedava} ürün bedava.",
+          "en": "Buy {al}, pay for {ode}: the cheapest {bedava} of every {al} eligible items is free.",
+          "ar": "اشترِ {al} وادفع ثمن {ode}: الأرخص ({bedava}) من كل {al} منتجات مؤهلة مجاناً."
+        },
+        "sepetText": {
+          "tr": "{esik} ve üzeri sepette {indirim} indirim.",
+          "en": "{indirim} off carts of {esik} or more.",
+          "ar": "خصم {indirim} على السلال بقيمة {esik} أو أكثر."
+        },
+        "maxText": {
+          "tr": "(en çok {tutar})",
+          "en": "(up to {tutar})",
+          "ar": "(بحد أقصى {tutar})"
+        },
+        "hediyeEsikText": {
+          "tr": "{esik} ve üzeri alışverişte {hediye} hediye.",
+          "en": "Free {hediye} with orders of {esik} or more.",
+          "ar": "{hediye} هدية مع الطلبات بقيمة {esik} أو أكثر."
+        },
+        "hediyeUrunText": {
+          "tr": "Bu ürünle birlikte {hediye} hediye.",
+          "en": "Free {hediye} with this product.",
+          "ar": "{hediye} هدية مع هذا المنتج."
+        },
+        "degerText": {
+          "tr": "(değeri {tutar})",
+          "en": "(worth {tutar})",
+          "ar": "(قيمتها {tutar})"
+        },
+        "bitisText": {
+          "tr": "Son gün: {tarih}",
+          "en": "Ends: {tarih}",
+          "ar": "ينتهي في: {tarih}"
+        },
+        "xalyEksikText": {
+          "tr": "{eksik} uygun ürün daha ekleyin, en ucuzu bedava olsun.",
+          "en": "Add {eksik} more eligible item(s) to get the cheapest free.",
+          "ar": "أضف {eksik} منتجاً مؤهلاً آخر ليصبح الأرخص مجاناً."
+        },
+        "eksikTutarText": {
+          "tr": "Sepetinize {tutar} daha ekleyin.",
+          "en": "Add {tutar} more to your cart.",
+          "ar": "أضف {tutar} أخرى إلى سلتك."
+        },
+        "uygulandiText": {
+          "tr": "Sepetinizde uygulandı: {tutar}",
+          "en": "Applied in your cart: {tutar}",
+          "ar": "مُطبَّق في سلتك: {tutar}"
+        },
+        "hediyeUygulandiText": {
+          "tr": "Hediyeniz sepete eklendi.",
+          "en": "Your gift has been added to the cart.",
+          "ar": "أُضيفت هديتك إلى السلة."
+        },
+        "addText": {
+          "tr": "{adet} adet sepete ekle",
+          "en": "Add {adet} to cart",
+          "ar": "أضف {adet} إلى السلة"
+        },
+        "addedText": {
+          "tr": "{adet} adet sepete eklendi.",
+          "en": "{adet} added to cart.",
+          "ar": "تمت إضافة {adet} إلى السلة."
+        },
+        "soldOutText": {
+          "tr": "Tükendi",
+          "en": "Sold out",
+          "ar": "نفد المخزون"
+        },
+        "note": {
+          "tr": "Kampanyalar birleşmez: sepette en yüksek tek sepet indirimi uygulanır; kesin tutar ödeme adımında hesaplanır.",
+          "en": "Promotions do not stack: the single best cart discount applies; the final amount is calculated at checkout.",
+          "ar": "لا تُجمع العروض: يُطبَّق أفضل خصم واحد على السلة، ويُحسب المبلغ النهائي عند الدفع."
+        }
+      },
+      "data": {},
+      "version": "1.0.0",
+      "icon": "campaign",
+      "index": 53
+    },
+    {
+      "name": "Tahmini Teslim",
+      "path": "eticaret-teslim-tahmini",
+      "local": "body",
+      "category": "e-commerce",
+      "id": "rgafja",
+      "desing": {
+        "max": "1200px",
+        "color": "var(--mx-site-text, #1b1b1b)",
+        "mutedcolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 72%, var(--mx-site-bg, #ffffff))",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "surfacecolor": "var(--mx-site-surface, color-mix(in srgb, var(--mx-site-text, #1b1b1b) 4%, var(--mx-site-bg, #ffffff)))",
+        "bordercolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 18%, transparent)",
+        "activecolor": "var(--mx-site-primary, #2563eb)",
+        "activebg": "color-mix(in srgb, var(--mx-site-primary, #2563eb) 12%, var(--mx-site-bg, #ffffff))",
+        "successcolor": "color-mix(in srgb, var(--mx-site-success, #15803d) 78%, var(--mx-site-text, #1b1b1b))",
+        "currency": "₺",
+        "bolgeSecici": true,
+        "kargoSatiri": true,
+        "kargoUcret": "",
+        "ucretsizEsik": "",
+        "title": {
+          "tr": "Tahmini teslim",
+          "en": "Estimated delivery",
+          "ar": "التسليم المتوقع"
+        },
+        "rangeText": {
+          "tr": "{min} – {max} arası kapınızda",
+          "en": "Arrives {min} – {max}",
+          "ar": "يصل بين {min} و{max}"
+        },
+        "oneDayText": {
+          "tr": "{tarih} kapınızda",
+          "en": "Arrives {tarih}",
+          "ar": "يصل {tarih}"
+        },
+        "daysText": {
+          "tr": "{aralik} iş gününde teslim",
+          "en": "Delivered in {aralik} business days",
+          "ar": "التسليم خلال {aralik} أيام عمل"
+        },
+        "daysOneText": {
+          "tr": "{gun} iş gününde teslim",
+          "en": "Delivered in {gun} business day(s)",
+          "ar": "التسليم خلال {gun} يوم عمل"
+        },
+        "cutoffText": {
+          "tr": "{sure} içinde sipariş verin, bugün kargoda.",
+          "en": "Order within {sure} and it ships today.",
+          "ar": "اطلب خلال {sure} ليُشحن اليوم."
+        },
+        "shipTodayText": {
+          "tr": "Bugün kargoya verilir.",
+          "en": "Ships today.",
+          "ar": "يُشحن اليوم."
+        },
+        "shipTomorrowText": {
+          "tr": "Yarın kargoya verilir.",
+          "en": "Ships tomorrow.",
+          "ar": "يُشحن غداً."
+        },
+        "shipDateText": {
+          "tr": "{tarih} kargoya verilir.",
+          "en": "Ships on {tarih}.",
+          "ar": "يُشحن في {tarih}."
+        },
+        "cutoffNoteText": {
+          "tr": "({saat} öncesi verilen siparişler aynı gün kargoya verilir.)",
+          "en": "(Orders placed before {saat} ship the same day.)",
+          "ar": "(الطلبات قبل الساعة {saat} تُشحن في اليوم نفسه.)"
+        },
+        "hoursText": {
+          "tr": "{sa} sa {dk} dk",
+          "en": "{sa} h {dk} min",
+          "ar": "{sa} س {dk} د"
+        },
+        "minutesText": {
+          "tr": "{dk} dk",
+          "en": "{dk} min",
+          "ar": "{dk} د"
+        },
+        "prepText": {
+          "tr": "Bu ürün siparişe özel hazırlanır: kargoya verilmesi {gun} iş günü sürer.",
+          "en": "Prepared to order: it is handed to the carrier within {gun} business day(s).",
+          "ar": "يُجهَّز حسب الطلب: يُسلَّم لشركة الشحن خلال {gun} يوم عمل."
+        },
+        "regionLabel": {
+          "tr": "Teslimat bölgesi",
+          "en": "Delivery region",
+          "ar": "منطقة التوصيل"
+        },
+        "freeShipText": {
+          "tr": "{esik} ve üzeri siparişlerde kargo ücretsiz; altında kargo {ucret}.",
+          "en": "Free shipping on orders of {esik} or more; otherwise {ucret}.",
+          "ar": "شحن مجاني للطلبات بقيمة {esik} أو أكثر؛ وإلا {ucret}."
+        },
+        "feeText": {
+          "tr": "Kargo ücreti: {ucret}",
+          "en": "Shipping: {ucret}",
+          "ar": "رسوم الشحن: {ucret}"
+        },
+        "freeText": {
+          "tr": "Kargo ücretsiz.",
+          "en": "Free shipping.",
+          "ar": "شحن مجاني."
+        },
+        "soldOutText": {
+          "tr": "Ürün şu an stokta yok; teslim tarihi stok gelince belli olur.",
+          "en": "Out of stock; the delivery date will be shown when it is back.",
+          "ar": "المنتج غير متوفر حالياً؛ يظهر موعد التسليم عند توفره."
+        },
+        "note": {
+          "tr": "Tahmini tarihtir; resmî tatiller, hava koşulları ve kargo yoğunluğu süreyi uzatabilir.",
+          "en": "Estimate only; public holidays, weather and carrier volume may extend it.",
+          "ar": "موعد تقديري؛ قد تطيله العطلات الرسمية والطقس وضغط الشحن."
+        },
+        "paketSatiri": true,
+        "desiFeeText": {
+          "tr": "{bolge} için kargo: {ucret}.",
+          "en": "Shipping to {bolge}: {ucret}.",
+          "ar": "الشحن إلى {bolge}: {ucret}."
+        },
+        "desiFreeText": {
+          "tr": "{bolge} için kargo ücretsiz.",
+          "en": "Free shipping to {bolge}.",
+          "ar": "شحن مجاني إلى {bolge}."
+        },
+        "desiOverText": {
+          "tr": "{esik} ve üzeri siparişlerde kargo ücretsiz.",
+          "en": "Free shipping on orders of {esik} or more.",
+          "ar": "شحن مجاني للطلبات بقيمة {esik} أو أكثر."
+        },
+        "desiOverLimitText": {
+          "tr": "{esik} ve üzeri siparişlerde kargo ücretsiz ({sinir} desiye kadar).",
+          "en": "Free shipping on orders of {esik} or more (up to {sinir} desi).",
+          "ar": "شحن مجاني للطلبات بقيمة {esik} أو أكثر (حتى {sinir} ديسي)."
+        },
+        "desiLimitText": {
+          "tr": "Ücretsiz kargo {sinir} desiye kadar geçerlidir; bu ürün {desi} desi.",
+          "en": "Free shipping applies up to {sinir} desi; this item is {desi} desi.",
+          "ar": "الشحن المجاني حتى {sinir} ديسي؛ هذا المنتج {desi} ديسي."
+        },
+        "pkgText": {
+          "tr": "Paket {paket} — kargo desisi {desi}",
+          "en": "Package {paket} — billable weight {desi} desi",
+          "ar": "الطرد {paket} — الوزن الحجمي {desi} ديسي"
+        },
+        "pkgDesiText": {
+          "tr": "Kargo desisi: {desi}",
+          "en": "Billable weight: {desi} desi",
+          "ar": "الوزن الحجمي: {desi} ديسي"
+        }
+      },
+      "data": {},
+      "version": "1.0.0",
+      "icon": "local_shipping",
+      "index": 54
+    },
+    {
+      "name": "KDV Dahil / Hariç",
+      "path": "eticaret-kdv",
+      "local": "body",
+      "category": "e-commerce",
+      "id": "7azpg7",
+      "desing": {
+        "max": "1200px",
+        "color": "var(--mx-site-text, #1b1b1b)",
+        "mutedcolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 72%, var(--mx-site-bg, #ffffff))",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "surfacecolor": "var(--mx-site-surface, color-mix(in srgb, var(--mx-site-text, #1b1b1b) 4%, var(--mx-site-bg, #ffffff)))",
+        "bordercolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 18%, transparent)",
+        "activecolor": "var(--mx-site-primary, #2563eb)",
+        "activebg": "color-mix(in srgb, var(--mx-site-primary, #2563eb) 12%, var(--mx-site-bg, #ffffff))",
+        "currency": "₺",
+        "sinifSatiri": true,
+        "inclText": {
+          "tr": "KDV dahil {dahil}",
+          "en": "{dahil} incl. VAT",
+          "ar": "{dahil} شامل ضريبة القيمة المضافة"
+        },
+        "exclText": {
+          "tr": "KDV hariç {haric} (KDV {oran}: {kdv})",
+          "en": "{haric} excl. VAT (VAT {oran}: {kdv})",
+          "ar": "{haric} دون الضريبة (ضريبة القيمة المضافة {oran}: {kdv})"
+        },
+        "classText": {
+          "tr": "Vergi sınıfı: {sinif}",
+          "en": "Tax class: {sinif}",
+          "ar": "فئة الضريبة: {sinif}"
+        }
+      },
+      "data": {},
+      "version": "1.0.0",
+      "icon": "receipt_long",
+      "index": 55
     }
   ]
 }
